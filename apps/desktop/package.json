@@ -1,0 +1,72 @@
+{
+  "name": "onebook-desktop",
+  "version": "0.1.0",
+  "description": "ONEBOOK Windows 版 · 本地导入与书源版阅读器（无账号、本地优先、无遥测）",
+  "main": "src/main/main.js",
+  "author": "ONEBOOK",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/123onegit/onebook.git"
+  },
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run-tests.js",
+    "icon": "node scripts/make-icon.js",
+    "build:dir": "electron-builder --win --dir",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "cheerio": "^1.0.0",
+    "iconv-lite": "^0.6.3"
+  },
+  "devDependencies": {
+    "electron": "32.3.3",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.onebook.reader.desktop",
+    "productName": "ONEBOOK",
+    "copyright": "ONEBOOK",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!test/**",
+      "!scripts/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "ONEBOOK-${version}-${arch}-${target}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ONEBOOK-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ONEBOOK",
+      "artifactName": "ONEBOOK-${version}-setup.exe",
+      "installerLanguages": ["zh_CN"],
+      "language": "2052"
+    }
+  }
+}

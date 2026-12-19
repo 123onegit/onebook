@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>界面 — ONEBOOK（一书）阅读器 · 干净的 Android 阅读器</title>
+  <meta name="description" content="ONEBOOK 界面一览：书架、书城、阅读器、我的四个主界面示意，以及白、绿、黄、黑四套阅读主题。">
+  <meta name="theme-color" content="#F7F5F1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ONEBOOK（一书）阅读器">
+  <meta property="og:title" content="界面 — ONEBOOK（一书）阅读器">
+  <meta property="og:description" content="四个主界面，四套阅读主题。打开就是书。">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-1.5-1.3-3.5-2-6-2v14c2.5 0 4.5.7 6 2 1.5-1.3 3.5-2 6-2V4c-2.5 0-4.5.7-6 2z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+</svg>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ONEBOOK 首页">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span class="brand-text">ONEBOOK</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="preview.html" class="active" aria-current="page">界面</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html">常见问题</a>
+      <a class="btn btn-primary btn-sm nav-dl" href="download/onebook-0.2.0.apk" download>下载 APK</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="download.html">下载 APK</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero center">
+    <div class="container">
+      <p class="eyebrow">界面</p>
+      <h1>打开就是书</h1>
+      <p class="lead">四个主界面，四套阅读主题。以下均为界面示意。</p>
+    </div>
+  </section>
+
+  <section class="section-soft first">
+    <div class="container">
+      <div class="screens">
+        <figure class="shot reveal">
+          <div class="phone" role="img" aria-label="书架界面示意">
+            <div class="screen">
+              <div class="p-head"><b>书架</b><span class="p-pill"><svg class="icon"><use href="#i-plus"/></svg>导入</span></div>
+              <div class="p-chips"><i class="on">全部</i><i>本地</i><i>书源</i></div>
+              <div class="p-continue">
+                <span class="mini-cover c1"></span>
+                <div class="p-continue-txt"><small>继续阅读</small><strong>长夜将明</strong><em>第 12 章 · 已读 63%</em></div>
+                <svg class="icon"><use href="#i-chevron"/></svg>
+              </div>
+              <div class="p-label">全部书籍 · 按最近阅读</div>
+              <div class="p-grid">
+                <div class="p-book"><span class="cover c1">长夜将明</span><b>长夜将明</b><small>书源</small></div>
+                <div class="p-book"><span class="cover c2">山海笔记</span><b>山海笔记</b><small>本地</small></div>
+                <div class="p-book"><span class="cover c4">秋日来信</span><b>秋日来信</b><small>书源</small></div>
+                <div class="p-book"><span class="cover c3">雾中行舟</span><b>雾中行舟</b><small>书源</small></div>
+                <div class="p-book"><span class="cover c5">星河渡</span><b>星河渡</b><small>书源</small></div>
+                <div class="p-book"><span class="cover c6">松间集</span><b>松间集</b><small>本地</small></div>
+              </div>
+              <div class="p-tabbar"><span class="on"><svg class="icon"><use href="#i-book"/></svg>书架</span><span><svg class="icon"><use href="#i-compass"/></svg>书城</span><span><svg class="icon"><use href="#i-user"/></svg>我的</span></div>
+            </div>
+          </div>
+          <figcaption><b>书架</b><span>本地书与书源书放在一起，三列封面墙；最近在读置顶，顶部有「继续阅读」。</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal">
+          <div class="phone" role="img" aria-label="书城界面示意">
+            <div class="screen">
+              <div class="p-head"><b>书城</b><span class="p-round"><svg class="icon"><use href="#i-search"/></svg></span></div>
+              <div class="p-chips"><i class="on">全部书源</i><i>玄幻</i><i>仙侠</i><i>都市</i></div>
+              <div class="p-label">汇总可用书源 · 热门最新</div>
+              <div class="p-grid">
+                <div class="p-book"><span class="cover c4">雾中行舟<em class="badge">松风阁</em></span><b>雾中行舟</b><small>沈青</small></div>
+                <div class="p-book"><span class="cover c1">长夜将明<em class="badge">松风阁</em></span><b>长夜将明</b><small>林默</small></div>
+                <div class="p-book"><span class="cover c5">星河渡<em class="badge">听雨楼</em></span><b>星河渡</b><small>周野</small></div>
+                <div class="p-book"><span class="cover c3">北岸<em class="badge">听雨楼</em></span><b>北岸</b><small>苏禾</small></div>
+                <div class="p-book"><span class="cover c2">山海笔记<em class="badge">松风阁</em></span><b>山海笔记</b><small>林默</small></div>
+                <div class="p-book"><span class="cover c6">晚风书<em class="badge">南窗书屋</em></span><b>晚风书</b><small>沈青</small></div>
+              </div>
+              <div class="p-tabbar"><span><svg class="icon"><use href="#i-book"/></svg>书架</span><span class="on"><svg class="icon"><use href="#i-compass"/></svg>书城</span><span><svg class="icon"><use href="#i-user"/></svg>我的</span></div>
+            </div>
+          </div>
+          <figcaption><b>书城</b><span>所有可用书源的发现页汇成一面书墙。按栏目筛选、换一批；点击卡片看详情与目录。</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal">
+          <div class="phone" role="img" aria-label="阅读器界面示意">
+            <div class="screen screen-reader screen-reader-plain">
+              <div class="r-top">
+                <svg class="icon"><use href="#i-back"/></svg>
+                <span class="r-title">夜航</span>
+                <svg class="icon"><use href="#i-download"/></svg>
+              </div>
+              <div class="r-body">
+                <h3>第十二章　灯下</h3>
+                <p>夜里的雨停得很轻。</p>
+                <p>他把窗推开一条缝，凉气混着湿土味涌进来，路灯把梧桐的影子铺在书页上。</p>
+                <p>桌上那本旧书翻到这一页，纸边已经发毛。他往下读了两行，忽然想起许多年前的那个夏天。</p>
+                <p>读到“归途”两个字时，楼下有自行车铃响了一声，很快又静下去。</p>
+              </div>
+              <span class="r-fab"><svg class="icon"><use href="#i-volume"/></svg></span>
+              <div class="r-bar">
+                <span><svg class="icon"><use href="#i-toc"/></svg>目录</span>
+                <span><svg class="icon"><use href="#i-bookmark"/></svg>书签</span>
+                <span><svg class="icon"><use href="#i-play"/></svg>自动阅读</span>
+                <span><svg class="icon"><use href="#i-sun"/></svg>亮度</span>
+                <span><svg class="icon"><use href="#i-more"/></svg>更多</span>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>阅读器</b><span>点中央唤出菜单，长按选句划线；工具栏收起时，只剩正文。</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal">
+          <div class="phone" role="img" aria-label="我的界面示意">
+            <div class="screen">
+              <div class="p-head"><b>我的</b></div>
+              <div class="p-sub">本地优先 · 无账号 · 无遥测</div>
+              <div class="p-safe"><svg class="icon"><use href="#i-check"/></svg>全部数据都在本机</div>
+              <div class="p-label">阅读记录</div>
+              <div class="p-row"><div><b>笔记与书签</b><small>书签 12 · 划线 8 · 想法 3</small></div><svg class="icon"><use href="#i-chevron"/></svg></div>
+              <div class="p-label">功能插件</div>
+              <div class="p-row"><div><b>插件管理</b><small>已启用 5/5</small></div><svg class="icon"><use href="#i-chevron"/></svg></div>
+              <div class="p-label">数据</div>
+              <div class="p-row"><div><b>备份与恢复</b><small>整库导出为单个 zip</small></div><svg class="icon"><use href="#i-chevron"/></svg></div>
+              <div class="p-label">关于</div>
+              <div class="p-row"><div><b>ONEBOOK v0.2.0</b><small>版权与合规说明</small></div><svg class="icon"><use href="#i-chevron"/></svg></div>
+              <div class="p-tabbar"><span><svg class="icon"><use href="#i-book"/></svg>书架</span><span><svg class="icon"><use href="#i-compass"/></svg>书城</span><span class="on"><svg class="icon"><use href="#i-user"/></svg>我的</span></div>
+            </div>
+          </div>
+          <figcaption><b>我的</b><span>书签、笔记、插件、备份各归各位，没有账户与会员入口。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">阅读主题</p>
+        <h2>四套纸色，一键切换</h2>
+        <p>日间三套，夜间一套；切换只换配色，不动排版与进度。</p>
+      </header>
+      <div class="themes">
+        <figure class="theme reveal">
+          <div class="theme-paper" style="background:#FFFFFF;color:#191919">书页</div>
+          <figcaption><b>白</b><span>#FFFFFF · 正文 #191919</span></figcaption>
+        </figure>
+        <figure class="theme reveal">
+          <div class="theme-paper" style="background:#E8F0E4;color:#26301F">书页</div>
+          <figcaption><b>绿</b><span>#E8F0E4 · 正文 #26301F</span></figcaption>
+        </figure>
+        <figure class="theme reveal">
+          <div class="theme-paper" style="background:#F4EDD0;color:#2B2620">书页</div>
+          <figcaption><b>黄</b><span>#F4EDD0 · 正文 #2B2620</span></figcaption>
+        </figure>
+        <figure class="theme reveal">
+          <div class="theme-paper" style="background:#1A1A1A;color:#D8D4CC">书页</div>
+          <figcaption><b>黑</b><span>#1A1A1A · 正文 #D8D4CC</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>比示意图更好用</h2>
+          <p>界面以实际应用为准。下载 v0.2.0 亲自翻两页。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="download/onebook-0.2.0.apk" download>
+            <svg class="icon"><use href="#i-download"/></svg>立即下载 APK
+          </a>
+          <a class="btn btn-ghost btn-lg" href="features.html">查看功能</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="ONEBOOK 首页">
+        <img src="assets/logo.svg" width="32" height="32" alt="">
+        <span class="brand-text">ONEBOOK</span>
+      </a>
+      <p>本地优先 · 无账号 · 无遥测</p>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="features.html">功能</a>
+      <a href="preview.html">界面</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html">常见问题</a>
+      <a href="compliance.html">合规与版权</a>
+    </nav>
+    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 仅提供 Android 客户端</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

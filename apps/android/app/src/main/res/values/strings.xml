@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ONEBOOK</string>
+
+    <!-- 主容器 Tab -->
+    <string name="tab_shelf">书架</string>
+    <string name="tab_sources">书源</string>
+    <string name="tab_mine">我的</string>
+
+    <!-- 书架 -->
+    <string name="shelf_empty_title">书架空空如也</string>
+    <string name="shelf_empty_sub">导入本地书籍开始阅读</string>
+    <string name="import_book">导入书籍</string>
+    <string name="manage_sources">管理书源</string>
+    <string name="badge_local">本地</string>
+    <string name="badge_source">书源</string>
+    <string name="indexing">索引中</string>
+    <string name="menu_top">置顶</string>
+    <string name="menu_untop">取消置顶</string>
+    <string name="menu_delete">删除</string>
+    <string name="delete_book_confirm">确定删除《%1$s》？阅读进度与标注将一并删除。</string>
+
+    <!-- 导入 -->
+    <string name="import_pick_file">选择文件</string>
+    <string name="import_scan_folder">扫描文件夹</string>
+    <string name="import_wifi">Wi-Fi 传书</string>
+    <string name="importing">正在导入…</string>
+    <string name="import_done">导入完成</string>
+    <string name="import_failed">导入失败：%1$s</string>
+    <string name="import_duplicated">《%1$s》已在书架</string>
+    <string name="import_scan_none">文件夹中没有可导入的书籍</string>
+    <string name="wifi_not_ready">Wi-Fi 传书为 P1 功能，敬请期待</string>
+
+    <!-- 阅读器 -->
+    <string name="reader_menu_toc">目录</string>
+    <string name="reader_menu_progress">进度</string>
+    <string name="reader_menu_font">字体排版</string>
+    <string name="reader_menu_theme">主题</string>
+    <string name="reader_menu_speak">听书</string>
+    <string name="reader_menu_idea">想法</string>
+    <string name="setting_font_size">字号</string>
+    <string name="setting_line_spacing">行距</string>
+    <string name="setting_para_spacing">段距</string>
+    <string name="setting_page_margin">页边距</string>
+    <string name="setting_theme">背景主题</string>
+    <string name="setting_page_mode">翻页方式</string>
+    <string name="page_mode_cover">覆盖</string>
+    <string name="page_mode_slide">平移</string>
+    <string name="page_mode_scroll">上下</string>
+    <string name="page_mode_none">无动画</string>
+    <string name="toc_title">目录</string>
+    <string name="chapter_loading">章节加载中…</string>
+    <string name="chapter_retry">重试</string>
+    <string name="chapter_empty">本章内容为空</string>
+
+    <!-- 书源 Tab（P1 占位） -->
+    <string name="sources_compliance_title">书源功能说明</string>
+    <string name="sources_compliance_body">本应用不内置、不分发、不推荐任何书源与书籍内容。\n书源规则由用户自行配置，应用仅作为通用网页/文本解析工具；\n所有网络请求只发往用户在书源中显式填写的域名，无后台上报。\n\n书源管理（导入 / 编辑 / 测试 / 搜索加书）将在 P1 版本提供。</string>
+    <string name="sources_import_disabled">书源导入将在 P1 提供</string>
+
+    <!-- 我的 -->
+    <string name="mine_settings">阅读设置</string>
+    <string name="mine_cache">清除缓存</string>
+    <string name="mine_backup">备份与恢复</string>
+    <string name="mine_compliance">版权与合规说明</string>
+    <string name="mine_about">关于</string>
+    <string name="mine_backup_p1">备份导出将在 P1 提供（书架 + 标注 + 进度 + 书源）</string>
+    <string name="cache_cleared">缓存已清除：%1$s</string>
+
+    <!-- 合规提示（首次一次） -->
+    <string name="compliance_title">版权与合规提示</string>
+    <string name="compliance_body">欢迎使用 ONEBOOK。\n\n本应用是一款纯工具型阅读器：不提供任何书籍内容与书源，不要求注册登录。\n\n1. 请仅导入您拥有合法权利的本地文件；\n2. 书源规则需您自行配置，请确保来源合法，勿用于破解 DRM 或绕过付费墙；\n3. 本应用不采集、不上报任何用户数据。\n\n点击「同意并继续」即表示您已知悉并遵守上述约定。</string>
+    <string name="compliance_agree">同意并继续</string>
+    <string name="compliance_exit">退出</string>
+</resources>

@@ -1,0 +1,60 @@
+name: Bug 报告
+description: 应用行为不符合预期，或构建 / 运行失败
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请勿在 Issue 中附带真实书源地址、受版权保护的正文或任何个人数据。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - Android
+        - Windows 桌面版
+        - 官网
+        - 文档 / 构建
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: "例如 Android v0.2.0，或 commit / PR 号"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      placeholder: "例如 Android 14 / Pixel 8；Windows 11 / Node 24"
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 …
+        2. 点击 …
+        3. 看到 …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      placeholder: "如有报错信息、日志（Windows 的 startup.log）或截图请贴在这里；截图前请打码书名与书源。"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      placeholder: "是否可在纯本地书籍上复现？是否与特定书源规则有关（请只提供脱敏后的规则片段）？"

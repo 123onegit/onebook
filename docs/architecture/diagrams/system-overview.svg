@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" role="img">
+<rect x="0" y="0" width="1280" height="790" rx="0" fill="#F7F5F1" stroke="none" stroke-width="1"/>
+<text x="56" y="58" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="29" font-weight="700" fill="#191919" text-anchor="start">ONEBOOK（一书）阅读器 · 整体架构</text>
+<text x="56" y="88" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="14.5" font-weight="400" fill="#5C5A55" text-anchor="start">三个可独立构建的应用，共用同一套产品原则与数据边界；没有自有后端，所有数据保存在本机</text>
+<rect x="56" y="132" width="268" height="512" rx="18" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<text x="74" y="157" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#0A6BB8" text-anchor="start">apps/</text>
+<text x="153.0" y="157" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.5" font-weight="500" fill="#8A857C" text-anchor="start">三个独立应用</text>
+<rect x="76" y="172" width="228" height="120" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="77" y="187" width="4" height="90" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="94" y="201" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">Android 客户端</text>
+<text x="290" y="200" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">apps/android</text>
+<text x="94" y="224" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">Kotlin · 原生 View 体系</text>
+<text x="94" y="244" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">单 Activity + Fragment</text>
+<text x="94" y="264" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">Canvas 自绘阅读器</text>
+<rect x="76" y="312" width="228" height="120" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="77" y="327" width="4" height="90" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="94" y="341" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">Windows 桌面版</text>
+<text x="290" y="340" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">apps/desktop</text>
+<text x="94" y="364" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">Electron 32</text>
+<text x="94" y="384" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">主进程 + 原生 DOM</text>
+<text x="94" y="404" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">本地 JSON 仓库</text>
+<rect x="76" y="452" width="228" height="112" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="77" y="467" width="4" height="82" rx="2" fill="#8A857C" stroke="none" stroke-width="1"/>
+<text x="94" y="481" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">官网</text>
+<text x="290" y="480" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">apps/web</text>
+<text x="94" y="504" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">静态 HTML / CSS / JS</text>
+<text x="94" y="524" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">产品介绍 · 下载 · 合规</text>
+<text x="94" y="544" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">无业务逻辑、无账号</text>
+<rect x="370" y="132" width="528" height="512" rx="18" fill="#FFFFFF" stroke="#CFE3F5" stroke-width="1.1"/>
+<text x="388" y="157" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#0A6BB8" text-anchor="start">应用内分层</text>
+<text x="467.0" y="157" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.5" font-weight="500" fill="#8A857C" text-anchor="start">两端同构 · 按能力划分</text>
+<rect x="392" y="172" width="484" height="96" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="393" y="187" width="4" height="66" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="410" y="201" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">界面层</text>
+<text x="862" y="200" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">ui/ · reader/ · renderer/js/</text>
+<text x="410" y="224" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">书架 · 书城 · 阅读器 · 我的 · 插件中心</text>
+<text x="410" y="244" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">自绘排版 · 三层界面 · 四套阅读主题</text>
+<rect x="392" y="290" width="484" height="96" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="393" y="305" width="4" height="66" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="410" y="319" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">能力层</text>
+<text x="862" y="318" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">content/ · source/ · tts/ · plugin/</text>
+<text x="410" y="342" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">本地导入 · 书源引擎 · 全本下载 · 备份恢复</text>
+<text x="410" y="362" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">Wi-Fi 传书 · 系统 TTS 听读 · 插件开关</text>
+<rect x="392" y="408" width="484" height="96" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="393" y="423" width="4" height="66" rx="2" fill="#5F7A55" stroke="none" stroke-width="1"/>
+<text x="410" y="437" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">内容抽象</text>
+<text x="862" y="436" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">BookContentProvider</text>
+<text x="410" y="460" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">LocalContentProvider：本地书章节分片</text>
+<text x="410" y="480" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">SourceContentProvider：书源缓存命中即离线可读</text>
+<rect x="392" y="526" width="484" height="96" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="393" y="541" width="4" height="66" rx="2" fill="#9A7A43" stroke="none" stroke-width="1"/>
+<text x="410" y="555" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">数据层</text>
+<text x="862" y="554" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">data/ · store.js</text>
+<text x="410" y="578" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">Room onebook.db · Prefs ｜ 本地 JSON 仓库</text>
+<text x="410" y="598" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">章节分片 · 正文缓存 · 用户主动导出的备份 zip</text>
+<marker id="ah-0C7FD9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0C7FD9"/></marker>
+<polyline points="634,269 634,289" fill="none" stroke="#0C7FD9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)" marker-start="url(#ah-0C7FD9)"/>
+<polyline points="634,387 634,407" fill="none" stroke="#0C7FD9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)" marker-start="url(#ah-0C7FD9)"/>
+<polyline points="634,505 634,525" fill="none" stroke="#0C7FD9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)" marker-start="url(#ah-0C7FD9)"/>
+<rect x="914" y="132" width="310" height="512" rx="18" fill="#FFFFFF" stroke="#EADFCB" stroke-width="1.1"/>
+<text x="932" y="157" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#9A7A43" text-anchor="start">边界</text>
+<text x="969.6" y="157" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.5" font-weight="500" fill="#8A857C" text-anchor="start">仅由用户配置触发</text>
+<rect x="932" y="172" width="274" height="122" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="933" y="187" width="4" height="92" rx="2" fill="#9A7A43" stroke="none" stroke-width="1"/>
+<text x="950" y="201" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">用户书源站点</text>
+<text x="950" y="224" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">只访问书源里填写的域名</text>
+<text x="950" y="244" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">搜索 / 发现 / 目录 / 正文 / 封面</text>
+<text x="950" y="264" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">兼容 HTTP 明文站点</text>
+<rect x="932" y="312" width="274" height="132" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="933" y="327" width="4" height="102" rx="2" fill="#5F7A55" stroke="none" stroke-width="1"/>
+<text x="950" y="341" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">系统能力</text>
+<text x="950" y="364" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">系统离线 TTS（正文不出端）</text>
+<text x="950" y="384" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">SAF 文件选择 · MediaStore</text>
+<text x="950" y="404" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">局域网 Wi-Fi 传书（:8787）</text>
+<rect x="932" y="462" width="274" height="122" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="933" y="477" width="4" height="92" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="950" y="491" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="16" font-weight="700" fill="#191919" text-anchor="start">用户主动导出</text>
+<text x="950" y="514" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">zip 备份包（自选保存位置）</text>
+<text x="950" y="534" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">Download/ONEBOOK/&lt;书名&gt; - &lt;作者&gt;.txt</text>
+<text x="950" y="554" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">应用不保留副本、不上传</text>
+<polyline points="304,232 370,232" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<polyline points="304,372 370,372" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<marker id="ah-9A7A43" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9A7A43"/></marker>
+<polyline points="876,338 893,338" fill="none" stroke="#9A7A43" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="893,233 893,523" fill="none" stroke="#9A7A43" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="893,233 932,233" fill="none" stroke="#9A7A43" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-9A7A43)"/>
+<polyline points="893,378 932,378" fill="none" stroke="#9A7A43" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-9A7A43)"/>
+<polyline points="893,523 932,523" fill="none" stroke="#9A7A43" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-9A7A43)"/>
+<text x="890" y="610" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="500" fill="#8A857C" text-anchor="middle">书源引擎与下载通过这条边界访问外部；其余模块完全离线</text>
+<rect x="56" y="668" width="1168" height="54" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<text x="82" y="701" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#0A6BB8" text-anchor="start">贯穿三端的原则</text>
+<text x="232" y="701" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="13" font-weight="400" fill="#5C5A55" text-anchor="start">无账号 · 无书城 · 无遥测    ｜    内容与工具分离    ｜    进度按 charOffset 锚定    ｜    功能模块即插件    ｜    书源由用户自行维护</text>
+<text x="56" y="760" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.2" font-weight="400" fill="#8A857C" text-anchor="start">apps/ 下三个应用可分别构建：Android 用 Gradle，桌面版用 npm，官网为纯静态文件；docs/ 记录架构与约定。</text>
+</svg>

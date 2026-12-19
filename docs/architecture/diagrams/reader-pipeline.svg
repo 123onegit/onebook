@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="810" viewBox="0 0 1280 810" role="img">
+<rect x="0" y="0" width="1280" height="810" rx="0" fill="#F7F5F1" stroke="none" stroke-width="1"/>
+<text x="56" y="58" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="29" font-weight="700" fill="#191919" text-anchor="start">阅读链路 · 从点击到画布</text>
+<text x="56" y="88" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="14.5" font-weight="400" fill="#5C5A55" text-anchor="start">本地书与书源书共用同一条排版链路；进度以 charOffset 为锚点回写，重排、换主题、切书源都不丢位置</text>
+<rect x="56" y="156" width="250" height="122" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="57" y="171" width="4" height="92" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="74" y="185" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15.5" font-weight="700" fill="#191919" text-anchor="start">01  入口</text>
+<text x="292" y="184" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">点击</text>
+<text x="74" y="208" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">书架 / 目录 / 书签 / 搜索</text>
+<text x="74" y="228" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">目标：(chapterIdx, charOffset)</text>
+<text x="74" y="248" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">记录「原进度」供一键返回</text>
+<rect x="348" y="156" width="250" height="122" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="349" y="171" width="4" height="92" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="366" y="185" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15.5" font-weight="700" fill="#191919" text-anchor="start">02  ReaderFragment</text>
+<text x="584" y="184" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">load</text>
+<text x="366" y="208" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">loadChapter(anchorOffset)</text>
+<text x="366" y="228" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">自动阅读 · TTS · 面板</text>
+<text x="366" y="248" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">工具栏 / 设置 / 书签弹层</text>
+<rect x="640" y="156" width="280" height="122" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="641" y="171" width="4" height="92" rx="2" fill="#5F7A55" stroke="none" stroke-width="1"/>
+<text x="658" y="185" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15.5" font-weight="700" fill="#191919" text-anchor="start">03  内容抽象</text>
+<text x="906" y="184" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">统一入口</text>
+<text x="658" y="208" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">BookContentProvider</text>
+<text x="658" y="228" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">本地书 ｜ 书源书 同一接口</text>
+<text x="658" y="248" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">阅读器不感知内容来源</text>
+<rect x="962" y="156" width="262" height="122" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="963" y="171" width="4" height="92" rx="2" fill="#5F7A55" stroke="none" stroke-width="1"/>
+<text x="980" y="185" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15.5" font-weight="700" fill="#191919" text-anchor="start">04  章节正文</text>
+<text x="1210" y="184" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">内容</text>
+<text x="980" y="208" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">纯文本 + 章节标题（UTF-8）</text>
+<text x="980" y="228" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">本地：导入时分片解码</text>
+<text x="980" y="248" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">书源：清洗后落盘缓存</text>
+<marker id="ah-0C7FD9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0C7FD9"/></marker>
+<polyline points="306,217 348,217" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<polyline points="598,217 640,217" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<polyline points="920,217 962,217" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<rect x="640" y="322" width="280" height="102" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="641" y="337" width="4" height="72" rx="2" fill="#5F7A55" stroke="none" stroke-width="1"/>
+<text x="658" y="351" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="14.5" font-weight="700" fill="#191919" text-anchor="start">LocalContentProvider</text>
+<text x="658" y="374" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">章节索引：byteOffset / byteLen</text>
+<text x="658" y="394" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">O(1) 定位章节分片</text>
+<rect x="962" y="322" width="262" height="102" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="963" y="337" width="4" height="72" rx="2" fill="#5F7A55" stroke="none" stroke-width="1"/>
+<text x="980" y="351" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="14.5" font-weight="700" fill="#191919" text-anchor="start">SourceContentProvider</text>
+<text x="980" y="374" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">已缓存 → 直接读文件</text>
+<text x="980" y="394" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.3" font-weight="400" fill="#5C5A55" text-anchor="start">未命中 → 抓取 → 落盘 → 返回</text>
+<marker id="ah-8A857C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8A857C"/></marker>
+<polyline points="780,278 780,322" fill="none" stroke="#8A857C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-8A857C)" marker-start="url(#ah-8A857C)"/>
+<polyline points="900,278 900,306 1000,306 1000,322" fill="none" stroke="#8A857C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-8A857C)" marker-start="url(#ah-8A857C)"/>
+<rect x="700" y="458" width="524" height="128" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="701" y="473" width="4" height="98" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="718" y="487" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15.5" font-weight="700" fill="#191919" text-anchor="start">05  排版与配置</text>
+<text x="1210" y="486" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">PageSplitter</text>
+<text x="718" y="510" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">configHash = 字号 · 行距 · 段距 · 页边距 · 主题 · 翻页方式 · 视图尺寸 · density</text>
+<text x="718" y="530" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">配置变化只触发重新分页，再用 charOffset 定位回原句</text>
+<text x="718" y="550" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">阅读设置面板与翻页模式（上下滚动为默认）在此生效</text>
+<polyline points="780,424 780,458" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<polyline points="1093,424 1093,458" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<rect x="338" y="458" width="330" height="128" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="339" y="473" width="4" height="98" rx="2" fill="#0C7FD9" stroke="none" stroke-width="1"/>
+<text x="356" y="487" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15.5" font-weight="700" fill="#191919" text-anchor="start">06  ReaderView · Canvas</text>
+<text x="654" y="486" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">自绘</text>
+<text x="356" y="510" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">SCROLL 连续长文 + 惯性 / 越界阻尼 / 跨章续滚</text>
+<text x="356" y="530" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">COVER · SLIDE · NONE 翻页</text>
+<text x="356" y="550" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">选区手柄 · 划线 / 想法 · 朗读整段高亮</text>
+<polyline points="700,522 668,522" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<rect x="56" y="458" width="250" height="128" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="57" y="473" width="4" height="98" rx="2" fill="#9A7A43" stroke="none" stroke-width="1"/>
+<text x="74" y="487" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15.5" font-weight="700" fill="#191919" text-anchor="start">07  交互与回写</text>
+<text x="292" y="486" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.2" font-weight="500" fill="#8A857C" text-anchor="end">事件</text>
+<text x="74" y="510" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">翻页 · 选句 · 自动阅读</text>
+<text x="74" y="530" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">听读 0.25–3× · 书内搜索</text>
+<text x="74" y="550" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#5C5A55" text-anchor="start">书签 / 划线 / 想法 → annotations</text>
+<polyline points="338,522 306,522" fill="none" stroke="#0C7FD9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-0C7FD9)"/>
+<rect x="56" y="634" width="1168" height="88" rx="14" fill="#FFFFFF" stroke="#E3DED4" stroke-width="1.1"/>
+<rect x="57" y="649" width="4" height="58" rx="2" fill="#9A7A43" stroke="none" stroke-width="1"/>
+<text x="80" y="666" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="15" font-weight="700" fill="#191919" text-anchor="start">进度回写 · ProgressEntity(bookId, chapterUid, charOffset, percent, updatedAt)</text>
+<text x="80" y="692" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.6" font-weight="400" fill="#5C5A55" text-anchor="start">下次打开、换书源或换设备恢复备份时，按 charOffset（或章节百分比）回到原句；「原进度」按钮回到最近一次跳转前的锚点。</text>
+<marker id="ah-9A7A43" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9A7A43"/></marker>
+<polyline points="181,586 181,634" fill="none" stroke="#9A7A43" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-9A7A43)"/>
+<rect x="151.2" y="598" width="59.6" height="18" rx="6" fill="#F7F5F1" stroke="none" stroke-width="1"/>
+<text x="181" y="611.5" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="11.5" font-weight="600" fill="#9A7A43" text-anchor="middle">写入进度</text>
+<text x="56" y="762" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12.2" font-weight="400" fill="#8A857C" text-anchor="start">性能取舍：管理器按需懒加载 · 三个 Tab 常驻 · 封面字节级 LRU · 书架派生数据并发查询 · 书源正文按需缓存，下载全书后离线可读。</text>
+<text x="56" y="786" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','HarmonyOS Sans SC',sans-serif" font-size="12" font-weight="400" fill="#8A857C" text-anchor="start">对应实现：ReaderFragment.kt · ReaderView.kt · ReaderConfig.kt · BookContentProvider.kt · LocalContentProvider.kt · SourceContentProvider.kt</text>
+</svg>

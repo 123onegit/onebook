@@ -1,2 +1,151 @@
-# onbook
-一款现代化电子书阅读器
+# ONEBOOK（一书）阅读器
+
+**本地优先的 Android 阅读器** —— 导入 TXT / EPUB，用自己的书源找书。不登录，不卖书，不推内容，所有数据留在本机。
+
+Android 8.0+ · v0.2.0 · Apache-2.0 License
+
+GitHub 仓库：[123onegit/onebook](https://github.com/123onegit/onebook)
+
+<p align="center">
+  <img src="docs/assets/screenshots/website/desktop/index-hero.png" alt="ONEBOOK 官网首页" width="860">
+</p>
+
+## 它是什么
+
+ONEBOOK 是一款现代化电子书阅读器：
+
+- **本地导入** TXT / EPUB，自动识别 UTF-8、GBK 等编码并按章节切分；支持选文件、扫描文件夹、Wi-Fi 传书，也能从文件管理器或其他应用直接「用 ONEBOOK 打开」。
+- **书源** 兼容开源阅读（Legado）格式的 JSON 规则，由你自行导入与维护；导入后自动检测可用状态，搜索、目录、正文三段可单独测试。书城聚合所有可用书源的发现页。
+- **自研阅读器** Canvas 自绘排版，进度按字符位置锚定 —— 改字号、换主题、重新分页都不丢位置。默认上下连续滚动，另有覆盖、左右滑动、无动画三种翻页；四套纸色主题。
+- **听读与自动阅读** 调用系统离线 TTS，整段高亮跟随，语速 0.25–3×；自动阅读按段落推进，也可 0.25–3× 调速。
+- **下载全书** 书源书籍逐章缓存并导出为 TXT 到 `Download/ONEBOOK/`，之后断网也能读。
+- **书签 · 划线 · 想法** 统一汇总在「笔记与书签」，点击直达原文位置；整库可备份为单个 zip。
+- **插件中心** 有声朗读、书源、离线下载、本地导入、数据备份五个内置插件可独立开关；扩展插件是一个 JSON 文件，导入后补上一组书源。
+- **三无** 无账号、无广告 / 无书城、无遥测。没有统计埋点，没有崩溃上报，网络请求只发往你在书源里填写的域名。
+
+仓库同时包含一个 **Windows 桌面版**（Electron，核心功能与 Android 版对齐）和 **官网静态站点** 的完整源码。
+
+## 架构
+
+![整体架构](docs/architecture/diagrams/system-overview.svg)
+
+- `apps/android`：Kotlin · 原生 View · 单 Activity + Fragment · Room · QuickJS · OkHttp · Jsoup
+- `apps/desktop`：Electron 32 · 主进程（Node）· 原生 DOM 渲染层
+- `apps/web`：原生 HTML / CSS / JS 静态站点
+
+两端共用同一套分层：**界面层 → 能力层（导入 / 书源 / 听读 / 插件）→ 内容抽象 `BookContentProvider` → 数据层（Room / 本地 JSON 仓库）**。完整架构图与设计决策见 [docs/architecture/README.md](docs/architecture/README.md)。
+
+## 截图
+
+官网桌面端：
+
+<p align="center">
+  <img src="docs/assets/screenshots/website/desktop/index.png" alt="官网首页（桌面端整页）" width="820">
+</p>
+
+| 功能页 | 界面页 | 下载页 |
+| --- | --- | --- |
+| <img src="docs/assets/screenshots/website/desktop/features.png" width="270" alt="功能页"> | <img src="docs/assets/screenshots/website/desktop/preview.png" width="270" alt="界面页"> | <img src="docs/assets/screenshots/website/desktop/download.png" width="270" alt="下载页"> |
+
+应用界面示意（来自官网界面页，实际界面以应用为准）：
+
+| 书架 | 书城 | 阅读器 | 我的 |
+| --- | --- | --- | --- |
+| <img src="docs/assets/screenshots/app-ui/01-shelf.png" width="180" alt="书架"> | <img src="docs/assets/screenshots/app-ui/02-store.png" width="180" alt="书城"> | <img src="docs/assets/screenshots/app-ui/03-reader.png" width="180" alt="阅读器"> | <img src="docs/assets/screenshots/app-ui/04-mine.png" width="180" alt="我的"> |
+
+更多截图（移动端整页、阅读主题）见 [docs/guides/screenshots.md](docs/guides/screenshots.md)。
+
+## 仓库结构
+
+```
+.
+├── apps/
+│   ├── android/                 Android 客户端（Kotlin · 单 :app 模块）
+│   │   ├── app/src/main/java/com/onebook/reader/
+│   │   │   ├── reader/          自绘阅读器（ReaderView / ReaderFragment / PageSplitter）
+│   │   │   ├── source/          书源模型、规则引擎、HTTP、仓储、搜索、测试、导入
+│   │   │   ├── content/         导入、内容抽象、下载全书、备份、Wi-Fi 传书
+│   │   │   ├── tts/             系统 TTS 听读
+│   │   │   ├── plugin/          插件管理
+│   │   │   ├── data/            Room 数据库、Prefs、SecureStore
+│   │   │   └── ui/              书架、书城、我的、导入中心、插件中心
+│   │   └── app/src/main/res/    布局、图标、主题、文案
+│   │
+│   ├── desktop/                 Windows 桌面版（Electron 32）
+│   │   ├── src/main/            主进程：存储、书源仓储、规则引擎、HTTP、导入、备份、下载、传书
+│   │   ├── src/renderer/        渲染层：书架、书城、书源管理、阅读器、我的
+│   │   ├── scripts/             图标生成脚本
+│   │   └── test/                核心逻辑离线自测（31 项）
+│   │
+│   └── web/                     官网静态站点（HTML + CSS + 原生 JS）
+│       └── download/            已签名的 v0.2.0 正式版 APK
+│
+├── docs/
+│   ├── architecture/            架构文档与架构图（diagrams/*.svg）
+│   ├── guides/                  构建、书源格式、插件、截图索引
+│   ├── assets/brand/            LOGO 源文件、各尺寸导出、社交预览图、品牌规范
+│   ├── assets/screenshots/      网站截图（桌面端 / 移动端）与界面示意
+│   ├── privacy.md               数据与隐私
+│   └── faq.md                   常见问题
+│
+├── .github/                     Issue / PR 模板、CI
+├── README.md · README.en.md
+├── CHANGELOG.md · CONTRIBUTING.md · SECURITY.md · LICENSE
+```
+
+## 快速开始
+
+```bash
+# Android —— 需要 JDK 17 与 Android SDK Platform 35
+cd apps/android
+./gradlew :app:assembleDebug          # Windows: gradlew.bat :app:assembleDebug
+# 产物：app/build/outputs/apk/debug/app-debug.apk
+
+# Windows 桌面版 —— 需要 Node.js 20+
+cd apps/desktop
+npm install
+npm start                             # 启动 Electron 应用
+npm test                              # 核心逻辑离线自测（31 项）
+npm run build                         # 打包到 apps/desktop/release/
+
+# 官网 —— 纯静态站点
+cd apps/web
+python -m http.server 8080            # 打开 http://localhost:8080
+```
+
+发布构建需要你自己的签名：复制 `apps/android/keystore.properties.example` 为 `keystore.properties` 并填入 keystore 信息，然后执行 `./gradlew :app:assembleRelease`；未提供时产出未签名 APK。详见 [docs/guides/building.md](docs/guides/building.md)。
+
+## 文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [docs/README.md](docs/README.md) | 文档总索引与推荐阅读顺序 |
+| [docs/architecture/README.md](docs/architecture/README.md) | 整体架构、设计原则、分层、关键架构决策 |
+| [docs/architecture/android.md](docs/architecture/android.md) | Android 模块划分、启动与导航、界面与能力协作、插件门控 |
+| [docs/architecture/desktop.md](docs/architecture/desktop.md) | Windows 版进程边界、主进程模块、与 Android 的对应、测试架构 |
+| [docs/architecture/reader-engine.md](docs/architecture/reader-engine.md) | 阅读链路：内容抽象、排版配置、ReaderView、自动阅读与听读、进度回写 |
+| [docs/architecture/source-engine.md](docs/architecture/source-engine.md) | 书源引擎：调度、URL 模板、HTTP、规则求值、发现页、健康度 |
+| [docs/architecture/data-model.md](docs/architecture/data-model.md) | 七张表、关系、文件布局、备份格式与数据生命周期 |
+| [docs/guides/building.md](docs/guides/building.md) | 三端的环境要求、构建、签名、测试与发布检查清单 |
+| [docs/guides/book-sources.md](docs/guides/book-sources.md) | 书源 JSON 字段、规则语法支持范围、不支持的能力 |
+| [docs/guides/plugins.md](docs/guides/plugins.md) | 内置插件开关与扩展书源插件包格式 |
+| [docs/guides/screenshots.md](docs/guides/screenshots.md) | 截图与品牌素材索引 |
+| [docs/assets/brand/README.md](docs/assets/brand/README.md) | LOGO 源文件、配色、字体与使用规范 |
+| [docs/privacy.md](docs/privacy.md) | 数据与隐私、权限清单、合规边界 |
+| [docs/faq.md](docs/faq.md) | 使用与开发常见问题 |
+| [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | 版本记录、贡献指南、安全说明 |
+
+## 书源与合规
+
+- 本仓库 **不包含任何书源地址、书籍内容或书籍封面**；官网与文档中的书名、作者、封面、书源名称均为示意内容。
+- 书源是通用的网页 / 文本解析规则，由使用者自行导入与维护。请确保来源合法，并遵守目标网站的使用条款与所在地法律法规。
+- 不破解 DRM，不绕过付费墙。请仅导入、下载与阅读你拥有合法权利或已获授权的内容。
+- 首次启动会展示「版权与合规提示」，确认知悉后方可使用。
+
+## 贡献
+
+欢迎提交 Issue 与 Pull Request。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全相关问题请按 [SECURITY.md](SECURITY.md) 的方式反馈。
+
+## 许可
+
+[Apache License 2.0](LICENSE) © 2026 ONEBOOK contributors

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>常见问题 — ONEBOOK（一书）阅读器 · 干净的 Android 阅读器</title>
+  <meta name="description" content="ONEBOOK 常见问题：是否需要登录、是否收费、书源从哪里来、支持哪些本地格式、下载的书保存在哪、旧版本如何升级、是否收集数据。">
+  <meta name="theme-color" content="#F7F5F1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ONEBOOK（一书）阅读器">
+  <meta property="og:title" content="常见问题 — ONEBOOK（一书）阅读器">
+  <meta property="og:description" content="关于登录、收费、书源、格式、保存位置与数据隐私的说明。">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ONEBOOK 首页">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span class="brand-text">ONEBOOK</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="preview.html">界面</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html" class="active" aria-current="page">常见问题</a>
+      <a class="btn btn-primary btn-sm nav-dl" href="download/onebook-0.2.0.apk" download>下载 APK</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="download.html">下载 APK</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero center">
+    <div class="container">
+      <p class="eyebrow">常见问题</p>
+      <h1>你可能想知道</h1>
+      <p class="lead">更多细节，以应用内的说明为准。</p>
+    </div>
+  </section>
+
+  <section class="section first">
+    <div class="container">
+      <div class="faq-list narrow">
+        <details class="faq reveal" open>
+          <summary>需要注册或登录吗？</summary>
+          <p>不需要。没有账号体系，书架、进度、书签与笔记都保存在本机。卸载前可在「我的 → 备份与恢复」导出备份。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>ONEBOOK 收费吗？有广告吗？</summary>
+          <p>免费，没有广告，没有会员，也没有内购。应用是纯工具，不卖书，不提供内容。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>书源从哪里来？</summary>
+          <p>应用不内置、不分发、不推荐任何书源。你可以导入自己保存的书源 JSON（兼容开源阅读格式），也可以在书源管理里手动新建。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>支持哪些本地格式？</summary>
+          <p>TXT 与 EPUB。可以选择单个文件、扫描整个文件夹、通过 Wi-Fi 传书，或在文件管理器、微信里用「其他应用打开」直接交给 ONEBOOK。导入时自动识别 UTF-8、GBK 等编码并按章节切分。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>下载的书保存在哪？</summary>
+          <p>书源书籍在阅读器右上角点击下载，全部章节会导出为 TXT，保存在手机 Download/ONEBOOK/ 文件夹。已缓存的章节断网也能读。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>装过旧版本，能直接覆盖安装吗？</summary>
+          <p>更名前安装的旧版包名不同（com.onebook.reader 之前），无法直接覆盖。请先在旧版「我的 → 备份与恢复」导出备份，卸载旧版后再安装本版，安装完成后恢复备份。从本版开始，后续版本可直接覆盖升级。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>支持哪些 Android 版本？</summary>
+          <p>Android 8.0 及以上。听读功能调用系统朗读引擎，若手机没有中文语音包，可在系统设置中安装后再使用。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>会收集我的数据吗？</summary>
+          <p>不会。没有统计埋点，没有崩溃上报；网络请求只发往你在书源里自己填写的域名。详细说明见「合规与版权」。</p>
+        </details>
+      </div>
+
+      <div class="cta-band reveal" style="margin-top:44px">
+        <div>
+          <h2>还有别的疑问？</h2>
+          <p>合规边界、数据隐私与版权提示，都写在合规说明里。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="compliance.html">合规与版权</a>
+          <a class="btn btn-ghost btn-lg" href="download.html">前往下载</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="ONEBOOK 首页">
+        <img src="assets/logo.svg" width="32" height="32" alt="">
+        <span class="brand-text">ONEBOOK</span>
+      </a>
+      <p>本地优先 · 无账号 · 无遥测</p>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="features.html">功能</a>
+      <a href="preview.html">界面</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html">常见问题</a>
+      <a href="compliance.html">合规与版权</a>
+    </nav>
+    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 仅提供 Android 客户端</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

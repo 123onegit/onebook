@@ -1,0 +1,34 @@
+# ONEBOOK（一书）阅读器 · 官网
+
+纯静态站点，无构建步骤、无外部依赖。
+
+## 本地预览
+
+```bash
+python -m http.server 8080
+# 打开 http://localhost:8080
+```
+
+也可以直接打开 `index.html`（全部使用相对路径）。
+
+## 页面
+
+| 文件 | 内容 |
+| --- | --- |
+| `index.html` | 首页：首屏、三个「无」、功能概览、四个界面示意、下载 CTA、合规说明 |
+| `features.html` | 六项功能详情、插件中心、四步流程 |
+| `preview.html` | 书架 / 书城 / 阅读器 / 我的界面示意与四套阅读主题 |
+| `download.html` | 版本信息、SHA-256 校验、安装步骤、更新日志、升级说明 |
+| `faq.html` | 常见问题 |
+| `compliance.html` | 合规与版权 |
+| `404.html` | 404 页 |
+
+资源：`css/style.css`、`js/main.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`、`download/onebook-0.2.0.apk`。
+
+## 发布新版本
+
+1. 替换 `download/` 下的 APK 文件名。
+2. 更新 `index.html`、`download.html`、`compliance.html` 中的版本号、体积、SHA-256、更新日志与下载链接（搜索 `0.2.0` 与 `onebook-0.2.0.apk`）。
+3. 重新生成 `docs/assets/screenshots/website/` 下的截图（见 [../../docs/guides/screenshots.md](../../docs/guides/screenshots.md)）。
+
+品牌素材与配色规范见 [../../docs/assets/brand/README.md](../../docs/assets/brand/README.md)。
