@@ -21,6 +21,8 @@ Repository: [123onegit/onebook](https://github.com/123onegit/onebook)
 - **Plugin center** — five built-in plugins can be toggled individually; external JSON plugin packages add a group of book sources.
 - **Nothing else** — no account, no ads, no store, no analytics, no crash reporting.
 
+**Book source downloads** — recommended third-party site: [gooj.top](https://gooj.top/) (novel book sources with availability checks; maintained independently — verify legality yourself).
+
 ## Downloads
 
 | Platform | File | Version | Size |
