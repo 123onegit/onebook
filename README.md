@@ -23,7 +23,23 @@ ONEBOOK 是一款现代化电子书阅读器：
 - **插件中心** 有声朗读、书源、离线下载、本地导入、数据备份五个内置插件可独立开关；扩展插件是一个 JSON 文件，导入后补上一组书源。
 - **三无** 无账号、无广告 / 无书城、无遥测。没有统计埋点，没有崩溃上报，网络请求只发往你在书源里填写的域名。
 
-仓库同时包含一个 **Windows 桌面版**（Electron，核心功能与 Android 版对齐）和 **官网静态站点** 的完整源码。
+仓库同时包含 **Windows 桌面版**（Electron，核心功能与 Android 版对齐）和 **官网静态站点** 的完整源码。
+
+## 下载
+
+| 平台 | 文件 | 版本 | 大小 |
+| --- | --- | --- | --- |
+| Android 8.0+ | [`onebook-0.2.0.apk`](apps/web/download/onebook-0.2.0.apk) | v0.2.0 | 9.2 MB |
+| Windows 10 / 11（x64）安装版 | [`onebook-0.1.0-setup.exe`](apps/web/download/onebook-0.1.0-setup.exe) | v0.1.0 | 77.1 MB |
+| Windows 10 / 11（x64）便携版 | [`onebook-0.1.0-portable.exe`](apps/web/download/onebook-0.1.0-portable.exe) | v0.1.0 | 77.0 MB |
+
+下载页：`apps/web/download.html`。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，选择「更多信息 → 仍要运行」。
+
+SHA-256：
+
+- Android APK：`473EE4296AC28792499C521AA37DF5A160E12503DE2F4C44BDC4F47704165635`
+- Windows 安装版：`A80EA20770D19CD9D93EA8EE6EFCEC42BB16C3F561F834214D12C70CB98AE116`
+- Windows 便携版：`B997247120B70B7447FFD164E2BAAD9B40A794ECF6D15BC5B01ECCA9ED7C8756`
 
 ## 架构
 
@@ -78,7 +94,7 @@ ONEBOOK 是一款现代化电子书阅读器：
 │   │   └── test/                核心逻辑离线自测（31 项）
 │   │
 │   └── web/                     官网静态站点（HTML + CSS + 原生 JS）
-│       └── download/            已签名的 v0.2.0 正式版 APK
+│       └── download/            Android APK v0.2.0 · Windows 安装版 / 便携版 v0.1.0
 │
 ├── docs/
 │   ├── architecture/            架构文档与架构图（diagrams/*.svg）

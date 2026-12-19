@@ -23,12 +23,20 @@ python -m http.server 8080
 | `compliance.html` | 合规与版权 |
 | `404.html` | 404 页 |
 
-资源：`css/style.css`、`js/main.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`、`download/onebook-0.2.0.apk`。
+资源：`css/style.css`、`js/main.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`。
+
+下载目录 `download/`：
+
+| 文件 | 平台 | 版本 |
+| --- | --- | --- |
+| `onebook-0.2.0.apk` | Android 8.0+ | v0.2.0 |
+| `onebook-0.1.0-setup.exe` | Windows 10 / 11（x64）安装版 | v0.1.0 |
+| `onebook-0.1.0-portable.exe` | Windows 10 / 11（x64）便携版 | v0.1.0 |
 
 ## 发布新版本
 
-1. 替换 `download/` 下的 APK 文件名。
-2. 更新 `index.html`、`download.html`、`compliance.html` 中的版本号、体积、SHA-256、更新日志与下载链接（搜索 `0.2.0` 与 `onebook-0.2.0.apk`）。
+1. 替换 `download/` 下对应平台的安装包文件名。
+2. 更新 `index.html`、`download.html`、`compliance.html`、`faq.html` 中的版本号、体积、SHA-256、更新日志与下载链接（搜索 `0.2.0`、`0.1.0`、`onebook-`）。
 3. 重新生成 `docs/assets/screenshots/website/` 下的截图（见 [../../docs/guides/screenshots.md](../../docs/guides/screenshots.md)）。
 
 品牌素材与配色规范见 [../../docs/assets/brand/README.md](../../docs/assets/brand/README.md)。

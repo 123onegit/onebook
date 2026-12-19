@@ -908,6 +908,11 @@ section[id] { scroll-margin-top: 84px; }
   border-radius: 34px;
   background: #fff;
 }
+.dl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.btn-outline { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #E3DED4; }
+.btn-outline:hover { transform: translateY(-1px); color: var(--brand); box-shadow: inset 0 0 0 1.5px #BFDDF5; }
+.plat-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.download-card + .download-card { margin-top: 22px; }
 .download-main .eyebrow { margin-bottom: 10px; }
 .download-main h2 {
   margin: 0 0 10px;
@@ -918,6 +923,7 @@ section[id] { scroll-margin-top: 84px; }
 .download-main h2 span { color: var(--brand); }
 .download-sub { margin: 0 0 28px; font-size: 16px; color: var(--ink-2); }
 .download-tip { margin: 14px 0 26px; font-size: 13.5px; line-height: 1.7; color: var(--ink-3); }
+.checksum + .checksum { margin-top: 10px; }
 
 .checksum {
   display: flex;

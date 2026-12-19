@@ -42,7 +42,7 @@ ONEBOOK（一书）阅读器由三个可独立构建的应用（`apps/android`�
 | --- | --- | --- | --- |
 | Android 客户端 | `apps/android` | Kotlin 2.2 · View 体系 · Room · QuickJS · OkHttp · Jsoup | [android.md](android.md) |
 | Windows 桌面版 | `apps/desktop` | Electron 32 · 原生 DOM · Node 主进程（cheerio · adm-zip） | [desktop.md](desktop.md) |
-| 官网 | `apps/web` | 原生 HTML / CSS / JS，无构建步骤 | [../guides/building.md#官网](../guides/building.md#官网) |
+| 官网 | `apps/web` | 原生 HTML / CSS / JS，无构建步骤；`download/` 存放 Android APK 与 Windows 安装版 / 便携版 | [../guides/building.md#官网](../guides/building.md#官网) |
 
 三端共同的视觉与文案基线：暖纸底 `#F7F5F1`、白卡 `#FFFFFF`、品牌蓝 `#0C7FD9`、正文 `#191919`；界面不画灰色边框线，用底色与白卡区分层级。品牌素材见 [../assets/brand/README.md](../assets/brand/README.md)。
 

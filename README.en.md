@@ -21,6 +21,16 @@ Repository: [123onegit/onebook](https://github.com/123onegit/onebook)
 - **Plugin center** — five built-in plugins can be toggled individually; external JSON plugin packages add a group of book sources.
 - **Nothing else** — no account, no ads, no store, no analytics, no crash reporting.
 
+## Downloads
+
+| Platform | File | Version | Size |
+| --- | --- | --- | --- |
+| Android 8.0+ | [`onebook-0.2.0.apk`](apps/web/download/onebook-0.2.0.apk) | v0.2.0 | 9.2 MB |
+| Windows 10 / 11 (x64) installer | [`onebook-0.1.0-setup.exe`](apps/web/download/onebook-0.1.0-setup.exe) | v0.1.0 | 77.1 MB |
+| Windows 10 / 11 (x64) portable | [`onebook-0.1.0-portable.exe`](apps/web/download/onebook-0.1.0-portable.exe) | v0.1.0 | 77.0 MB |
+
+The Windows build is an open-source build without commercial code signing; if SmartScreen warns about an unknown publisher, choose "More info → Run anyway". The download page is `apps/web/download.html`.
+
 ## Architecture
 
 ![System overview](docs/architecture/diagrams/system-overview.svg)
@@ -33,7 +43,7 @@ Layers shared by both clients: **UI → capabilities (import / sources / TTS / p
 apps/
   android/      Android client (Kotlin, View system, single :app module)
   desktop/      Windows desktop app (Electron 32, plain HTML/CSS/JS)
-  web/          Static official website with the signed v0.2.0 APK
+  web/          Static official website + download/ (Android APK, Windows setup / portable)
 docs/
   architecture/ Architecture documents + SVG diagrams
   guides/       Building, book-source format, plugins, screenshots index
