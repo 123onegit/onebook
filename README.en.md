@@ -1,14 +1,10 @@
 # ONEBOOK（一书）阅读器
 
-**A local-first Android reader.** Import TXT / EPUB, or find books with the book-source rules you configure yourself. No account, no store, no content bundled, no telemetry — all data stays on your device.
+**A local-first ebook reader.** Import TXT / EPUB, or find books with the book-source rules you configure yourself. No account, no store, no content bundled, no telemetry — all data stays on your device.
 
-[中文 README](README.md) · Android 8.0+ · v0.2.0 · Apache-2.0 License
+[中文 README](README.md) · Android 8.0+ (v0.2.0) · Windows 10 / 11 (v0.1.0) · Apache-2.0 License
 
 Repository: [123onegit/onebook](https://github.com/123onegit/onebook)
-
-<p align="center">
-  <img src="docs/assets/screenshots/website/desktop/index-hero.png" alt="ONEBOOK website home page" width="860">
-</p>
 
 ## Features
 
@@ -32,6 +28,41 @@ Repository: [123onegit/onebook](https://github.com/123onegit/onebook)
 | Windows 10 / 11 (x64) portable | [`onebook-0.1.0-portable.exe`](apps/web/download/onebook-0.1.0-portable.exe) | v0.1.0 | 77.0 MB |
 
 The Windows build is an open-source build without commercial code signing; if SmartScreen warns about an unknown publisher, choose "More info → Run anyway". The download page is `apps/web/download.html`.
+
+## Importing books & book sources
+
+### Local books (TXT / EPUB)
+
+**Android**
+
+1. On the shelf, tap 「导入」 at the top right (or 「导入书籍 / 书源」 on an empty shelf) to open the Import Center.
+2. Pick a method: 「选择文件」 to choose `.txt` / `.epub` files from the system file picker, 「扫描文件夹」 to scan a whole folder for txt / epub / book-source json, or 「Wi-Fi 传书」 to open the shown address in a browser on the same Wi-Fi network and upload files.
+3. Encoding (UTF-8 / GBK / GB18030 / UTF-16) is detected and chapters are split automatically. Imported books appear on the shelf; failed tasks can be retried from 「最近导入任务」.
+4. You can also open a file from a file manager or other apps with "Open with → ONEBOOK".
+
+**Windows desktop**
+
+1. Click 「导入」 at the top right of the shelf (or 「导入书籍 / 书源」 when empty) to open 「导入中心」, then use 「选择文件」 (multi-select TXT / EPUB) or 「扫描文件夹」 — or simply drag files into the window.
+2. Books are added to the shelf automatically; duplicate titles prompt for skip / keep a copy.
+
+### Book sources and finding books
+
+Book sources are JSON rules compatible with Legado (开源阅读). The app bundles no sources; download source files (`.json` / `.txt` / `.zip`) from third-party sites such as [gooj.top](https://gooj.top/) and import them as follows.
+
+**Android**
+
+1. Open the 「书源」 tab at the bottom, tap 「导入书源」 at the top right (also available on the empty state) and choose a local source file. Books included in the file are added to the shelf automatically.
+2. Source health is checked automatically (pending → checking → healthy / slow / failed). Tap a status badge to run the three-stage test (search → TOC → content) for a single source.
+3. To find books: tap 「多源搜索」 at the top right and enter a title or author (enabled sources are queried in parallel, results merged by title + author), or browse the store page by source / category, or use 「用此书源搜索书籍」 from a source's menu.
+4. While reading, use 「切换书源」 in reader settings to switch sources (progress is mapped by chapter title / percentage); 「下载全书」 caches every chapter and exports a TXT to `Download/ONEBOOK/`.
+
+**Windows desktop**
+
+1. In 「书源管理」 or 「书城」 on the left sidebar, click 「导入书源」 at the top right and choose a local `.json` / `.txt` / `.zip` file.
+2. Search from the top right for multi-source search, or use 「用此书源搜索书籍」 in a source's menu; open a result to view its TOC and add it to the shelf.
+3. 「切换书源」 and 「下载全书」 (exports to 「下载/ONEBOOK」 by default) work the same way.
+
+> Book-source rules are imported and maintained by the user. Make sure sources are legal, and do not use the app to break DRM or bypass paywalls. See [docs/guides/book-sources.md](docs/guides/book-sources.md) (Chinese) for the JSON format and rule syntax.
 
 ## Architecture
 

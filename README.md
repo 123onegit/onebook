@@ -1,14 +1,10 @@
 # ONEBOOK（一书）阅读器
 
-**本地优先的 Android 阅读器** —— 导入 TXT / EPUB，用自己的书源找书。不登录，不卖书，不推内容，所有数据留在本机。
+**本地优先的电子书阅读器** —— 导入 TXT / EPUB，用自己的书源找书。不登录，不卖书，不推内容，所有数据留在本机。
 
-Android 8.0+ · v0.2.0 · Apache-2.0 License
+Android 8.0+（v0.2.0）· Windows 10 / 11（v0.1.0）· Apache-2.0 License
 
 GitHub 仓库：[123onegit/onebook](https://github.com/123onegit/onebook)
-
-<p align="center">
-  <img src="docs/assets/screenshots/website/desktop/index-hero.png" alt="ONEBOOK 官网首页" width="860">
-</p>
 
 ## 它是什么
 
@@ -43,6 +39,47 @@ SHA-256：
 - Windows 安装版：`A80EA20770D19CD9D93EA8EE6EFCEC42BB16C3F561F834214D12C70CB98AE116`
 - Windows 便携版：`B997247120B70B7447FFD164E2BAAD9B40A794ECF6D15BC5B01ECCA9ED7C8756`
 
+## 导入教程
+
+### 一、导入本地书籍（TXT / EPUB）
+
+**Android**
+
+1. 打开书架，点右上角「导入」（书架为空时点「导入书籍 / 书源」），进入导入中心。
+2. 选择导入方式：
+   - **选择文件**：从系统文件选择器挑选 `.txt` / `.epub` 文件（可多选）。
+   - **扫描文件夹**：选中整个文件夹，自动检索其中的 txt / epub / 书源 json 并批量导入。
+   - **Wi-Fi 传书**：手机与电脑连同一 Wi-Fi，在电脑浏览器打开页面显示的地址，把文件拖进去或点击上传。
+3. 导入时自动识别编码（UTF-8 / GBK / GB18030 / UTF-16）并按章节切分；完成后书籍出现在书架，点开即可阅读。失败的任务可在导入中心「最近导入任务」里点击重试。
+4. 也可以在文件管理器、微信等应用里对文件选择「用其他应用打开 → ONEBOOK」，直接交给应用导入。
+
+**Windows 桌面版**
+
+1. 点书架右上角「导入」（空书架点「导入书籍 / 书源」）进入「导入中心」，点「选择文件」多选 TXT / EPUB；或用「扫描文件夹」批量导入；也可以直接把文件拖进窗口。
+2. 导入完成后书籍自动上架书架。遇到同名书籍会询问跳过、保留副本等处理方式。
+
+### 二、导入书源并找书
+
+书源是兼容开源阅读（Legado）格式的 JSON 规则，应用不内置任何书源。可到 [gooj.top](https://gooj.top/) 等第三方站点下载书源文件（`.json` / `.txt` / `.zip`），再按下面步骤导入。
+
+**Android**
+
+1. 点底部「书源」Tab（页面顶部为「书城 / 书源管理」），点右上角「导入书源」（还没有书源时，空态页也有「导入书源」按钮），选择本地书源文件。书源文件里如果附带书籍，会自动上架到书架。
+2. 导入后自动检测书源状态：待检测 → 检测中 → 健康 / 偏慢 / 失败。点击状态标签可对单个书源「运行三段测试（搜索 → 目录 → 正文）」，查看每段的结果与耗时。
+3. 找书：
+   - 点右上角「多源搜索」输入书名或作者，已启用的书源会并发检索，结果按「书名 + 作者」合并；点结果查看详情后「加入书架」或「开始阅读」。
+   - 或在「书城」按书源 / 栏目浏览各书源的发现页，「换一批」翻页，点卡片直达详情。
+   - 也可在书源列表中点某个书源的菜单「用此书源搜索书籍」，只用这一个源搜索。
+4. 阅读书源书籍时，可在阅读设置里「切换书源」，切换后按章节标题 / 百分比同步阅读进度；「下载全书」会把所有章节缓存并导出 TXT 到 `Download/ONEBOOK/`。
+
+**Windows 桌面版**
+
+1. 在左侧「书源管理」或「书城」页点右上角「导入书源」，选择本地 `.json` / `.txt` / `.zip` 书源文件；导入后自动检测状态，文件内含书籍时会自动上架。
+2. 找书：点右上角搜索进行多源搜索，或在书源菜单选「用此书源搜索书籍」；点结果查看目录后加入书架。
+3. 阅读中同样支持「切换书源」与「下载全书」（默认导出到「下载/ONEBOOK」）。
+
+> 书源规则由使用者自行导入与维护；请确保来源合法，勿用于破解 DRM 或绕过付费墙。书源 JSON 字段与规则语法见 [docs/guides/book-sources.md](docs/guides/book-sources.md)。
+
 ## 架构
 
 ![整体架构](docs/architecture/diagrams/system-overview.svg)
@@ -52,26 +89,6 @@ SHA-256：
 - `apps/web`：原生 HTML / CSS / JS 静态站点
 
 两端共用同一套分层：**界面层 → 能力层（导入 / 书源 / 听读 / 插件）→ 内容抽象 `BookContentProvider` → 数据层（Room / 本地 JSON 仓库）**。完整架构图与设计决策见 [docs/architecture/README.md](docs/architecture/README.md)。
-
-## 截图
-
-官网桌面端：
-
-<p align="center">
-  <img src="docs/assets/screenshots/website/desktop/index.png" alt="官网首页（桌面端整页）" width="820">
-</p>
-
-| 功能页 | 界面页 | 下载页 |
-| --- | --- | --- |
-| <img src="docs/assets/screenshots/website/desktop/features.png" width="270" alt="功能页"> | <img src="docs/assets/screenshots/website/desktop/preview.png" width="270" alt="界面页"> | <img src="docs/assets/screenshots/website/desktop/download.png" width="270" alt="下载页"> |
-
-应用界面示意（来自官网界面页，实际界面以应用为准）：
-
-| 书架 | 书城 | 阅读器 | 我的 |
-| --- | --- | --- | --- |
-| <img src="docs/assets/screenshots/app-ui/01-shelf.png" width="180" alt="书架"> | <img src="docs/assets/screenshots/app-ui/02-store.png" width="180" alt="书城"> | <img src="docs/assets/screenshots/app-ui/03-reader.png" width="180" alt="阅读器"> | <img src="docs/assets/screenshots/app-ui/04-mine.png" width="180" alt="我的"> |
-
-更多截图（移动端整页、阅读主题）见 [docs/guides/screenshots.md](docs/guides/screenshots.md)。
 
 ## 仓库结构
 
