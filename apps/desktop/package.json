@@ -1,7 +1,7 @@
 {
   "name": "onebook-desktop",
   "version": "0.1.0",
-  "description": "ONEBOOK Windows 版 · 本地导入与书源版阅读器（无账号、本地优先、无遥测）",
+  "description": "ONEBOOK（一书）阅读器 Windows 版 · 现代化简约电子书阅读器，丰富的插件功能（无账号、无广告、无遥测）",
   "main": "src/main/main.js",
   "author": "ONEBOOK",
   "license": "Apache-2.0",

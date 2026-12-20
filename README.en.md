@@ -1,6 +1,6 @@
 # ONEBOOK（一书）阅读器
 
-**A local-first ebook reader.** Import TXT / EPUB, or find books with the book-source rules you configure yourself. No account, no store, no content bundled, no telemetry — all data stays on your device.
+**A modern, minimal ebook reader with a rich plugin system.** A clean, restrained interface: import TXT / EPUB, or find books with the book-source rules you configure yourself. No account, no store, no content bundled, no telemetry — all data stays on your device.
 
 [中文 README](README.md) · Android 8.0+ (v0.2.0) · Windows 10 / 11 (v0.1.0) · Apache-2.0 License
 
@@ -14,7 +14,7 @@ Repository: [123onegit/onebook](https://github.com/123onegit/onebook) · Website
 - **Read aloud & auto-read** — system offline TTS and paragraph highlight, speed 0.25–3×; auto-read advances paragraph by paragraph at 0.25–3×.
 - **Download whole book** — cache every chapter and export a single TXT, readable offline afterwards.
 - **Bookmarks, highlights, notes** — collected in one place and jumping back to the exact line; one-file zip backup / restore of the whole library.
-- **Plugin center** — five built-in plugins can be toggled individually; external JSON plugin packages add a group of book sources.
+- **Rich plugins** — five built-in plugins (read aloud, book sources, offline download, local import, backup) can be toggled individually; external JSON plugin packages add a group of book sources.
 - **Nothing else** — no account, no ads, no store, no analytics, no crash reporting.
 
 **Book source downloads** — recommended third-party site: [gooj.top](https://gooj.top/) (novel book sources with availability checks; maintained independently — verify legality yourself).
