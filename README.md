@@ -4,7 +4,7 @@
 
 Android 8.0+（v0.2.0）· Windows 10 / 11（v0.1.0）· Apache-2.0 License
 
-GitHub 仓库：[123onegit/onebook](https://github.com/123onegit/onebook)
+GitHub 仓库：[123onegit/onebook](https://github.com/123onegit/onebook) · 官方网站：[onebookreader.click](https://onebookreader.click/)
 
 ## 它是什么
 

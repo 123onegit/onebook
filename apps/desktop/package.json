@@ -5,6 +5,7 @@
   "main": "src/main/main.js",
   "author": "ONEBOOK",
   "license": "Apache-2.0",
+  "homepage": "https://onebookreader.click/",
   "repository": {
     "type": "git",
     "url": "https://github.com/123onegit/onebook.git"

@@ -4,7 +4,7 @@
 
 [中文 README](README.md) · Android 8.0+ (v0.2.0) · Windows 10 / 11 (v0.1.0) · Apache-2.0 License
 
-Repository: [123onegit/onebook](https://github.com/123onegit/onebook)
+Repository: [123onegit/onebook](https://github.com/123onegit/onebook) · Website: [onebookreader.click](https://onebookreader.click/)
 
 ## Features
 
