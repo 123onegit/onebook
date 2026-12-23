@@ -21,7 +21,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cat > release-notes.md <<'EOF'
-          ## ONEBOOK（一书）阅读器 v0.2.0
+          ## ONEBOOK（一书）阅读器 v0.2.1
 
           现代化简约电子书阅读器 · 丰富的插件功能。无账号、无广告、无遥测。
 
@@ -29,18 +29,19 @@ jobs:
 
           | 平台 | 文件 | 版本 | 大小 |
           | --- | --- | --- | --- |
-          | Android 8.0+ | `onebook-0.2.0.apk` | v0.2.0 | 9.2 MB |
-          | Windows 10 / 11（x64）安装版 | `onebook-0.1.0-setup.exe` | v0.1.0 | 77.1 MB |
-          | Windows 10 / 11（x64）便携版 | `onebook-0.1.0-portable.exe` | v0.1.0 | 77.0 MB |
+          | Android 8.0+ | `onebook-0.2.1.apk` | v0.2.1 | 9.2 MB |
+          | Windows 10 / 11（x64）安装版 | `onebook-0.2.1-setup.exe` | v0.2.1 | 77.1 MB |
+          | Windows 10 / 11（x64）便携版 | `onebook-0.2.1-portable.exe` | v0.2.1 | 77.0 MB |
 
-          Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
+          Android 与 Windows 版本号统一为 v0.2.1。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
 
           ### 更新亮点
 
-          - Canvas 自绘阅读器：上下连续滚动（默认）、覆盖、左右滑动、无动画四种翻页，支持惯性、越界阻尼与跨章续滚
-          - 排版可调：字号 14–30、行距、段距、页边距；白、绿、黄、黑四套主题与夜间模式一键切换
-          - 书源与书城：兼容开源阅读（Legado）格式书源，多书源统一、切换书源并同步进度，内置规则引擎
-          - 导入与下载：TXT / EPUB 导入、Wi-Fi 传书、下载全书并导出 TXT、单文件 zip 备份与恢复
+          - 内置在线朗读：默认使用思必驰在线朗读引擎（68 个音色，含方言 / 童声 / 英文），可换音色、可导入 Legado 朗读源；在线不可用时自动回落系统离线 TTS
+          - 书城：结果缓存（先显示上次缓存再后台更新替换）；筛选条不再横向滚动，超出收进「更多」左侧弹层；加载限并发、最多聚合 120 本，书源多时不再卡顿
+          - 书源：添加书源只需填地址 + 名称 / 备注（选填）；书源管理支持一键清理失效书源（删除全部「失败」书源）
+          - 隐私：首次启用在线朗读会给出「内容外发告知」；可关闭「允许内容外发」，关闭后正文不出端、朗读一律走系统离线 TTS
+          - 阅读器与书源：兼容开源阅读（Legado）格式书源，多书源统一、切换书源并同步进度，内置规则引擎；TXT / EPUB 导入、Wi-Fi 传书、下载全书并导出 TXT、单文件 zip 备份与恢复
           - 插件中心：有声朗读、书源、离线下载、本地导入、数据备份五个内置插件可独立开关
 
           完整更新日志见仓库 [CHANGELOG.md](https://github.com/123onegit/onebook/blob/main/CHANGELOG.md)。
@@ -48,14 +49,14 @@ jobs:
           ### SHA-256 校验
 
           ```text
-          473EE4296AC28792499C521AA37DF5A160E12503DE2F4C44BDC4F47704165635  onebook-0.2.0.apk
-          A80EA20770D19CD9D93EA8EE6EFCEC42BB16C3F561F834214D12C70CB98AE116  onebook-0.1.0-setup.exe
-          B997247120B70B7447FFD164E2BAAD9B40A794ECF6D15BC5B01ECCA9ED7C8756  onebook-0.1.0-portable.exe
+          D48187E0F468D5BA472755A064DE86079454B40193EE5E887944595F558324DB  onebook-0.2.1.apk
+          05E07552767CD3F9A462CE40E5C84305C1B9BA466A29090D45BF3DA57AA0D0C7  onebook-0.2.1-setup.exe
+          450693A90BCA0A86DE7D7F30ED15850C425B611CB1AC8A38D993A9D1366B22D0  onebook-0.2.1-portable.exe
           ```
           EOF
           gh release create "$TAG" \
-            --title "ONEBOOK（一书）阅读器 v0.2.0" \
+            --title "ONEBOOK（一书）阅读器 v0.2.1" \
             --notes-file release-notes.md \
-            apps/web/download/onebook-0.2.0.apk \
-            apps/web/download/onebook-0.1.0-setup.exe \
-            apps/web/download/onebook-0.1.0-portable.exe
+            apps/web/download/onebook-0.2.1.apk \
+            apps/web/download/onebook-0.2.1-setup.exe \
+            apps/web/download/onebook-0.2.1-portable.exe

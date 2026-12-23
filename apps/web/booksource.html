@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>书源配置教程 — ONEBOOK（一书）阅读器 · 现代化简约电子书阅读器</title>
+  <meta name="description" content="ONEBOOK 书源配置教程：如何准备兼容开源阅读（Legado）格式的书源 JSON，在 Android 与 Windows 客户端导入书源、运行搜索 / 目录 / 正文三段测试、用书源搜索与书城发现页找书，以及常见失败原因排查。">
+  <meta name="theme-color" content="#F7F5F1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="msapplication-TileColor" content="#0C7FD9">
+  <meta name="msapplication-TileImage" content="/assets/ms-tile-144.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ONEBOOK（一书）阅读器">
+  <meta property="og:title" content="书源配置教程 — ONEBOOK（一书）阅读器">
+  <meta property="og:description" content="从导入书源、三段测试到多源搜索与书城发现页，一步步配好自己的书源。">
+  <meta property="og:url" content="https://onebookreader.click/booksource.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://onebookreader.click/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="书源配置教程 — ONEBOOK（一书）阅读器">
+  <meta name="twitter:description" content="从导入书源、三段测试到多源搜索与书城发现页，一步步配好自己的书源。">
+  <meta name="twitter:image" content="https://onebookreader.click/assets/og-cover.jpg">
+  <link rel="canonical" href="https://onebookreader.click/booksource.html">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "ONEBOOK 书源配置教程",
+    "description": "在 ONEBOOK（一书）阅读器中准备、导入、测试书源并用书源找书的完整步骤。",
+    "url": "https://onebookreader.click/booksource.html",
+    "inLanguage": "zh-CN",
+    "totalTime": "PT5M",
+    "tool": [
+      { "@type": "HowToTool", "name": "ONEBOOK（一书）阅读器（Android / Windows）" },
+      { "@type": "HowToSupply", "name": "兼容开源阅读（Legado）格式的书源 JSON 文件" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "准备书源文件", "url": "https://onebookreader.click/booksource.html#prepare", "text": "准备兼容开源阅读（Legado）格式的书源 JSON（.json / .txt / .zip），应用不内置任何书源。" },
+      { "@type": "HowToStep", "name": "导入书源", "url": "https://onebookreader.click/booksource.html#import", "text": "Android 在底部「书源」Tab 点右上角「导入书源」；Windows 在「书源管理」点右上角「导入书源」，导入后自动检测状态。" },
+      { "@type": "HowToStep", "name": "三段测试与筛选", "url": "https://onebookreader.click/booksource.html#test", "text": "点击状态标签运行搜索、目录、正文三段测试，停用失败或偏慢的书源。" },
+      { "@type": "HowToStep", "name": "用书源找书与阅读", "url": "https://onebookreader.click/booksource.html#search", "text": "用多源搜索或书城发现页找书，加入书架后可切换书源、下载全书导出 TXT。" }
+    ]
+  }
+  </script>
+  <!-- 字节跳动搜索（头条搜索）站点推送：用户浏览时自动推送当前页面链接，提高收录概率 -->
+  <script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?122600eba011f38e137afc21e99e88b3ef1c8e44b2736226bd38454165d1e2a6b3e414cba65c376eba389ba56d9ee0846cad2206506a6529fe6ee21a7373effb434c445cf6444b10ea9756ea44e128a6";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+  </script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="ONEBOOK 首页">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span class="brand-text">ONEBOOK</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="features.html">功能</a>
+      <a href="preview.html">界面</a>
+      <a href="booksource.html" class="active" aria-current="page">书源教程</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html">常见问题</a>
+      <a class="btn btn-primary btn-sm nav-dl" href="download.html">下载</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="download.html">下载</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span aria-hidden="true">/</span><span>书源教程</span>
+      </nav>
+      <p class="eyebrow">书源教程</p>
+      <h1>书源配置教程：从导入到找书</h1>
+      <p class="lead">ONEBOOK 不内置、不分发任何书源。准备好自己的书源 JSON，几步就能搭出属于自己的书城。</p>
+    </div>
+  </section>
+
+  <section class="section-soft first">
+    <div class="container">
+      <header class="section-head center reveal">
+        <p class="eyebrow">配置流程</p>
+        <h2>四步完成书源配置</h2>
+      </header>
+      <div class="flow">
+        <div class="flow-step reveal">
+          <span class="flow-num">01</span>
+          <h3>准备书源文件</h3>
+          <p>获取兼容开源阅读（Legado）格式的书源 JSON，也支持 <code>.txt</code> 与含 JSON 的 <code>.zip</code>。</p>
+        </div>
+        <div class="flow-step reveal">
+          <span class="flow-num">02</span>
+          <h3>添加书源</h3>
+          <p>在「书源」页点右上角「＋」填书源地址即可（名称、备注选填，规则自动获取）；也可以点「导入书源」选择文件或拖入窗口。
+        </div>
+        <div class="flow-step reveal">
+          <span class="flow-num">03</span>
+          <h3>三段测试与筛选</h3>
+          <p>点状态标签运行搜索、目录、正文三段测试，停用失败或偏慢的源，只留能用的。</p>
+        </div>
+        <div class="flow-step reveal">
+          <span class="flow-num">04</span>
+          <h3>搜索与阅读</h3>
+          <p>多源搜索或逛书城发现页，加入书架后可切换书源，还能下载全书导出 TXT。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section first">
+    <div class="container">
+      <div class="prose">
+
+        <article class="prose-card reveal" id="prepare">
+          <h2>一、准备书源文件</h2>
+          <p>ONEBOOK 兼容<strong>开源阅读（Legado）</strong>的书源 JSON 格式。应用本身不内置、不分发、不推荐任何书源；你可以使用自己编写或保存的书源文件，也可以到第三方站点 <a href="https://gooj.top/" target="_blank" rel="noopener">gooj.top</a>（小说书源下载与可用性检测）查找，请自行甄别并合法使用。</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg>单个书源对象、书源数组，或 <code>{ "sources": [ ... ] }</code> 这类包装结构</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>从分享文本中夹杂的 JSON 也能识别（按括号配对提取）</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>支持 UTF-8（含 BOM）、UTF-16、GB18030 编码，以及包含 JSON 的 zip</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>只有 <code>bookSourceUrl</code> 是必填项；缺少规则字段只提示，不阻断导入</li>
+          </ul>
+          <p style="margin-top:12px">重复导入时，应用会按 <code>bookSourceUrl</code> 更新已有规则，并保留原来的健康度与启停状态。</p>
+        </article>
+
+        <article class="prose-card reveal" id="import">
+          <h2>二、导入书源</h2>
+          <h3>Android 版</h3>
+          <ol class="steps">
+            <li><i>1</i><span>打开 ONEBOOK，点底部「书源」Tab（页面顶部为「书城 / 书源管理」）。</span></li>
+            <li><i>2</i><span><strong>填地址添加</strong>：点右上角「＋」，填书源地址（必填，地址需返回书源 JSON），名称、备注选填，规则会自动从该地址获取。</span></li>
+            <li><i>3</i><span><strong>导入文件</strong>：点右上角「导入书源」选择本地的书源文件（<code>.json</code> / <code>.txt</code> / <code>.zip</code>），也可以用「其他应用打开」把书源 JSON 分享给 ONEBOOK。</span></li>
+          </ol>
+          <h3>Windows 版</h3>
+          <ol class="steps">
+            <li><i>1</i><span><strong>填地址添加</strong>：在「书城」或「书源管理」页点右上角「＋」，填书源地址（必填），名称、备注选填，规则自动获取。</span></li>
+            <li><i>2</i><span><strong>导入文件</strong>：点右上角「导入书源」选择本地书源文件，也可以直接把文件拖进窗口；文件里如果附带书籍，会自动上架到书架。</span></li>
+          </ol>
+          <p style="margin-top:12px">导入完成后，应用会自动检测每个书源的状态：<strong>待检测 → 检测中 → 健康 / 偏慢 / 失败</strong>。检测在后台进行，最多 2 个并发，不影响你继续操作。</p>
+        </article>
+
+        <article class="prose-card reveal" id="test">
+          <h2>三、三段测试与筛选</h2>
+          <p>在书源列表里点击某个书源的状态标签，就能运行「<strong>三段测试</strong>」，每一段都会单独给出结果、条数与耗时：</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg><strong>搜索</strong>：用关键词检索，显示命中条数</li>
+            <li><svg class="icon"><use href="#i-check"/></svg><strong>目录</strong>：拉取书籍目录，显示章节数</li>
+            <li><svg class="icon"><use href="#i-check"/></svg><strong>正文</strong>：抽取章节正文，显示字符数</li>
+          </ul>
+          <p style="margin-top:12px">测试失败的常见原因会翻译成中文提示，例如源站 5xx、超时、TLS 失败、连接被重置、搜索 0 条、规则语法错误等。把「失败」或长期「偏慢」的书源停用，搜索和书城会更快。</p>
+          <p>每个书源的菜单里还可以单独「用此书源搜索书籍」、编辑、停用或删除。</p>
+        </article>
+
+        <article class="prose-card reveal" id="search">
+          <h2>四、用书源找书与阅读</h2>
+          <h3>多源搜索</h3>
+          <p>在书源页或书城点右上角「多源搜索」，输入书名或作者，所有已启用的书源会并发检索。结果按「书名 + 作者」合并，同一本书只显示一条并标注合并的书源数；点开详情后可「加入书架」或「开始阅读」。</p>
+          <h3>书城发现页</h3>
+          <p>底部「书源」Tab 顶部切到「书城」，会聚合所有<strong>已启用且配置了发现页（<code>exploreUrl</code>）</strong>的书源：可以按书源、栏目筛选（筛选超过 3 项会收进「更多」，点击后从左侧选择），「换一批」翻页，点卡片直达详情与目录；书城会先显示上次缓存，再在后台更新。应用不内置书城内容，书城里的每一本书都来自你自己导入的书源。</p>
+          <h3>切换书源与下载全书</h3>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg>在详情页、书架长按菜单或阅读设置里「切换书源」，按章节标题 / 百分比同步阅读进度</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>阅读器右上角「下载全书」会缓存全部章节，并导出为 TXT 到 <code>Download/ONEBOOK/</code>（Windows 为「下载/ONEBOOK」）</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>已缓存的章节断网也能继续读</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal" id="format">
+          <h2>五、书源规则与发现页速览</h2>
+          <p>书源 JSON 的主要字段与开源阅读（Legado）一致：<code>bookSourceUrl</code>、<code>bookSourceName</code>、<code>bookSourceGroup</code>、<code>enabled</code>、<code>enabledExplore</code>、<code>header</code>、<code>searchUrl</code>、<code>exploreUrl</code>、<code>ruleSearch</code>、<code>ruleExplore</code>、<code>ruleBookInfo</code>、<code>ruleToc</code>、<code>ruleContent</code> 等。</p>
+          <h3>规则语法支持范围</h3>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg>默认 JSoup 规则：<code>class.名称@tag.a@text</code>、索引、<code>!</code> 排除等经典写法</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>CSS 选择器（<code>@css:...</code>）、XPath 基础子集、JSONPath（<code>$.a.b[0]</code> 等）</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>JavaScript 规则（<code>@js:</code> / <code>&lt;js&gt;...&lt;/js&gt;</code>）、<code>{{...}}</code> 地址与文本模板</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>正则替换 <code>##正则##替换</code>、备选 <code>||</code>、合并 <code>&amp;&amp;</code>，以及地址后的请求选项（POST / body / headers / charset）</li>
+          </ul>
+          <h3>发现页（exploreUrl）写法</h3>
+          <p>发现页支持三种写法，解析后生成「栏目名 → 地址」列表，地址里可用 <code>{{page}}</code> 翻页：</p>
+          <pre><code>玄幻::/list/xuanhuan/1.html   （文本行，每行一个栏目）
+
+[{"title":"玄幻","url":"/list/xuanhuan/{{page}}.html"}]   （JSON 数组）
+
+@js: ...   （整段 JS 生成上述任一结构）</code></pre>
+          <p style="margin-top:12px">当 <code>ruleExplore</code> 为空时会自动回退使用 <code>ruleSearch</code>；完全没有 <code>exploreUrl</code> 的书源不会出现在书城，但仍可通过多源搜索使用。</p>
+        </article>
+
+        <article class="prose-card reveal" id="plugins">
+          <h2>六、插件与书源</h2>
+          <p>书源本身就是「插件中心」里的五个内置插件之一（有声朗读、书源、离线下载、本地导入、数据备份），用不到可以单独关掉。关闭「书源」插件后，书城 Tab 会隐藏，搜索、书源导入与书源书阅读入口会同步停用；重新打开即可恢复。</p>
+          <p><strong>扩展插件（书源插件包）</strong>是一个 JSON 文件，导入后把一组书源加入书源库，并作为一个可以整体启停 / 卸载的单元出现在插件中心：关闭插件会同步停用其全部书源并保留原有健康度，卸载会删除其包含的书源（需确认）。</p>
+        </article>
+
+        <div id="troubleshoot">
+          <h2 style="margin:10px 0 14px;font-size:21px;font-weight:800">常见问题排查</h2>
+          <div class="faq-list">
+            <details class="faq reveal" open>
+              <summary>书源测试失败是什么原因？</summary>
+              <p>常见原因：源站返回 5xx、请求超时、TLS / 连接被重置、站点需要登录或浏览器验证（如 Cloudflare）、书源使用了当前不支持的能力（<code>webView</code>、<code>Packages.*</code> 等）。三段测试会给出具体的中文原因，可据此换源或修正规则。</p>
+            </details>
+            <details class="faq reveal">
+              <summary>哪些开源阅读的高级能力暂不支持？</summary>
+              <p>当前版本未实现：<code>webView</code> / 内置浏览器抓取（含 <code>webView:true</code> 与 <code>webJs</code>）、需要登录态（Cookie / Token）或签名的接口、<code>Packages.*</code> 原生扩展脚本，以及 Cloudflare 人机质询等需要浏览器校验的场景。遇到时会明确提示，而不是静默失败。</p>
+            </details>
+            <details class="faq reveal">
+              <summary>搜索不到书，或者书城是空的？</summary>
+              <p>先确认书源已启用且测试通过。书城只汇总「已启用且带发现页（<code>exploreUrl</code> / <code>enabledExplore</code>）」的书源；没有这类书源时，改用书架或书源页右上角的多源搜索即可。</p>
+            </details>
+            <details class="faq reveal">
+              <summary>导入书源会上传我的数据吗？</summary>
+              <p>不会。没有统计埋点与崩溃上报，书源规则、阅读进度和 Cookie 都保存在本机；网络请求只会发往你在书源里填写的域名与封面地址。</p>
+            </details>
+            <details class="faq reveal">
+              <summary>换手机或换电脑，书源怎么迁移？</summary>
+              <p>在「我的 → 备份与恢复」导出备份 zip（含书架、进度、标注与书源），在新设备上恢复即可。Android 与 Windows 版共用同一套书源格式与规则语义。</p>
+            </details>
+          </div>
+        </div>
+
+        <article class="prose-card reveal">
+          <h2>合规提示</h2>
+          <p>请仅使用你自行编写或来源合法的书源规则，并遵守目标网站的服务条款与所在地法律法规；不得将书源用于破解 DRM、绕过付费墙或批量抓取受版权保护的内容。详见 <a href="compliance.html">合规与版权</a>。</p>
+        </article>
+      </div>
+
+      <div class="cta-band reveal" style="margin-top:36px">
+        <div>
+          <h2>准备好配置你的第一个书源了吗？</h2>
+          <p>下载 ONEBOOK（Android / Windows 统一入口），导入书源后即可开始找书。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="download.html">
+            <svg class="icon"><use href="#i-download"/></svg>下载 ONEBOOK
+          </a>
+          <a class="btn btn-ghost btn-lg" href="faq.html">常见问题</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="ONEBOOK 首页">
+        <img src="assets/logo.svg" width="32" height="32" alt="">
+        <span class="brand-text">ONEBOOK</span>
+      </a>
+      <p>现代简约 · 丰富插件 · 无账号 · 无遥测</p>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="features.html">功能</a>
+      <a href="preview.html">界面</a>
+      <a href="booksource.html">书源教程</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html">常见问题</a>
+      <a href="compliance.html">合规与版权</a>
+      <a href="https://github.com/123onegit/onebook" target="_blank" rel="noopener">GitHub 开源仓库</a>
+    </nav>
+    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android 与 Windows 客户端</p>
+    <!-- friend-links:start -->
+    <section class="footer-friends" aria-labelledby="friend-links-title">
+      <h2 class="footer-friends-title" id="friend-links-title">友情链接</h2>
+      <div id="friend-links">
+        <ul class="friend-links">
+          <li><a href="https://lanerc.lol/" target="_blank" rel="noopener">Lanerc动漫</a></li>
+          <li><a href="https://auvfun.lol/" target="_blank" rel="noopener">auvfun动漫</a></li>
+          <li><a href="https://yiciyuanmhsite.com.cn/" target="_blank" rel="noopener">异次元漫画</a></li>
+        </ul>
+      </div>
+    </section>
+    <!-- friend-links:end -->
+    <script src="/friend-links.js" data-source="/friend-links.json" data-target="#friend-links"></script>
+  </div>
+</footer>
+
+<script src="js/main.js?v=2" defer></script>
+</body>
+</html>

@@ -123,7 +123,7 @@ python -m http.server 8080
 
 发布新版本时的检查清单：
 
-1. 更新 `apps/web/download/` 下的安装包（当前为 `onebook-0.2.0.apk`、`onebook-0.1.0-setup.exe`、`onebook-0.1.0-portable.exe`）。
+1. 更新 `apps/web/download/` 下的安装包（当前为 `onebook-0.2.1.apk`、`onebook-0.2.1-setup.exe`、`onebook-0.2.1-portable.exe`）。
 2. 更新 `apps/web/index.html`、`download.html`、`compliance.html` 中的版本号、体积、SHA-256、更新日志与下载链接（搜索 `0.2.0`、`0.1.0`、`onebook-`）。
 3. 重新生成 `docs/assets/screenshots/website/` 下的网站截图（见 [screenshots.md](screenshots.md)）。
 4. 校验：桌面 1440 宽与移动 390 宽下首页、功能、界面、下载、FAQ、合规六个页面无横向滚动与错位。

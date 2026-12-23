@@ -4,16 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下载 — ONEBOOK（一书）阅读器 · Android 与 Windows</title>
-  <meta name="description" content="下载 ONEBOOK（一书）阅读器：Android 8.0 及以上（APK v0.2.0，9.2 MB）；Windows 10 / 11 x64（安装版 v0.1.0，77.1 MB；便携版 77.0 MB）。含安装步骤、SHA-256 校验值与升级说明。">
+  <meta name="description" content="下载 ONEBOOK（一书）阅读器：Android 8.0 及以上（APK v0.2.1，9.2 MB）；Windows 10 / 11 x64（安装版 v0.2.1，77.1 MB；便携版 77.0 MB）。含安装步骤、SHA-256 校验值与升级说明。">
   <meta name="theme-color" content="#F7F5F1">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="msapplication-TileColor" content="#0C7FD9">
+  <meta name="msapplication-TileImage" content="/assets/ms-tile-144.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ONEBOOK（一书）阅读器">
   <meta property="og:title" content="下载 ONEBOOK（一书）阅读器 · Android 与 Windows">
   <meta property="og:description" content="Android 与 Windows 客户端 · 免费无广告。">
+  <meta property="og:url" content="https://onebookreader.click/download.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://onebookreader.click/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="下载 ONEBOOK（一书）阅读器 · Android 与 Windows">
+  <meta name="twitter:description" content="Android 与 Windows 客户端 · 免费无广告。">
+  <meta name="twitter:image" content="https://onebookreader.click/assets/og-cover.jpg">
+  <link rel="canonical" href="https://onebookreader.click/download.html">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <!-- 字节跳动搜索（头条搜索）站点推送：用户浏览时自动推送当前页面链接，提高收录概率 -->
+  <script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?122600eba011f38e137afc21e99e88b3ef1c8e44b2736226bd38454165d1e2a6b3e414cba65c376eba389ba56d9ee0846cad2206506a6529fe6ee21a7373effb434c445cf6444b10ea9756ea44e128a6";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+  </script>
 </head>
 <body>
 
@@ -30,14 +55,15 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="ONEBOOK 首页">
+    <a class="brand" href="/" aria-label="ONEBOOK 首页">
       <img src="assets/logo.svg" width="36" height="36" alt="">
       <span class="brand-text">ONEBOOK</span>
     </a>
     <nav class="nav" id="nav" aria-label="主导航">
-      <a href="index.html">首页</a>
+      <a href="/">首页</a>
       <a href="features.html">功能</a>
       <a href="preview.html">界面</a>
+      <a href="booksource.html">书源教程</a>
       <a href="download.html" class="active" aria-current="page">下载</a>
       <a href="faq.html">常见问题</a>
       <a class="btn btn-primary btn-sm nav-dl" href="download.html">下载</a>
@@ -56,7 +82,7 @@
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="面包屑">
-        <a href="index.html">首页</a><span aria-hidden="true">/</span><span>下载</span>
+        <a href="/">首页</a><span aria-hidden="true">/</span><span>下载</span>
       </nav>
       <p class="eyebrow">下载</p>
       <h1>下载 ONEBOOK（一书）阅读器</h1>
@@ -70,16 +96,16 @@
       <div class="download-card reveal" id="android">
         <div class="download-main">
           <p class="eyebrow">Android 客户端</p>
-          <h2>ONEBOOK <span>v0.2.0</span></h2>
+          <h2>ONEBOOK <span>v0.2.1</span></h2>
           <p class="download-sub">Android 8.0 及以上 · 9.2 MB · 免费</p>
-          <a class="btn btn-primary btn-xl" href="download/onebook-0.2.0.apk" download>
+          <a class="btn btn-primary btn-xl" href="/go/dl1">
             <svg class="icon"><use href="#i-download"/></svg>立即下载 APK
           </a>
-          <p class="download-tip">若浏览器提示风险，请选择「仍要下载」。</p>
+          <p class="download-tip">点击按钮将跳转至夸克网盘下载页；下载完成后若浏览器提示风险，请选择「仍要下载」。</p>
 
           <div class="checksum">
             <span class="checksum-label">SHA-256</span>
-            <code id="sha256">473EE4296AC28792499C521AA37DF5A160E12503DE2F4C44BDC4F47704165635</code>
+            <code id="sha256">D48187E0F468D5BA472755A064DE86079454B40193EE5E887944595F558324DB</code>
             <button class="copy-btn" type="button" data-copy="#sha256" aria-label="复制 SHA-256 校验值">
               <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
             </button>
@@ -98,28 +124,25 @@
       </div>
 
       <div class="info-grid reveal">
-        <div class="info-tile"><small>版本</small><b>v0.2.0（首个正式版）</b></div>
-        <div class="info-tile"><small>安装包大小</small><b>9.2 MB（9,670,292 字节）</b></div>
+        <div class="info-tile"><small>版本</small><b>v0.2.1（正式版）</b></div>
+        <div class="info-tile"><small>安装包大小</small><b>9.2 MB（9,703,168 字节）</b></div>
         <div class="info-tile"><small>系统要求</small><b>Android 8.0 及以上</b></div>
         <div class="info-tile"><small>应用包名</small><b>com.onebook.reader</b></div>
-        <div class="info-tile"><small>发布日期</small><b>2026-12-19</b></div>
+        <div class="info-tile"><small>发布日期</small><b>2026-12-23</b></div>
         <div class="info-tile"><small>签名</small><b>正式版签名</b></div>
       </div>
 
       <div class="changelog reveal">
         <div class="changelog-head">
           <h3>更新日志</h3>
-          <span>v0.2.0 · 2026-12-19</span>
+          <span>v0.2.1 · 2026-12-23</span>
         </div>
-        <ul class="tags" aria-label="0.2.0 更新要点">
-          <li>更名 ONEBOOK（一书）阅读器</li>
-          <li>首个正式版</li>
-          <li>插件中心</li>
-          <li>下载全书</li>
-          <li>书签与笔记</li>
-          <li>听读语速 0.25–3×</li>
-          <li>阅读器新布局</li>
-          <li>启动与切换提速</li>
+        <ul class="tags" aria-label="0.2.1 更新要点">
+          <li>内置思必驰在线朗读</li>
+          <li>不可用自动回落系统 TTS</li>
+          <li>68 个音色可选</li>
+          <li>支持导入 Legado 朗读源</li>
+          <li>Android / Windows 统一 v0.2.1</li>
         </ul>
       </div>
     </div>
@@ -134,25 +157,25 @@
       <div class="download-card reveal">
         <div class="download-main">
           <p class="eyebrow">Windows 客户端</p>
-          <h2>ONEBOOK <span>v0.1.0</span></h2>
+          <h2>ONEBOOK <span>v0.2.1</span></h2>
           <p class="download-sub">Windows 10 / 11（x64）· 77.1 MB · 免费</p>
           <div class="dl-actions">
-            <a class="btn btn-primary btn-xl" href="download/onebook-0.1.0-setup.exe" download>
+            <a class="btn btn-primary btn-xl" href="/go/dl2">
               <svg class="icon"><use href="#i-download"/></svg>下载安装版
             </a>
-            <a class="btn btn-outline btn-xl" href="download/onebook-0.1.0-portable.exe" download>下载便携版</a>
+            <a class="btn btn-outline btn-xl" href="/go/dl3">下载便携版</a>
           </div>
-          <p class="download-tip">安装版带开始菜单与桌面快捷方式；便携版免安装，双击即用。</p>
+          <p class="download-tip">点击按钮将跳转至夸克网盘下载页（安卓与 Windows 统一入口）；安装版带开始菜单与桌面快捷方式，便携版免安装、双击即用。</p>
           <div class="checksum">
             <span class="checksum-label">安装版 SHA-256</span>
-            <code id="sha-wins">A80EA20770D19CD9D93EA8EE6EFCEC42BB16C3F561F834214D12C70CB98AE116</code>
+            <code id="sha-wins">05E07552767CD3F9A462CE40E5C84305C1B9BA466A29090D45BF3DA57AA0D0C7</code>
             <button class="copy-btn" type="button" data-copy="#sha-wins" aria-label="复制安装版 SHA-256 校验值">
               <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
             </button>
           </div>
           <div class="checksum">
             <span class="checksum-label">便携版 SHA-256</span>
-            <code id="sha-winp">B997247120B70B7447FFD164E2BAAD9B40A794ECF6D15BC5B01ECCA9ED7C8756</code>
+            <code id="sha-winp">450693A90BCA0A86DE7D7F30ED15850C425B611CB1AC8A38D993A9D1366B22D0</code>
             <button class="copy-btn" type="button" data-copy="#sha-winp" aria-label="复制便携版 SHA-256 校验值">
               <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
             </button>
@@ -164,18 +187,18 @@
           <ol class="steps">
             <li><i>1</i><span>下载安装版后双击运行，按向导选择安装目录。</span></li>
             <li><i>2</i><span>若出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。</span></li>
-            <li><i>3</i><span>便携版无需安装，双击 ONEBOOK-0.1.0-portable.exe 即可。</span></li>
+            <li><i>3</i><span>便携版无需安装，双击 ONEBOOK-0.2.1-portable.exe 即可。</span></li>
           </ol>
           <p class="download-note">Windows 版为开源构建，未做商业代码签名。数据保存在 %APPDATA%\OneBookDesktop，可在「我的 → 备份与恢复」导出备份。</p>
         </div>
       </div>
 
       <div class="info-grid reveal">
-        <div class="info-tile"><small>版本</small><b>v0.1.0</b></div>
-        <div class="info-tile"><small>安装版大小</small><b>77.1 MB（80,854,437 字节）</b></div>
-        <div class="info-tile"><small>便携版大小</small><b>77.0 MB（80,723,659 字节）</b></div>
+        <div class="info-tile"><small>版本</small><b>v0.2.1</b></div>
+        <div class="info-tile"><small>安装版大小</small><b>77.1 MB（80,866,401 字节）</b></div>
+        <div class="info-tile"><small>便携版大小</small><b>77.0 MB（80,735,592 字节）</b></div>
         <div class="info-tile"><small>系统要求</small><b>Windows 10 / 11（x64）</b></div>
-        <div class="info-tile"><small>发布日期</small><b>2026-12-19</b></div>
+        <div class="info-tile"><small>发布日期</small><b>2026-12-23</b></div>
         <div class="info-tile"><small>数据目录</small><b>%APPDATA%\OneBookDesktop</b></div>
       </div>
     </div>
@@ -193,7 +216,7 @@
           <p>下载 APK 后用系统安装器打开。按提示允许浏览器「安装未知应用」，安装完成后即可导入书籍或书源。</p>
         </div>
         <div class="upgrade-card reveal">
-          <h3>从 v0.2.0 起升级</h3>
+          <h3>从 v0.2.1 起升级</h3>
           <p>后续版本使用同一正式签名，下载新版 APK 直接覆盖安装即可，书架、进度、笔记与书源都会保留。</p>
         </div>
         <div class="upgrade-card reveal">
@@ -220,23 +243,38 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="index.html" aria-label="ONEBOOK 首页">
+      <a class="brand" href="/" aria-label="ONEBOOK 首页">
         <img src="assets/logo.svg" width="32" height="32" alt="">
         <span class="brand-text">ONEBOOK</span>
       </a>
-      <p>本地优先 · 无账号 · 无遥测</p>
+      <p>现代简约 · 丰富插件 · 无账号 · 无遥测</p>
     </div>
     <nav class="footer-nav" aria-label="页脚导航">
       <a href="features.html">功能</a>
       <a href="preview.html">界面</a>
+      <a href="booksource.html">书源教程</a>
       <a href="download.html">下载</a>
       <a href="faq.html">常见问题</a>
       <a href="compliance.html">合规与版权</a>
+      <a href="https://github.com/123onegit/onebook" target="_blank" rel="noopener">GitHub 开源仓库</a>
     </nav>
     <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android 与 Windows 客户端</p>
+    <!-- friend-links:start -->
+    <section class="footer-friends" aria-labelledby="friend-links-title">
+      <h2 class="footer-friends-title" id="friend-links-title">友情链接</h2>
+      <div id="friend-links">
+        <ul class="friend-links">
+          <li><a href="https://lanerc.lol/" target="_blank" rel="noopener">Lanerc动漫</a></li>
+          <li><a href="https://auvfun.lol/" target="_blank" rel="noopener">auvfun动漫</a></li>
+          <li><a href="https://yiciyuanmhsite.com.cn/" target="_blank" rel="noopener">异次元漫画</a></li>
+        </ul>
+      </div>
+    </section>
+    <!-- friend-links:end -->
+    <script src="/friend-links.js" data-source="/friend-links.json" data-target="#friend-links"></script>
   </div>
 </footer>
 
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>

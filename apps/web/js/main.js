@@ -77,6 +77,30 @@
     });
   }
 
+  /* 友情链接：外链统一新标签打开、不带 nofollow；空列表时隐藏整块 */
+  var friendBox = document.getElementById('friend-links');
+  if (friendBox) {
+    var friendShell = friendBox.closest('.footer-friends');
+    var syncFriendLinks = function () {
+      var anchors = friendBox.querySelectorAll('a');
+      Array.prototype.forEach.call(anchors, function (a) {
+        a.setAttribute('target', '_blank');
+        var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(function (token) {
+          if (!token) return false;
+          var lower = token.toLowerCase();
+          return lower !== 'nofollow' && lower !== 'noopener' && lower !== 'noreferrer';
+        });
+        rel.push('noopener');
+        a.setAttribute('rel', rel.join(' '));
+      });
+      if (friendShell) friendShell.hidden = anchors.length === 0;
+    };
+    syncFriendLinks();
+    if ('MutationObserver' in window) {
+      new MutationObserver(syncFriendLinks).observe(friendBox, { childList: true, subtree: true });
+    }
+  }
+
   /* 滚动入场 */
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) {

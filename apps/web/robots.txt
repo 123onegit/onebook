@@ -1,2 +1,8 @@
+# robots.txt — ONEBOOK（一书）阅读器官网 https://onebookreader.click
+# 公开站点，允许抓取全部页面与下载文件
+
 User-agent: *
 Allow: /
+Disallow: /404.html
+
+Sitemap: https://onebookreader.click/sitemap.xml

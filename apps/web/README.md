@@ -25,13 +25,15 @@ python -m http.server 8080
 
 资源：`css/style.css`、`js/main.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`。
 
+线上地址：`https://onebookreader.click/`（裸域为 canonical，`www` 301 到裸域）。各页 `<head>` 已写入 `canonical`、`og:url`、`og:image` 与 Twitter Card；`robots.txt` 指向 `sitemap.xml`，新增页面时同步更新 `sitemap.xml` 与各页 `canonical` / `og:url`。
+
 下载目录 `download/`：
 
 | 文件 | 平台 | 版本 |
 | --- | --- | --- |
-| `onebook-0.2.0.apk` | Android 8.0+ | v0.2.0 |
-| `onebook-0.1.0-setup.exe` | Windows 10 / 11（x64）安装版 | v0.1.0 |
-| `onebook-0.1.0-portable.exe` | Windows 10 / 11（x64）便携版 | v0.1.0 |
+| `onebook-0.2.1.apk` | Android 8.0+ | v0.2.1 |
+| `onebook-0.2.1-setup.exe` | Windows 10 / 11（x64）安装版 | v0.2.1 |
+| `onebook-0.2.1-portable.exe` | Windows 10 / 11（x64）便携版 | v0.2.1 |
 
 ## 发布新版本
 
