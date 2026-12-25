@@ -21,7 +21,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cat > release-notes.md <<'EOF'
-          ## ONEBOOK（一书）阅读器 v0.2.1
+          ## ONEBOOK（一书）阅读器 v0.3.0
 
           现代化简约电子书阅读器 · 丰富的插件功能。无账号、无广告、无遥测。
 
@@ -29,34 +29,35 @@ jobs:
 
           | 平台 | 文件 | 版本 | 大小 |
           | --- | --- | --- | --- |
-          | Android 8.0+ | `onebook-0.2.1.apk` | v0.2.1 | 9.2 MB |
-          | Windows 10 / 11（x64）安装版 | `onebook-0.2.1-setup.exe` | v0.2.1 | 77.1 MB |
-          | Windows 10 / 11（x64）便携版 | `onebook-0.2.1-portable.exe` | v0.2.1 | 77.0 MB |
+          | Android 8.0+ | `onebook-0.3.0.apk` | v0.3.0 | 9.3 MB |
+          | Windows 10 / 11（x64）安装版 | `onebook-0.3.0-setup.exe` | v0.3.0 | 77.1 MB |
+          | Windows 10 / 11（x64）便携版 | `onebook-0.3.0-portable.exe` | v0.3.0 | 77.0 MB |
 
-          Android 与 Windows 版本号统一为 v0.2.1。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
+          Android 与 Windows 统一为正式版 **v0.3.0**（Android versionCode 4 / versionName 0.3.0）。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
 
           ### 更新亮点
 
-          - 内置在线朗读：默认使用思必驰在线朗读引擎（68 个音色，含方言 / 童声 / 英文），可换音色、可导入 Legado 朗读源；在线不可用时自动回落系统离线 TTS
-          - 书城：结果缓存（先显示上次缓存再后台更新替换）；筛选条不再横向滚动，超出收进「更多」左侧弹层；加载限并发、最多聚合 120 本，书源多时不再卡顿
-          - 书源：添加书源只需填地址 + 名称 / 备注（选填）；书源管理支持一键清理失效书源（删除全部「失败」书源）
-          - 隐私：首次启用在线朗读会给出「内容外发告知」；可关闭「允许内容外发」，关闭后正文不出端、朗读一律走系统离线 TTS
-          - 阅读器与书源：兼容开源阅读（Legado）格式书源，多书源统一、切换书源并同步进度，内置规则引擎；TXT / EPUB 导入、Wi-Fi 传书、下载全书并导出 TXT、单文件 zip 备份与恢复
-          - 插件中心：有声朗读、书源、离线下载、本地导入、数据备份五个内置插件可独立开关
+          - **书城翻页引擎（双端）**：修复书城只加载固定条数、下滑没有新书的问题。发现页翻页到头（空页 / 全是重复）时自动回落搜索并轮换关键词；只有搜索地址的书源生成「热门」栏目也按关键词池轮换，跨页去重。
+          - **书城 24 本一页瀑布流（双端）**：首屏 24 本，下滑到底自动加载 / 展示下一批；末页提示「已加载全部 N 本」，可手动点「加载更多」。
+          - **书城体验（Windows）**：按「书源 + 栏目」本地缓存 30 分钟，先显示上次缓存再后台刷新；已关闭书源不参与书城并有提示入口；筛选条最多 3 项 + 「更多」左侧弹层。
+          - **书源管理**：添加书源只需填地址 + 名称 / 备注（选填）；同时开启上限 5 个，超限可一键替换开启；支持深度检测（发现页 / 搜索 → 详情 → 目录 → 正文）、一键清理失效书源与失效自动换源。
+          - **听读**：内置思必驰与微软 Edge 在线朗读引擎（Edge 24 个中文音色），支持多角色分配旁白 / 男声 / 女声；在线不可用时自动回落系统离线 TTS，可关闭「允许内容外发」。
+          - **阅读器与书源**：兼容开源阅读（Legado）格式书源，多书源统一、切换书源并同步进度；TXT / EPUB 导入、Wi-Fi 传书、下载全书并导出 TXT、单文件 zip 备份与恢复；全局朗读切换页面不中断（Windows）。
+          - **插件中心**：有声朗读、书源、离线下载、本地导入、数据备份五个内置插件可独立开关。
 
           完整更新日志见仓库 [CHANGELOG.md](https://github.com/123onegit/onebook/blob/main/CHANGELOG.md)。
 
           ### SHA-256 校验
 
           ```text
-          D48187E0F468D5BA472755A064DE86079454B40193EE5E887944595F558324DB  onebook-0.2.1.apk
-          05E07552767CD3F9A462CE40E5C84305C1B9BA466A29090D45BF3DA57AA0D0C7  onebook-0.2.1-setup.exe
-          450693A90BCA0A86DE7D7F30ED15850C425B611CB1AC8A38D993A9D1366B22D0  onebook-0.2.1-portable.exe
+          F9BAE5E319FDD81EC7BA4E97071848E400C6143AD0C1E6E543139BAECD1020A6  onebook-0.3.0.apk
+          D15F016DB7063418E2A1354802BDE3BF48DDBAC990CAF142D7F3DFE356F81174  onebook-0.3.0-setup.exe
+          043D90C47807DCFFCF01E83DD288A18D08F909C1ED0236CD098AF26DEF661176  onebook-0.3.0-portable.exe
           ```
           EOF
           gh release create "$TAG" \
-            --title "ONEBOOK（一书）阅读器 v0.2.1" \
+            --title "ONEBOOK（一书）阅读器 v0.3.0" \
             --notes-file release-notes.md \
-            apps/web/download/onebook-0.2.1.apk \
-            apps/web/download/onebook-0.2.1-setup.exe \
-            apps/web/download/onebook-0.2.1-portable.exe
+            apps/web/download/onebook-0.3.0.apk \
+            apps/web/download/onebook-0.3.0-setup.exe \
+            apps/web/download/onebook-0.3.0-portable.exe

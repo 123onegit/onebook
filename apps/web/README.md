@@ -31,9 +31,9 @@ python -m http.server 8080
 
 | 文件 | 平台 | 版本 |
 | --- | --- | --- |
-| `onebook-0.2.1.apk` | Android 8.0+ | v0.2.1 |
-| `onebook-0.2.1-setup.exe` | Windows 10 / 11（x64）安装版 | v0.2.1 |
-| `onebook-0.2.1-portable.exe` | Windows 10 / 11（x64）便携版 | v0.2.1 |
+| `onebook-0.3.0.apk` | Android 8.0+ | v0.3.0 |
+| `onebook-0.3.0-setup.exe` | Windows 10 / 11（x64）安装版 | v0.3.0 |
+| `onebook-0.3.0-portable.exe` | Windows 10 / 11（x64）便携版 | v0.3.0 |
 
 ## 发布新版本
 

@@ -2,7 +2,7 @@
 
 **A modern, minimal ebook reader with a rich plugin system.** A clean, restrained interface: import TXT / EPUB, or find books with the book-source rules you configure yourself. No account, no store, no content bundled, no telemetry — all data stays on your device.
 
-[中文 README](README.md) · Android 8.0+ (v0.2.1) · Windows 10 / 11 (v0.2.1) · Apache-2.0 License
+[中文 README](README.md) · Android 8.0+ (v0.3.0) · Windows 10 / 11 (v0.3.0) · Apache-2.0 License
 
 Repository: [123onegit/onebook](https://github.com/123onegit/onebook) · Website: [onebookreader.click](https://onebookreader.click/)
 
@@ -23,9 +23,9 @@ Repository: [123onegit/onebook](https://github.com/123onegit/onebook) · Website
 
 | Platform | File | Version | Size |
 | --- | --- | --- | --- |
-| Android 8.0+ | [`onebook-0.2.1.apk`](apps/web/download/onebook-0.2.1.apk) | v0.2.1 | 9.2 MB |
-| Windows 10 / 11 (x64) installer | [`onebook-0.2.1-setup.exe`](apps/web/download/onebook-0.2.1-setup.exe) | v0.2.1 | 77.1 MB |
-| Windows 10 / 11 (x64) portable | [`onebook-0.2.1-portable.exe`](apps/web/download/onebook-0.2.1-portable.exe) | v0.2.1 | 77.0 MB |
+| Android 8.0+ | [`onebook-0.3.0.apk`](apps/web/download/onebook-0.3.0.apk) | v0.3.0 | 9.3 MB |
+| Windows 10 / 11 (x64) installer | [`onebook-0.3.0-setup.exe`](apps/web/download/onebook-0.3.0-setup.exe) | v0.3.0 | 77.1 MB |
+| Windows 10 / 11 (x64) portable | [`onebook-0.3.0-portable.exe`](apps/web/download/onebook-0.3.0-portable.exe) | v0.3.0 | 77.0 MB |
 
 The Windows build is an open-source build without commercial code signing; if SmartScreen warns about an unknown publisher, choose "More info → Run anyway". The download page is `apps/web/download.html`.
 

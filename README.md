@@ -2,7 +2,7 @@
 
 **现代化简约电子书阅读器** —— 界面干净克制，插件功能丰富：导入 TXT / EPUB，用自己的书源找书。不登录，不卖书，不推内容，所有数据留在本机。
 
-Android 8.0+（v0.2.1）· Windows 10 / 11（v0.2.1）· Apache-2.0 License
+Android 8.0+（v0.3.0）· Windows 10 / 11（v0.3.0）· Apache-2.0 License
 
 GitHub 仓库：[123onegit/onebook](https://github.com/123onegit/onebook) · 官方网站：[onebookreader.click](https://onebookreader.click/)
 
@@ -27,17 +27,17 @@ ONEBOOK 是一款现代化简约的电子书阅读器，内置丰富的插件功
 
 | 平台 | 文件 | 版本 | 大小 |
 | --- | --- | --- | --- |
-| Android 8.0+ | [`onebook-0.2.1.apk`](apps/web/download/onebook-0.2.1.apk) | v0.2.1 | 9.2 MB |
-| Windows 10 / 11（x64）安装版 | [`onebook-0.2.1-setup.exe`](apps/web/download/onebook-0.2.1-setup.exe) | v0.2.1 | 77.1 MB |
-| Windows 10 / 11（x64）便携版 | [`onebook-0.2.1-portable.exe`](apps/web/download/onebook-0.2.1-portable.exe) | v0.2.1 | 77.0 MB |
+| Android 8.0+ | [`onebook-0.3.0.apk`](apps/web/download/onebook-0.3.0.apk) | v0.3.0 | 9.3 MB |
+| Windows 10 / 11（x64）安装版 | [`onebook-0.3.0-setup.exe`](apps/web/download/onebook-0.3.0-setup.exe) | v0.3.0 | 77.1 MB |
+| Windows 10 / 11（x64）便携版 | [`onebook-0.3.0-portable.exe`](apps/web/download/onebook-0.3.0-portable.exe) | v0.3.0 | 77.0 MB |
 
 下载页：`apps/web/download.html`。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，选择「更多信息 → 仍要运行」。
 
 SHA-256：
 
-- Android APK：`473EE4296AC28792499C521AA37DF5A160E12503DE2F4C44BDC4F47704165635`
-- Windows 安装版：`A80EA20770D19CD9D93EA8EE6EFCEC42BB16C3F561F834214D12C70CB98AE116`
-- Windows 便携版：`B997247120B70B7447FFD164E2BAAD9B40A794ECF6D15BC5B01ECCA9ED7C8756`
+- Android APK：`F9BAE5E319FDD81EC7BA4E97071848E400C6143AD0C1E6E543139BAECD1020A6`
+- Windows 安装版：`D15F016DB7063418E2A1354802BDE3BF48DDBAC990CAF142D7F3DFE356F81174`
+- Windows 便携版：`043D90C47807DCFFCF01E83DD288A18D08F909C1ED0236CD098AF26DEF661176`
 
 ## 导入教程
 
@@ -113,7 +113,7 @@ SHA-256：
 │   │   └── test/                核心逻辑离线自测（31 项）
 │   │
 │   └── web/                     官网静态站点（HTML + CSS + 原生 JS）
-│       └── download/            Android APK v0.2.1 · Windows 安装版 / 便携版 v0.2.1
+│       └── download/            Android APK · Windows 安装版 / 便携版（v0.3.0）
 │
 ├── docs/
 │   ├── architecture/            架构文档与架构图（diagrams/*.svg）
