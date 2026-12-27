@@ -21,7 +21,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cat > release-notes.md <<'EOF'
-          ## ONEBOOK（一书）阅读器 v0.3.0
+          ## ONEBOOK（一书）阅读器 v0.3.1
 
           现代化简约电子书阅读器 · 丰富的插件功能。无账号、无广告、无遥测。
 
@@ -29,35 +29,34 @@ jobs:
 
           | 平台 | 文件 | 版本 | 大小 |
           | --- | --- | --- | --- |
-          | Android 8.0+ | `onebook-0.3.0.apk` | v0.3.0 | 9.3 MB |
-          | Windows 10 / 11（x64）安装版 | `onebook-0.3.0-setup.exe` | v0.3.0 | 77.1 MB |
-          | Windows 10 / 11（x64）便携版 | `onebook-0.3.0-portable.exe` | v0.3.0 | 77.0 MB |
+          | Android 8.0+ | `onebook-0.3.1.apk` | v0.3.1 | 9.4 MB |
+          | Windows 10 / 11（x64）安装版 | `onebook-0.3.1-setup.exe` | v0.3.1 | 77.2 MB |
+          | Windows 10 / 11（x64）便携版 | `onebook-0.3.1-portable.exe` | v0.3.1 | 77.0 MB |
 
-          Android 与 Windows 统一为正式版 **v0.3.0**（Android versionCode 4 / versionName 0.3.0）。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
+          Android 与 Windows 统一为正式版 **v0.3.1**（Android versionCode 5 / versionName 0.3.1）。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
 
           ### 更新亮点
 
-          - **书城翻页引擎（双端）**：修复书城只加载固定条数、下滑没有新书的问题。发现页翻页到头（空页 / 全是重复）时自动回落搜索并轮换关键词；只有搜索地址的书源生成「热门」栏目也按关键词池轮换，跨页去重。
-          - **书城 24 本一页瀑布流（双端）**：首屏 24 本，下滑到底自动加载 / 展示下一批；末页提示「已加载全部 N 本」，可手动点「加载更多」。
-          - **书城体验（Windows）**：按「书源 + 栏目」本地缓存 30 分钟，先显示上次缓存再后台刷新；已关闭书源不参与书城并有提示入口；筛选条最多 3 项 + 「更多」左侧弹层。
-          - **书源管理**：添加书源只需填地址 + 名称 / 备注（选填）；同时开启上限 5 个，超限可一键替换开启；支持深度检测（发现页 / 搜索 → 详情 → 目录 → 正文）、一键清理失效书源与失效自动换源。
-          - **听读**：内置思必驰与微软 Edge 在线朗读引擎（Edge 24 个中文音色），支持多角色分配旁白 / 男声 / 女声；在线不可用时自动回落系统离线 TTS，可关闭「允许内容外发」。
-          - **阅读器与书源**：兼容开源阅读（Legado）格式书源，多书源统一、切换书源并同步进度；TXT / EPUB 导入、Wi-Fi 传书、下载全书并导出 TXT、单文件 zip 备份与恢复；全局朗读切换页面不中断（Windows）。
-          - **插件中心**：有声朗读、书源、离线下载、本地导入、数据备份五个内置插件可独立开关。
+          - **漫画阅读器 P0（双端）**：双页并排、横屏自动双页、双页无缝、首张留白、每侧留白；阅读亮度、纯黑 AMOLED / 灰 / 米白背景、夜间阅读滤镜；信息条 HUD（页码 / 章节名 / 时间 / 全书进度 / 电量 / 网络，位置与显示项可调）。
+          - **漫画阅读交互（双端）**：关闭页面切换动画；双击切换「适应屏幕 / 适应宽度」或呼出菜单；左手 / 右手模式；音量键翻页（Android）；自动阅读（3–20 秒间隔，可随时暂停）；页码跳转。
+          - **章节与性能**：预加载图片数（0–4）与后续章节（0–2）；章末自动下一章 + 章节过渡卡片；条漫到顶 / 底继续滚轮或拖动切换章节；保存当前页到相册（Android）/ 另存为（Windows）；缓存上限 256 / 512 / 1024 MB 自动清理旧章节，也可手动清理。
+          - **阅读设置**：设置面板分页（翻页 / 显示 / 手势 / 高级），支持「全局默认 / 仅当前漫画」按 bookId 单独记忆；两端设置字段同名，备份可互导。
+          - **远程检查更新（双端）**：启动后静默检查并在「设置 / 我的 → 检查更新」手动检查；发现新版本弹窗展示更新要点与 SHA-256，点击「前往官网下载」跳转官网网盘（夸克网盘）下载页。
+          - **继续保留**：书城翻页引擎与 24 本一页瀑布流、书源深度检测与失效换源、思必驰 / Edge / 系统离线三档朗读与多角色音色、TXT / EPUB / CBZ 导入、Wi-Fi 传书、单文件 zip 备份与恢复、插件中心等全部原有功能。
 
           完整更新日志见仓库 [CHANGELOG.md](https://github.com/123onegit/onebook/blob/main/CHANGELOG.md)。
 
           ### SHA-256 校验
 
           ```text
-          F9BAE5E319FDD81EC7BA4E97071848E400C6143AD0C1E6E543139BAECD1020A6  onebook-0.3.0.apk
-          D15F016DB7063418E2A1354802BDE3BF48DDBAC990CAF142D7F3DFE356F81174  onebook-0.3.0-setup.exe
-          043D90C47807DCFFCF01E83DD288A18D08F909C1ED0236CD098AF26DEF661176  onebook-0.3.0-portable.exe
+          6CB9C3E1BA953F17377C7F8683EE58A70D0E2D03420D15700C20D6F554D9E572  onebook-0.3.1.apk
+          4D44E14A906BD48184538BA6859FD5CA89D3243282575EF600B7C5D9429C65E8  onebook-0.3.1-setup.exe
+          7DEA307BFA6D85DB330EA4D73705C55A2F98414A9BEDA13C66874DA9BD89D738  onebook-0.3.1-portable.exe
           ```
           EOF
           gh release create "$TAG" \
-            --title "ONEBOOK（一书）阅读器 v0.3.0" \
+            --title "ONEBOOK（一书）阅读器 v0.3.1" \
             --notes-file release-notes.md \
-            apps/web/download/onebook-0.3.0.apk \
-            apps/web/download/onebook-0.3.0-setup.exe \
-            apps/web/download/onebook-0.3.0-portable.exe
+            apps/web/download/onebook-0.3.1.apk \
+            apps/web/download/onebook-0.3.1-setup.exe \
+            apps/web/download/onebook-0.3.1-portable.exe

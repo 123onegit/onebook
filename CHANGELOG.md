@@ -2,6 +2,41 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## Android / Windows v0.3.1 — 2026-12-27
+
+双端统一为 **v0.3.1**（Android `versionCode = 5` / `versionName = "0.3.1"`，Windows `0.3.1`）：漫画阅读器 P0 体验升级，两端设置字段同名同默认值（`comic*`），备份可互导。
+
+**漫画阅读（双端）**
+- 阅读设置面板重做为 4 个分页（翻页 / 显示 / 手势 / 高级），顶部可切「全局默认 / 仅当前漫画」，每本书按 bookId 单独记忆覆盖。
+- 双页并排、横屏自动双页（竖屏回单页）、双页无缝、首张留白、每侧留白（0/5/10/15%）。
+- 阅读亮度（仅阅读页生效，遮罩实现，不改系统亮度）、背景（深色 / 纯黑 AMOLED / 灰色 / 米白）、夜间阅读滤镜强度。
+- 信息条 HUD：页码 / 章节名 / 时间 / 全书进度 / 电量 / 网络，可放顶部或底部，显示项可逐项开关。
+- 关闭页面切换动画；双击可切换「适应屏幕 / 适应宽度」或改为呼出菜单；左手 / 右手模式；RTL 下交换左右方向键。
+- 音量键翻页（Android：音量下下一页、音量上上一页）。
+- 自动阅读（3–20 秒间隔，屏幕出现「自动阅读中 · 点击暂停」胶囊）。
+- 预加载图片数（0–4）、预加载后续章节（0–2）、章末自动下一章（可关）、章节过渡卡片（点击立即继续或 1.5 秒自动进入）。
+- 页码跳转；条漫到顶/底继续滚轮（Windows）或拖动（Android）切换上一章/下一章；条漫滚动幅度 60/80/100% 与甩动限制。
+- 保存当前页：Android 存到相册 `Pictures/ONEBOOK`（Android 10+ 免权限，9 及以下申请写存储）；Windows 另存为原图。
+- 缓存上限 256/512/1024 MB，超出自动清理最旧的已缓存章节，可手动清理（保留当前章节）；设置面板显示缓存占用。
+- 备份：`comic*` 新设置与单本覆盖纳入备份（两端备份 schema 3 互导；版本校验与已下载漫画页面打包沿用原实现）。
+- 说明：书架文件夹分组 / 本地漫画编辑 / 下载队列增强 / 详情页增强 / CBR·CB7 导入等 P0 剩余项尚未实现，已记入 `Breeze-3.1.5-APK解析与ONEBOOK可借鉴功能.md` 7.3 节。
+
+**远程检查更新（双端）**
+- 官网新增版本清单 `https://onebookreader.click/update.json`（`latest` / `releasedAt` / `android` / `windows`，含版本、体积、SHA-256、更新要点，下载链接走官网网盘中转 `https://onebookreader.click/go/dl1`（Android）、`/go/dl2`（Windows 安装版）、`/go/dl3`（便携版）→ 夸克网盘，清单 `no-cache` 每次回源）。
+- Android：`update/UpdateChecker.kt` 启动后静默检查（6 小时内不重复，新版本首次提示一次），「我的 → 关于与合规 → 检查更新」手动检查；发现新版本弹窗显示更新要点与 SHA-256，点击「前往官网下载」用浏览器打开官网网盘链接；已是最新提示「当前已是最新版本」。
+- Windows：主进程 `update.check` 读取同一清单；「我的 → 设置 → 检查更新」手动检查，启动 2.5 秒后静默检查（6 小时内不重复）；发现新版本弹窗，点击「前往官网下载」用系统浏览器打开官网网盘链接。
+
+**同步与验证**
+- 两端漫画设置字段 30 项完全同名对齐（脚本比对 onlyWin / onlyKt 均为空）。
+- Windows：`node test/run-tests.js` 41/41、`node test/renderer-smoke.js` 46/46 通过（新增 P0 漫画冒烟：双页 / 信息条 / 亮度滑块 / 仅本漫覆盖 / 首张留白 / 保存 / 跳页 / 自动阅读）。
+- Android：`:app:assembleRelease` 构建成功，`aapt` 校验 `versionCode=5 / versionName=0.3.1`，`apksigner` v2 签名通过；未在模拟器 / 真机点按实测。
+
+**产物**
+- Android 正式签名包：`app-android/release/ONEBOOK-0.3.1.apk`（9,820,688 字节，9.4 MB），SHA-256 `6CB9C3E1BA953F17377C7F8683EE58A70D0E2D03420D15700C20D6F554D9E572`
+- Windows 安装版：`app-windows/release/ONEBOOK-0.3.1-setup.exe`（80,913,791 字节，77.2 MB），SHA-256 `4D44E14A906BD48184538BA6859FD5CA89D3243282575EF600B7C5D9429C65E8`
+- Windows 便携版：`app-windows/release/ONEBOOK-0.3.1-portable.exe`（80,782,975 字节，77.0 MB），SHA-256 `7DEA307BFA6D85DB330EA4D73705C55A2F98414A9BEDA13C66874DA9BD89D738`
+- 官网 `https://onebookreader.click/update.json` 已上线（0.3.1）；站点 `download/` 与 `index.html`、`download.html`、`features.html`、`preview.html`、`compliance.html` 及 README / CHANGELOG / building.md / release.yml 已同步至 v0.3.1。
+
 ## Android / Windows v0.3.0 — 2026-12-25
 
 双端统一为正式版 **v0.3.0**：Android `versionCode = 4` / `versionName = "0.3.0"`，Windows `0.3.0`。本次把 Windows v0.2.3–v0.2.9 的改进与书城翻页引擎同步到 Android，双端行为对齐。
