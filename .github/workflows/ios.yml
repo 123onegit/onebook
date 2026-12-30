@@ -15,18 +15,19 @@ jobs:
   syntax:
     name: Swift 语法 / 核心逻辑类型检查（Linux）
     runs-on: ubuntu-latest
-    container: swift:6.0
     steps:
       - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: '6.0'
       - name: 核心逻辑类型检查
         run: |
-          set -o pipefail
           cd apps/ios/ONEBOOK
-          swiftc -typecheck Models.swift HTTP.swift HTML.swift RuleEngine.swift Sources.swift 2>&1 | tee /tmp/typecheck.log | head -80 || true
-          if grep -q "error:" /tmp/typecheck.log; then
-            grep "error:" /tmp/typecheck.log | sort -u | head -60 > /tmp/syntax-errors.txt
-            cat /tmp/syntax-errors.txt
-            mkdir -p /tmp/ci-out && cp /tmp/syntax-errors.txt /tmp/ci-out/syntax-errors.txt
+          swiftc -typecheck Models.swift HTTP.swift HTML.swift RuleEngine.swift Sources.swift > /tmp/typecheck.log 2>&1 || true
+          grep -E "error:" /tmp/typecheck.log | sort -u | head -80 > "$GITHUB_WORKSPACE/syntax-errors.txt" || true
+          cat "$GITHUB_WORKSPACE/syntax-errors.txt"
+          if [ -s "$GITHUB_WORKSPACE/syntax-errors.txt" ]; then
+            echo "核心逻辑类型检查失败"
             exit 1
           fi
           echo "核心逻辑类型检查通过"
@@ -36,22 +37,21 @@ jobs:
           fail=0
           for f in *.swift; do
             if ! swiftc -parse "$f" > /tmp/parse.log 2>&1; then
-              echo "== $f"; head -20 /tmp/parse.log; mkdir -p /tmp/ci-out; echo "== $f" >> /tmp/ci-out/syntax-errors.txt; head -20 /tmp/parse.log >> /tmp/ci-out/syntax-errors.txt; fail=1
+              echo "== $f" >> "$GITHUB_WORKSPACE/syntax-errors.txt"
+              head -20 /tmp/parse.log >> "$GITHUB_WORKSPACE/syntax-errors.txt"
+              fail=1
             fi
           done
+          [ -f "$GITHUB_WORKSPACE/syntax-errors.txt" ] && cat "$GITHUB_WORKSPACE/syntax-errors.txt"
           exit $fail
       - name: 失败时把错误写入 ios-ci-log 分支
         if: failure()
         run: |
-          mkdir -p ci-out
-          cp /tmp/ci-out/*.txt ci-out/ 2>/dev/null || true
-          cd ci-out
-          git init -q -b ios-ci-log
           git config user.email "ci@onebook.local"
           git config user.name "onebook-ci"
-          git add -A
+          git add -f syntax-errors.txt
           git commit -q -m "ci: ios syntax errors" || true
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ios-ci-log
+          git push -f origin HEAD:refs/heads/ios-ci-log
 
   ipa:
     name: 构建 iOS 未签名 IPA（macOS）
@@ -113,13 +113,10 @@ jobs:
       - name: 构建失败时把错误写入 ios-ci-log 分支
         if: failure()
         run: |
-          mkdir -p ci-out
-          grep -E "error:" apps/ios/xcodebuild.log 2>/dev/null | sort -u | head -120 > ci-out/ci-errors.txt || true
-          tail -60 apps/ios/xcodebuild.log > ci-out/ci-tail.txt 2>/dev/null || true
-          cd ci-out
-          git init -q -b ios-ci-log
+          grep -E "error:" apps/ios/xcodebuild.log 2>/dev/null | sort -u | head -120 > ci-errors.txt || true
+          tail -60 apps/ios/xcodebuild.log > ci-tail.txt 2>/dev/null || true
           git config user.email "ci@onebook.local"
           git config user.name "onebook-ci"
-          git add -A
+          git add -f ci-errors.txt ci-tail.txt
           git commit -q -m "ci: ios build errors" || true
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ios-ci-log
+          git push -f origin HEAD:refs/heads/ios-ci-log
