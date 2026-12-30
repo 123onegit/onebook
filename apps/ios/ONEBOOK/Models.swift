@@ -1,5 +1,4 @@
 import Foundation
-import SwiftUI
 
 // MARK: - 基础字段工具
 
@@ -275,13 +274,6 @@ struct AppSettings: Codable, Equatable {
         ttsRate = (try? c.decode(Double.self, forKey: .ttsRate)) ?? 1.0
         ttsAutoNext = (try? c.decode(Bool.self, forKey: .ttsAutoNext)) ?? true
     }
-}
-
-struct ReadingTheme: Identifiable {
-    let id: Int
-    let name: String
-    let bg: Color
-    let fg: Color
 }
 
 // MARK: - 缓存 / 备份 / 更新

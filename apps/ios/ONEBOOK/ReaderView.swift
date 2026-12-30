@@ -1,5 +1,12 @@
 import SwiftUI
 
+struct ReadingTheme: Identifiable {
+    let id: Int
+    let name: String
+    let bg: Color
+    let fg: Color
+}
+
 extension ReadingTheme {
     static let all: [ReadingTheme] = [
         ReadingTheme(id: 0, name: "纸白", bg: Color(hex: 0xFAFAF8), fg: Color(hex: 0x1F2328)),
