@@ -340,12 +340,17 @@ enum SourceEngine {
                 if !more.isEmpty { text += "\n" + more }
             }
         }
-        // 源自定义替换规则
+        // 源自定义替换规则（Legado：##正则##替换，批量用 ### 分隔）
         let rr = source.ruleContent.replaceRegex.trimmingCharacters(in: .whitespacesAndNewlines)
         if !rr.isEmpty {
-            let rule = rr.hasPrefix("##") ? "dummy" + rr : "dummy##" + rr
-            let replaced = RuleEngine.evalString(rule, EvalContext(node: nil, json: nil, document: HNode(tag: "#document"), baseUrl: res.url, vars: [:]), clean: false)
-            if replaced != "dummy" && replaced.count > 20 { text = replaced }
+            var rest = rr
+            if rest.hasPrefix("##") { rest.removeFirst(2) }
+            for part in rest.components(separatedBy: "###") where !part.isEmpty {
+                let segs = part.components(separatedBy: "##")
+                if !segs[0].isEmpty {
+                    text = regexReplace(text, segs[0], segs.count > 1 ? segs[1] : "")
+                }
+            }
         }
         return polishContent(text)
     }

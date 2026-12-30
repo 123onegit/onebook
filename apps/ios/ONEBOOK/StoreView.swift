@@ -149,7 +149,8 @@ struct StoreView: View {
     private var channelBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(Array(channels.enumerated()), id: \.element.id) { idx, ch in
+                ForEach(channels.indices, id: \.self) { idx in
+                    let ch = channels[idx]
                     Button {
                         channelIndex = idx
                         load(reset: true)
