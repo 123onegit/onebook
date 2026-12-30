@@ -1,0 +1,22 @@
+name: iOS probe
+
+on:
+  push:
+    branches: [ios-build]
+    paths:
+      - '.github/workflows/ios-probe.yml'
+  workflow_dispatch:
+
+jobs:
+  probe-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ubuntu ok"
+  probe-macos-14:
+    runs-on: macos-14
+    steps:
+      - run: sw_vers && xcodebuild -version
+  probe-macos-latest:
+    runs-on: macos-latest
+    steps:
+      - run: sw_vers && xcodebuild -version
