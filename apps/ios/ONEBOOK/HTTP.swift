@@ -128,21 +128,31 @@ enum HTTP {
     }
 
     static func decodeGB(_ data: Data) -> String {
+        #if os(iOS) || os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)
         let enc = String.Encoding(rawValue: CFStringConvertEncodingToNSStringEncoding(CFStringEncoding(CFStringEncodings.GB_18030_2000.rawValue)))
         return String(data: data, encoding: enc) ?? String(decoding: data, as: UTF8.self)
+        #else
+        return String(decoding: data, as: UTF8.self)
+        #endif
     }
 
     static func decodeBig5(_ data: Data) -> String {
+        #if os(iOS) || os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)
         let enc = String.Encoding(rawValue: CFStringConvertEncodingToNSStringEncoding(CFStringEncoding(CFStringEncodings.big5.rawValue)))
         return String(data: data, encoding: enc) ?? String(decoding: data, as: UTF8.self)
+        #else
+        return String(decoding: data, as: UTF8.self)
+        #endif
     }
 
     static func encodeText(_ s: String, charset: String) -> Data {
+        #if os(iOS) || os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)
         let lower = charset.lowercased()
         if lower.contains("gb") {
             let enc = String.Encoding(rawValue: CFStringConvertEncodingToNSStringEncoding(CFStringEncoding(CFStringEncodings.GB_18030_2000.rawValue)))
             if let d = s.data(using: enc) { return d }
         }
+        #endif
         return Data(s.utf8)
     }
 

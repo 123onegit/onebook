@@ -21,7 +21,7 @@ jobs:
       - name: 核心逻辑类型检查
         run: |
           cd apps/ios/ONEBOOK
-          swiftc -typecheck Models.swift HTTP.swift HTML.swift RuleEngine.swift Sources.swift > /tmp/typecheck.log 2>&1 || true
+          swiftc -typecheck TextUtil.swift Models.swift HTTP.swift HTML.swift RuleEngine.swift Sources.swift > /tmp/typecheck.log 2>&1 || true
           grep -E "error:" /tmp/typecheck.log | sort -u | head -80 > "$GITHUB_WORKSPACE/syntax-errors.txt" || true
           cat "$GITHUB_WORKSPACE/syntax-errors.txt" || true
           if [ -s "$GITHUB_WORKSPACE/syntax-errors.txt" ]; then
