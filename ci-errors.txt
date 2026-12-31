@@ -1,0 +1,1 @@
+/Users/runner/work/onebook/onebook/apps/ios/ONEBOOK/HTML.swift:16:5: error: return from initializer without initializing all stored properties
