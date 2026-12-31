@@ -20,10 +20,13 @@ python -m http.server 8080
 | `preview.html` | 书架 / 书城 / 阅读器 / 我的界面示意与四套阅读主题 |
 | `download.html` | 版本信息、SHA-256 校验、安装步骤、更新日志、升级说明 |
 | `faq.html` | 常见问题 |
+| `feedback.html` | 留言反馈：邮箱 + 邮箱验证码提交留言（对接 `/api/feedback/*`） |
 | `compliance.html` | 合规与版权 |
 | `404.html` | 404 页 |
 
-资源：`css/style.css`、`js/main.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`。
+资源：`css/style.css`、`js/main.js`、`js/feedback.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`。
+
+留言页依赖线上服务 `onebook-feedback`（`/opt/onebook-feedback`，nginx 反代 `/api/feedback/`、`/go/dlN` 与后台路径）；纯静态本地预览时只有页面样式，发码/提交不可用。下载按钮统一走 `/go/dlN` 动态跳转，目标地址由后台「下载链接」维护。
 
 线上地址：`https://onebookreader.click/`（裸域为 canonical，`www` 301 到裸域）。各页 `<head>` 已写入 `canonical`、`og:url`、`og:image` 与 Twitter Card；`robots.txt` 指向 `sitemap.xml`，新增页面时同步更新 `sitemap.xml` 与各页 `canonical` / `og:url`。
 

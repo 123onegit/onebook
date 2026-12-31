@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留言反馈 — ONEBOOK（一书）阅读器</title>
+  <meta name="description" content="给 ONEBOOK（一书）阅读器留言：填写邮箱与邮箱验证码即可提交建议、问题或想法，我们会通过邮件回复。">
+  <meta name="theme-color" content="#F7F5F1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="msapplication-TileColor" content="#0C7FD9">
+  <meta name="msapplication-TileImage" content="/assets/ms-tile-144.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ONEBOOK（一书）阅读器">
+  <meta property="og:title" content="留言反馈 — ONEBOOK（一书）阅读器">
+  <meta property="og:description" content="有建议、问题或想法？留下邮箱和留言，我们会通过邮件回复你。">
+  <meta property="og:url" content="https://onebookreader.click/feedback.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://onebookreader.click/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="留言反馈 — ONEBOOK（一书）阅读器">
+  <meta name="twitter:description" content="有建议、问题或想法？留下邮箱和留言，我们会通过邮件回复你。">
+  <meta name="twitter:image" content="https://onebookreader.click/assets/og-cover.jpg">
+  <link rel="canonical" href="https://onebookreader.click/feedback.html">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="ONEBOOK 首页">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span class="brand-text">ONEBOOK</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="features.html">功能</a>
+      <a href="preview.html">界面</a>
+      <a href="booksource.html">书源教程</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html">常见问题</a>
+      <a href="feedback.html" class="active" aria-current="page">留言</a>
+      <a class="btn btn-primary btn-sm nav-dl" href="download.html">下载</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="download.html">下载</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span aria-hidden="true">/</span><span>留言</span>
+      </nav>
+      <p class="eyebrow">留言反馈</p>
+      <h1>给 ONEBOOK 留言</h1>
+      <p class="lead">有建议、问题或想法？填写邮箱获取验证码后即可留言，我们会认真阅读并通过邮件回复你。</p>
+    </div>
+  </section>
+
+  <section class="section first">
+    <div class="container">
+      <div class="feedback-grid">
+        <div class="fb-card reveal">
+          <!-- 留言表单 -->
+          <form class="fb-form" id="fbForm" novalidate>
+            <div class="fb-field">
+              <label for="fbEmail">邮箱 <span class="fb-req" aria-hidden="true">*</span></label>
+              <input class="fb-input" id="fbEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+              <p class="fb-note">用于接收验证码以及回复你的留言，不会公开展示。</p>
+            </div>
+
+            <div class="fb-field">
+              <label for="fbCode">邮箱验证码 <span class="fb-req" aria-hidden="true">*</span></label>
+              <div class="fb-code-row">
+                <input class="fb-input" id="fbCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位数字" maxlength="6" required>
+                <button class="btn btn-ghost fb-send" id="fbSendCode" type="button">发送验证码</button>
+              </div>
+              <p class="fb-note">验证码 10 分钟内有效，只可使用一次；没收到请检查垃圾邮件。</p>
+            </div>
+
+            <div class="fb-field">
+              <label for="fbContent">留言内容 <span class="fb-req" aria-hidden="true">*</span></label>
+              <textarea class="fb-input fb-textarea" id="fbContent" name="content" rows="7" maxlength="2000" placeholder="请写下你的建议、遇到的问题或想要的功能……" required></textarea>
+              <div class="fb-counter"><span id="fbCount">0</span> / 2000</div>
+            </div>
+
+            <!-- 蜜罐字段：正常用户看不见，也不会填写 -->
+            <div class="fb-hp" aria-hidden="true">
+              <label>网站 <input type="text" id="fbHp" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <p class="fb-status" id="fbStatus" role="status" aria-live="polite"></p>
+            <button class="btn btn-primary btn-lg fb-submit" id="fbSubmit" type="submit">提交留言</button>
+          </form>
+
+          <!-- 提交成功 -->
+          <div class="fb-done" id="fbDone" hidden>
+            <span class="fb-done-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h2>留言已提交</h2>
+            <p>感谢你的反馈！我们已收到你的留言，会尽快通过邮箱回复你。</p>
+            <button class="btn btn-ghost" id="fbAgain" type="button">再写一条</button>
+          </div>
+        </div>
+
+        <aside class="fb-side">
+          <div class="fb-tips reveal">
+            <h3>这样写，回复更准确</h3>
+            <ul>
+              <li><b>反馈问题时</b>，请附上设备（Android / Windows）与版本号，可在「我的 → 关于」里查看。</li>
+              <li><b>书源相关问题</b>，请写明书名、作者与使用的书源名称，方便我们复现。</li>
+              <li><b>安装或闪退问题</b>，请说明系统版本与报错提示原文，步骤越具体越好。</li>
+              <li><b>功能建议</b>，欢迎描述你的使用场景，而不只是「希望加上某某功能」。</li>
+            </ul>
+          </div>
+          <div class="fb-privacy reveal">
+            <span class="fb-privacy-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <p>留言不会公开展示。邮箱仅用于接收验证码与回复你的留言，我们不会用于其他用途。更多说明见 <a href="compliance.html">合规与隐私</a>，或直接到 <a href="https://github.com/123onegit/onebook/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="ONEBOOK 首页">
+        <img src="assets/logo.svg" width="32" height="32" alt="">
+        <span class="brand-text">ONEBOOK</span>
+      </a>
+      <p>现代简约 · 丰富插件 · 无账号 · 无遥测</p>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="features.html">功能</a>
+      <a href="preview.html">界面</a>
+      <a href="booksource.html">书源教程</a>
+      <a href="download.html">下载</a>
+      <a href="faq.html">常见问题</a>
+      <a href="feedback.html">留言反馈</a>
+      <a href="compliance.html">合规与版权</a>
+      <a href="https://github.com/123onegit/onebook" target="_blank" rel="noopener">GitHub 开源仓库</a>
+    </nav>
+    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android 与 Windows 客户端</p>
+    <!-- friend-links:start -->
+    <section class="footer-friends" aria-labelledby="friend-links-title">
+      <h2 class="footer-friends-title" id="friend-links-title">友情链接</h2>
+      <div id="friend-links">
+        <ul class="friend-links">
+          <li><a href="https://lanerc.lol/" target="_blank" rel="noopener">Lanerc动漫</a></li>
+          <li><a href="https://auvfun.lol/" target="_blank" rel="noopener">auvfun动漫</a></li>
+          <li><a href="https://yiciyuanmhsite.com.cn/" target="_blank" rel="noopener">异次元漫画</a></li>
+        </ul>
+      </div>
+    </section>
+    <!-- friend-links:end -->
+    <script src="/friend-links.js" data-source="/friend-links.json" data-target="#friend-links"></script>
+  </div>
+</footer>
+
+<script src="js/main.js?v=2" defer></script>
+<script src="js/feedback.js?v=1" defer></script>
+</body>
+</html>
