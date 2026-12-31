@@ -49,11 +49,12 @@ xcodegen generate
 xcodebuild -project ONEBOOK.xcodeproj -scheme ONEBOOK -configuration Release -sdk iphoneos \
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
 mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/ONEBOOK.app Payload/
-ditto -c -k --sequesterRsrc --keepParent Payload onebook-0.3.1-unsigned.ipa
+ditto -c -k --sequesterRsrc --keepParent Payload onebook-0.3.4-unsigned.ipa
 ```
 
 产物为**未签名 IPA**，不能直接安装：需在 iPhone 上用轻松签等自签工具登录自己的 Apple ID 签名（免费账号 7 天有效、最多 3 个 App），或用 Windows 端 Sideloadly / AltStore 输入自己的 Apple ID 签名安装。
 
 ## 版本
 
+- 0.3.4（build 8）：同步三端 v0.3.4 —— 内置 mili 端侧离线朗读（苏晴 / 林溪 / 陆川，正文不出端、断网可用，libmili_engine.a 静态库随 CI 编译 + 4 个 GGUF 随包）；弹窗改为 `appAlert` 自绘圆角卡片 + 胶囊按钮；onebook-0.3.4-unsigned.ipa（20.3 MB）。
 - 0.3.1（build 5）：iOS 首个版本，功能对齐双端 0.3.1 的核心阅读链路（书架 / 书城 / 搜索 / 阅读 / 朗读 / 书源管理 / 备份 / 检查更新）。

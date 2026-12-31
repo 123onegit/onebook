@@ -22,7 +22,7 @@
 - Android 正式签名包：`app-android/release/ONEBOOK-0.3.4.apk`（31,426,651 字节，30.0 MB），SHA-256 `D1750918E3DB1A918326AB7BDFEDB879EE359CD0A950B46AA80561C82B29DD9E`
 - Windows 安装版：`app-windows/release/ONEBOOK-0.3.4-setup.exe`（101,321,067 字节，96.6 MB），SHA-256 `928D16A4FD5BEF25F2D4B184FA4D91F08BCCD037D7FC5DFA1C92E76F6B652217`
 - Windows 便携版：`app-windows/release/ONEBOOK-0.3.4-portable.exe`（101,190,256 字节，96.5 MB），SHA-256 `4BB49E6D3D96F73AF0B8B631A7FAC7084E277FD9FCFCF7B4C29B35695EBC51DF`
-- iOS 未签名 IPA：GitHub Release `ios-v0.3.4`（`onebook-0.3.4-unsigned.ipa`，由 `ios-build` 分支 CI 构建）。
+- iOS 未签名 IPA：`app-ios/release/onebook-0.3.4-unsigned.ipa`（21,273,511 字节，20.3 MB），SHA-256 `824939AC6DA503A3124A5B5F4E57CC5902A166DA68CC0A2BAE822BB0ED7C7030`，GitHub Release `ios-v0.3.4`（`ios-build` 分支 CI 构建成功，包内含 4 个 mili 模型与 `libmili_engine.a` 链接产物）。
 - 体积：三端安装包相比 v0.3.3 各增加约 20 MB（离线模型权重 + 原生引擎）。
 
 **验证**
