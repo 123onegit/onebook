@@ -540,6 +540,7 @@ struct ReaderSettingsSheet: View {
 
                 Section("朗读") {
                     Picker("引擎", selection: Binding(get: { app.settings.ttsEngine }, set: { setEngine($0) })) {
+                        Text("mili 离线朗读（内置·离线）").tag("mili")
                         Text("微软 Edge 朗读（在线）").tag("edge")
                         Text("思必驰 AI 朗读（在线）").tag("sibichi")
                         Text("系统离线朗读").tag("system")
@@ -574,7 +575,7 @@ struct ReaderSettingsSheet: View {
         if e != "system" {
             let list = TTSVoices.voices(engine: e)
             if !list.contains(where: { $0.name == app.settings.ttsVoice }) {
-                app.settings.ttsVoice = e == "edge" ? TTSVoices.edgeDefault : TTSVoices.sibichiDefault
+                app.settings.ttsVoice = TTSVoices.defaultVoiceName(e)
             }
         }
         app.saveSettings()

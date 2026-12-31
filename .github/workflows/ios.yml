@@ -76,6 +76,15 @@ jobs:
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: brew install xcodegen
 
+      - name: 编译 mili 端侧离线朗读静态库（Rust → aarch64-apple-ios）
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add aarch64-apple-ios --toolchain stable
+          cd apps/ios/native/mili-engine
+          cargo +stable build --release --lib --target aarch64-apple-ios
+          cp target/aarch64-apple-ios/release/libmili_engine.a ../../native/libmili_engine.a
+          ls -la ../../native
+
       - name: 生成 Xcode 工程
         run: |
           cd apps/ios
@@ -106,22 +115,22 @@ jobs:
           rm -rf Payload && mkdir -p Payload
           cp -R "$APP_DIR/ONEBOOK.app" Payload/
           mkdir -p ../../dist-ios
-          ditto -c -k --sequesterRsrc --keepParent Payload "../../dist-ios/onebook-0.3.1-unsigned.ipa"
+          ditto -c -k --sequesterRsrc --keepParent Payload "../../dist-ios/onebook-0.3.4-unsigned.ipa"
           cd ../..
           ls -la dist-ios
-          shasum -a 256 dist-ios/onebook-0.3.1-unsigned.ipa | tee dist-ios/onebook-0.3.1-unsigned.ipa.sha256
+          shasum -a 256 dist-ios/onebook-0.3.4-unsigned.ipa | tee dist-ios/onebook-0.3.4-unsigned.ipa.sha256
 
       - name: 上传到 GitHub Release（免登录下载）
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="ios-v0.3.1"
+          TAG="ios-v0.3.4"
           for i in 1 2 3 4 5; do
             if gh release view "$TAG" >/dev/null 2>&1; then
-              gh release upload "$TAG" dist-ios/onebook-0.3.1-unsigned.ipa --clobber && break
+              gh release upload "$TAG" dist-ios/onebook-0.3.4-unsigned.ipa --clobber && break
             else
-              gh release create "$TAG" dist-ios/onebook-0.3.1-unsigned.ipa \
-                --title "ONEBOOK iOS v0.3.1 未签名 IPA（自签安装）" \
+              gh release create "$TAG" dist-ios/onebook-0.3.4-unsigned.ipa \
+                --title "ONEBOOK iOS v0.3.4 未签名 IPA（自签安装）" \
                 --notes "未签名 IPA，使用轻松签 / Sideloadly 以自己 Apple ID 签名安装。" && break
             fi
             sleep 5

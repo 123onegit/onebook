@@ -39,6 +39,7 @@ struct MineView: View {
                         Text("\(Int(app.settings.fontSize))").font(.system(size: 13)).foregroundColor(Palette.sub).frame(width: 26, alignment: .trailing)
                     }
                     Picker("朗读引擎", selection: Binding(get: { app.settings.ttsEngine }, set: { setEngine($0) })) {
+                        Text("mili 离线朗读（内置·离线）").tag("mili")
                         Text("微软 Edge 朗读（在线）").tag("edge")
                         Text("思必驰 AI 朗读（在线）").tag("sibichi")
                         Text("系统离线朗读").tag("system")
@@ -110,17 +111,13 @@ struct MineView: View {
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json, .item]) { res in
                 handleImport(res)
             }
-            .alert("发现新版本", isPresented: $showUpdateAlert) {
-                Button("前往官网下载") { openUpdatePage() }
-                Button("稍后", role: .cancel) {}
-            } message: {
-                Text(updateMessage())
-            }
-            .alert("提示", isPresented: $showInfoAlert) {
-                Button("好", role: .cancel) {}
-            } message: {
-                Text(infoMsg)
-            }
+            .appAlert(isPresented: $showUpdateAlert, title: "发现新版本", message: updateMessage(), buttons: [
+                AppAlertButton(title: "稍后", role: .cancel),
+                AppAlertButton(title: "前往官网下载", role: .primary) { openUpdatePage() }
+            ])
+            .appAlert(isPresented: $showInfoAlert, title: "提示", message: infoMsg, buttons: [
+                AppAlertButton(title: "好", role: .primary)
+            ])
         }
     }
 
@@ -131,7 +128,7 @@ struct MineView: View {
         if e != "system" {
             let list = TTSVoices.voices(engine: e)
             if !list.contains(where: { $0.name == app.settings.ttsVoice }) {
-                app.settings.ttsVoice = e == "edge" ? TTSVoices.edgeDefault : TTSVoices.sibichiDefault
+                app.settings.ttsVoice = TTSVoices.defaultVoiceName(e)
             }
         }
         app.saveSettings()

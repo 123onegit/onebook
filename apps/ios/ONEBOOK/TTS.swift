@@ -15,6 +15,14 @@ struct TTSVoice: Identifiable, Hashable {
 enum TTSVoices {
     static let edgeDefault = "晓晓 温柔"
     static let sibichiDefault = "麻豆 温柔"
+    static let miliDefault = "苏晴 温柔"
+
+    /// 内置 mili 端侧离线音色（id 为 GGUF 音色名；模型随包内置，正文不出端、断网可用）
+    static let mili: [TTSVoice] = [
+        TTSVoice(id: "suqing", name: "苏晴 温柔", group: "女声"),
+        TTSVoice(id: "linxi", name: "林溪 知性", group: "女声"),
+        TTSVoice(id: "luchuan", name: "陆川 沉稳", group: "男声"),
+    ]
 
     static let edge: [TTSVoice] = [
         TTSVoice(id: "zh-CN-XiaoxiaoNeural", name: "晓晓 温柔", group: "女声"),
@@ -117,12 +125,19 @@ enum TTSVoices {
     static func voices(engine: String) -> [TTSVoice] {
         if engine == "edge" { return edge }
         if engine == "sibichi" { return sibichi }
+        if engine == "mili" { return mili }
         return []
+    }
+
+    static func defaultVoiceName(_ engine: String) -> String {
+        if engine == "edge" { return edgeDefault }
+        if engine == "mili" { return miliDefault }
+        return sibichiDefault
     }
 
     static func voice(engine: String, name: String) -> TTSVoice? {
         let list = voices(engine: engine)
-        let def = engine == "edge" ? edgeDefault : sibichiDefault
+        let def = defaultVoiceName(engine)
         return list.first(where: { $0.name == name }) ?? list.first(where: { $0.name == def }) ?? list.first
     }
 
@@ -130,6 +145,7 @@ enum TTSVoices {
         switch id {
         case "edge": return "微软 Edge 朗读"
         case "sibichi": return "思必驰 AI 朗读"
+        case "mili": return "mili 离线朗读"
         default: return "系统离线朗读"
         }
     }
@@ -312,6 +328,11 @@ final class TTSPlayer: ObservableObject {
                 guard let http = resp as? HTTPURLResponse, http.statusCode == 200, data.count > 400 else { return nil }
                 return data
             } catch { return nil }
+        }
+        // 内置 mili 端侧离线合成：不经过网络，正文不出端
+        if engine == "mili" {
+            let vid = voice?.id ?? "suqing"
+            return await MiliEngine.shared.synthesize(voiceId: vid, text: text)
         }
         return nil
     }

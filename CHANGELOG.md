@@ -2,6 +2,99 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## Android / Windows / iOS v0.3.4 — 2026-12-31
+
+三端统一为 **v0.3.4**（Android `versionCode = 8` / `versionName = "0.3.4"`，Windows `0.3.4`，iOS `0.3.4 (build 8)`）：内置 **mili 端侧离线朗读引擎**，并把 Android / iOS 弹窗重做为与应用整体风格一致的自绘卡片。
+
+**mili 端侧离线朗读（新增，三端内置）**
+- 基于 Apache-2.0 的 mili-tts（纯 Rust + GGUF，纯 CPU）：内置苏晴 / 林溪（女声）与陆川（男声）三个 24 kHz 音色（各 4.82 MiB）+ `mili-yomi-zh` 多音字 / 停顿小模型（2.86 MiB），共约 19 MB 随包内置；**正文不出端、断网可用**，关闭「允许内容外发」也照常可用。
+- 引擎源码在 `mili-engine/`：封装官方 `zh_frontend` + `chibi-core/chibi-tts`（vendored，Apache-2.0），暴露 C ABI（`src/capi.rs`）、Android JNI（`java.com.yueduqi.reader.tts.MiliNative`）与常驻子进程 `mili-speak`（stdin JSON 请求 + 原始 WAV 响应）。
+- Android：交叉编译为 `arm64-v8a/libmili_engine.so`（NDK r27c，16 KB 页对齐），权重放 `assets/mili/` 首次使用释放到 `filesDir/mili`；最多常驻 2 个音色引擎。
+- Windows：`resources/mili/mili-speak.exe` + 权重随安装包内置，主进程 `mili://<voice>?text=…` 走现有 `tts.audio` 通道合成 WAV；三音色常驻（约 113 MB），切换音色约 0.3 秒。
+- iOS：`apps/ios/native/mili-engine` 由 `ios.yml` 在 macOS runner 上编译 `libmili_engine.a`，`ONEBOOK/MiliBridge.h` 桥接 Swift（`MiliEngine.swift`），权重放 `ONEBOOK/mili/` 首次使用释放到 Application Support；引擎选择新增「mili 离线朗读（内置·离线）」。
+- 多角色：旁白默认跟随主音色（苏晴 温柔），男声默认陆川 沉稳，女声默认苏晴 温柔；在线 / 离线引擎失败时按 思必驰 → Edge → mili → 导入源 顺序自动降级，全部不可用才回落系统 TTS。
+
+**弹窗统一（Android / iOS）**
+- Android：新增 `ui/common/AppDialogBuilder`（`AppDialog`）自绘弹窗——24dp 圆角白卡、深色标题 + 灰色正文、底部并排胶囊按钮（取消浅灰底 / 确认品牌蓝实心 / 危险操作红色）、单选与列表行高亮、缩放淡入淡出动画；全仓库 54 处 `MaterialAlertDialogBuilder` 调用直接替换为同 API 的自绘实现，原有 `getButton / setButton / setOnShowListener` 流程保持可用。
+- iOS：新增 `AppAlert.swift`（`.appAlert(...)`），暗色遮罩 + 24pt 圆角卡片 + 胶囊按钮，替代「我的」页的系统 `.alert`（发现新版本 / 提示）。
+
+**构建与产物**
+- Android 正式签名包：`app-android/release/ONEBOOK-0.3.4.apk`（31,426,651 字节，30.0 MB），SHA-256 `D1750918E3DB1A918326AB7BDFEDB879EE359CD0A950B46AA80561C82B29DD9E`
+- Windows 安装版：`app-windows/release/ONEBOOK-0.3.4-setup.exe`（101,321,067 字节，96.6 MB），SHA-256 `928D16A4FD5BEF25F2D4B184FA4D91F08BCCD037D7FC5DFA1C92E76F6B652217`
+- Windows 便携版：`app-windows/release/ONEBOOK-0.3.4-portable.exe`（101,190,256 字节，96.5 MB），SHA-256 `4BB49E6D3D96F73AF0B8B631A7FAC7084E277FD9FCFCF7B4C29B35695EBC51DF`
+- iOS 未签名 IPA：GitHub Release `ios-v0.3.4`（`onebook-0.3.4-unsigned.ipa`，由 `ios-build` 分支 CI 构建）。
+- 体积：三端安装包相比 v0.3.3 各增加约 20 MB（离线模型权重 + 原生引擎）。
+
+**验证**
+- Windows：渲染层冒烟 48/48 通过（新增 mili 引擎可选 / 3 音色 / 三角色默认 / 关闭外发仍可用用例）；Electron 实机 CDP 验证三音色经 `tts.audio` 返回 WAV，关闭外发后 mili 仍可合成。
+- Android：`:app:assembleRelease` 成功，`aapt` 校验 `versionCode=8 / versionName=0.3.4`；APK 含 `lib/arm64-v8a/libmili_engine.so` 与 `assets/mili/*.gguf`（未在真机点按实测）。
+- 引擎本地基准（桌面 x64）：三音色常驻约 113 MB 内存；热态合成 3–4 秒音频约 0.2–0.3 秒。
+
+## 官网 — 2026-12-31（留言页与后台管理）
+
+官网 `onebookreader.click` 新增留言页面与后台管理（服务端 `/opt/onebook-feedback`，Node 服务 127.0.0.1:18874，由 nginx 反代；不涉及客户端版本变更）。
+
+**留言页面（`feedback.html`）**
+- 填写邮箱 → 获取 6 位邮箱验证码（QQ SMTP 发信，10 分钟有效、一次性、错 5 次作废）→ 填写留言内容（2–2000 字）提交。
+- 防滥用：同邮箱 60 秒冷却 / 5 次每小时 / 10 次每天，同 IP 8 次每小时 / 20 次每天；每步动作前取一次性动态校验令牌（HMAC 签名 + 绑定 IP）；蜜罐字段；存储仅保留 IP 的 HMAC 摘要。
+- 提交成功展示确认卡片，可「再写一条」；全站导航与页脚新增「留言 / 留言反馈」入口，`sitemap.xml`、`apps/web/README.md` 同步更新。
+- **留言板**：页面下方新增「大家的声音」，仅展示后台审核通过（`approved`）的留言（内容 + 打码邮箱 + 日期，分页加载更多，`/api/feedback/board`）；未通过审核的留言不公开。
+
+**后台管理（隐藏路径 + 密码登录，12 小时会话）**
+- 留言管理：按全部 / 未读 / 已读 / 已通过筛选、搜索邮箱或内容、分页、**审核「通过展示 / 取消展示」**（单条与批量，通过时同时标为已读）、标记已读 / 未读、单条 / 批量删除、导出 CSV。
+- 统计信息：留言总数、今日、近 7 天、未读、已通过展示、独立邮箱、验证码发送数、近 14 天留言趋势、下载中转点击（今日 / 近 7 天 / 累计）。
+- 下载链接：编辑 `/go/dl1`（Android APK）、`/go/dl2`（Windows 安装版）、`/go/dl3`（Windows 便携版）的跳转目标，保存立即生效，可一键恢复默认。
+
+**下载中转与访问统计**
+- nginx 的 `/go/dlN` 由静态 302 改为反代到 onebook-feedback 服务，按 `data/links.json` 动态 302，仍保留访问日志供访问统计看板计数。
+- `/opt/onebook-stats/collector.py` 适配动态中转：自动读取 `links.json` 作为下载目标做契约比对，告警清零。
+
+## Android / Windows v0.3.3 — 2026-12-31
+
+双端统一为 **v0.3.3**（Android `versionCode = 7` / `versionName = "0.3.3"`，Windows `0.3.3`）：安卓端补齐多角色朗读与在线合成失败自动降级，Windows 朗读器同步降级逻辑。
+
+**Android 多角色朗读（新增）**
+- 「朗读引擎设置」新增「多角色朗读（旁白 / 男声 / 女声）」区块：总开关（默认开启）+ 旁白音色（默认跟随主音色）/ 男声音色（对白）/ 女声音色（对白），点按弹出分组音色列表选择，恢复首项可回到跟随主音色 / 默认推荐。
+- 朗读时自动把段落拆成旁白与引号内对白（`“”`、`「」`、`『』`、`""`），对白按上下文（她 / 姑娘 / 小姐…或他 / 先生 / 公子…）分配女声或男声，上下文不明显时在男声 / 女声间交替；超长片段按句末标点与逗号切短。
+- 内置推荐默认音色（与 Windows 一致）：思必驰男声「俞师 精品」/ 女声「安宁 精品」；Edge 男声「云希 阳光」/ 女声「晓晓 温柔」；导入的 Legado 朗读源按音色分组自动匹配男女声。
+- 朗读面板显示当前 provider / 句序号 / 当前角色（旁白 · 男声 · 女声）；换音色 / 换引擎 / 改角色分配在线朗读时不打断当前音频，从下一句生效。
+- 修复朗读引擎单选组嵌套在列布局里导致的「多项同时选中、点击 Edge 等引擎无响应」问题；引擎切换后多角色音色区块即时刷新。
+- 备份 `snapshot` / `restore` 纳入 `ttsMultiRole`、`ttsNarratorVoice`、`ttsMaleVoice`、`ttsFemaleVoice`，与 Windows 字段同名可互导。
+
+**在线合成失败自动降级（双端）**
+- 多角色朗读时某个音色在线合成失败（502 / 超时 / 未返回音频 / 播放失败等）：先在同一引擎里换成同性别备用音色重试当前句；仍失败则按「默认内置思必驰 → 内置 Edge → 其它导入的在线引擎」顺序自动切换引擎，角色音色按新引擎重新分配并保持旁白 / 男声 / 女声的性别区分，不再直接卡住报 502，也不会一次失败就整体退回单一系统离线 TTS。
+- 只有所有在线引擎都不可用时才最后回落系统离线 TTS，并提示原因；用户重新选择引擎 / 音色或重新开始朗读时恢复按设置首选引擎尝试。
+- 验证（Android 15 模拟器，真实在线接口 + 本地书源）：Edge 多角色朗读第 3/4/5 句「旁白 / 女声 / 旁白」正常；在线合成失败后自动切换到思必驰并保持多角色，继续播报「男声 / 旁白 / 女声」，`logcat` 崩溃缓冲区为空。
+- Windows：`node test/run-tests.js` 41 项通过、`node test/renderer-smoke.js` 47 项通过。
+
+**产物与回归**
+- Android 正式签名包：`app-android/release/ONEBOOK-0.3.3.apk`（9,820,684 字节，9.4 MB），SHA-256 `05172C77E314A8E67384813D411D855772DE794E643649F0D2EA7963738FC150`，`aapt` 校验 `versionCode=7 / versionName=0.3.3`，`apksigner` v2 签名通过。
+- Windows 安装版：`app-windows/release/ONEBOOK-0.3.3-setup.exe`（80,914,732 字节，77.2 MB），SHA-256 `B5EF481F32E3A4822912B1E4B0E3BEDECB5BE031E84E315E7BB558009A8049A9`。
+- Windows 便携版：`app-windows/release/ONEBOOK-0.3.3-portable.exe`（80,783,917 字节，77.0 MB），SHA-256 `AC83357F5DB7B8117EA146A11275A2FE6D926DC8DEA65E65CDBAAF9F0EF26DDA`。
+
+## Android / Windows v0.3.2 — 2026-12-31
+
+双端统一为 **v0.3.2**（Android `versionCode = 6` / `versionName = "0.3.2"`，Windows `0.3.2`）：修复 Android 打开书源小说闪退，并让安卓书架显示书源真实封面。
+
+**修复 Android 打开书源小说闪退**
+- 根因：`tts/TtsEngines.kt` 的 `LEGACY_TEXT_FIX` 正则 `\{\{[^{}]*speakText[^{}]*}}|%25?\{\{[^{}]*}}` 第二段 `{` 未转义，Android 运行时（ICU 正则）在 `TtsEngines` 静态初始化时抛 `PatternSyntaxException` → `ExceptionInInitializerError`；阅读器 `ReaderFragment.onViewCreated` 访问 `app.ttsManager` 触发 `TtsManager` 初始化，进程直接退出（新装 / 清数据后打开任意书都必现）。
+- 修复：正则补全花括号转义 `\{\{[^{}]*speakText[^{}]*\}\}|%25?\{\{[^{}]*\}\}`，不影响 Legado TTS 模板归一化逻辑。
+- 验证：Android 15 模拟器安装正式包，从书源搜索 → 详情 → 加入书架 → 打开阅读，连续下滑跨章（第 1 章 → 第 4 章，相邻章节预加载生效），logcat 崩溃缓冲区为空，进程保持前台。
+
+**Android 书架显示书源真实封面**
+- 书籍表 `books` 新增 `coverUrl` 字段（Room v3 → v4 无损迁移 `ALTER TABLE`，保留原有书架 / 进度 / 笔记 / 书源）。
+- 加入书架（`SourceRepository.addToShelf`）、切换书源（`applySourceSelection`）、书源 JSON 导入自动上架（`addImportedBook`）都会保存封面地址；已在书架的老书在详情页再次打开时自动补写封面地址。
+- 书架网格、列表与「继续阅读」卡片统一走 `ComicCovers.bindBookCover`：漫画取首张页面图，书源书籍通过 `RemoteCover` 加载真实封面（携带书页 Referer，内存 LRU，失败回退程序化色卡封面）；`RemoteCover` 增加可选 `referer` 参数，并清理复用 ImageView 的 tag 防止错位。
+- 备份恢复时对旧备份缺失的 `coverUrl` 做空串兜底。
+- 验证：Android 15 模拟器网格 / 列表 / 继续阅读卡均显示远程封面；新加书与老书补写两条路径都实测通过。
+
+**回归与产物**
+- Windows：`node test/run-tests.js` 41 项通过、`node test/renderer-smoke.js` 47 项通过（代码未改动，仅版本号统一）。
+- Android 正式签名包：`app-android/release/ONEBOOK-0.3.2.apk`（9,820,684 字节，9.4 MB），SHA-256 `57E5EBF3636AD2FD352664CD9D4B188138188ED6B602FB53D771021C9F59E7F4`，`aapt` 校验 `versionCode=6 / versionName=0.3.2`，`apksigner` v2 签名通过。
+- Windows 安装版：`app-windows/release/ONEBOOK-0.3.2-setup.exe`（80,913,593 字节，77.2 MB），SHA-256 `04876755ABC54A35A3ADF8BDFD224FF5CDFD819CDE90589CCB2DF179DBAE5F80`。
+- Windows 便携版：`app-windows/release/ONEBOOK-0.3.2-portable.exe`（80,782,773 字节，77.0 MB），SHA-256 `859BAB002B905FDEB36A23887F274F4046D8AF6B4976C3A09BF58833140CE35A`。
+- 站点 `apps/web/download/` 与 `download.html`、`index.html`、`features.html`、`preview.html`、`compliance.html` 及 README / README.en / apps/web/README / building.md / release.yml 已同步至 v0.3.2。
+
 ## Android / Windows v0.3.1 — 2026-12-27
 
 双端统一为 **v0.3.1**（Android `versionCode = 5` / `versionName = "0.3.1"`，Windows `0.3.1`）：漫画阅读器 P0 体验升级，两端设置字段同名同默认值（`comic*`），备份可互导。

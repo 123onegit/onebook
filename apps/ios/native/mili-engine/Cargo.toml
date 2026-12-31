@@ -1,0 +1,29 @@
+[package]
+name = "mili-engine"
+version = "0.1.0"
+edition = "2021"
+description = "ONEBOOK 端侧离线朗读引擎：mili-tts（苏晴 / 林溪 / 陆川）原生推理"
+license = "Apache-2.0"
+
+[lib]
+name = "mili_engine"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "mili-speak"
+path = "src/bin/mili-speak.rs"
+
+[dependencies]
+chibi_tts_ffi = { path = "vendor/chibi" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
