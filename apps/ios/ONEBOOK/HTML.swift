@@ -9,9 +9,10 @@ final class HNode {
     weak var parent: HNode?
     var text: String
 
-    init(tag: String, attrs: [String: String] = [:], text: String = "") {
+    init(tag: String, attrs: [String: String] = [:], text: String = "", children: [HNode] = []) {
         self.tag = tag
         self.attrs = attrs
+        self.children = children
         self.text = text
     }
 
