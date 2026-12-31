@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mili-tts"
+version = "0.1.0"
+description = "Small on-device speech synthesizer with Mandarin module mili_tts_zh: pure-Rust frontend, training pipeline, and layout-2 GGUF export"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.4,<3",
+    "numpy>=1.24,<3",
+    "soundfile>=0.12,<1",
+    "safetensors>=0.4",
+    "librosa>=0.10.2,<1",
+    "torchfcpe>=0.0.4",
+    "scipy>=1.10,<2",
+    "soxr>=0.3",
+]
+
+[project.scripts]
+mili-tts = "mili_tts.mili_tts_zh.cli:main"
+mili-tts-zh = "mili_tts.mili_tts_zh.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]

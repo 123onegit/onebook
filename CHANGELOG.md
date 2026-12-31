@@ -2,6 +2,34 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## Android / Windows / iOS v0.3.4 — 2026-12-31
+
+三端统一为 **v0.3.4**（Android `versionCode = 8` / `versionName = "0.3.4"`，Windows `0.3.4`，iOS `0.3.4 (build 8)`）：内置 **mili 端侧离线朗读引擎**，并把 Android / iOS 弹窗重做为与应用整体风格一致的自绘卡片。
+
+**mili 端侧离线朗读（新增，三端内置）**
+- 基于 Apache-2.0 的 mili-tts（纯 Rust + GGUF，纯 CPU）：内置苏晴 / 林溪（女声）与陆川（男声）三个 24 kHz 音色（各 4.82 MiB）+ `mili-yomi-zh` 多音字 / 停顿小模型（2.86 MiB），共约 19 MB 随包内置；**正文不出端、断网可用**，关闭「允许内容外发」也照常可用。
+- 引擎源码在 `mili-engine/`：封装官方 `zh_frontend` + `chibi-core/chibi-tts`（vendored，Apache-2.0），暴露 C ABI（`src/capi.rs`）、Android JNI（`java.com.yueduqi.reader.tts.MiliNative`）与常驻子进程 `mili-speak`（stdin JSON 请求 + 原始 WAV 响应）。
+- Android：交叉编译为 `arm64-v8a/libmili_engine.so`（NDK r27c，16 KB 页对齐），权重放 `assets/mili/` 首次使用释放到 `filesDir/mili`；最多常驻 2 个音色引擎。
+- Windows：`resources/mili/mili-speak.exe` + 权重随安装包内置，主进程 `mili://<voice>?text=…` 走现有 `tts.audio` 通道合成 WAV；三音色常驻（约 113 MB），切换音色约 0.3 秒。
+- iOS：`apps/ios/native/mili-engine` 由 `ios.yml` 在 macOS runner 上编译 `libmili_engine.a`，`ONEBOOK/MiliBridge.h` 桥接 Swift（`MiliEngine.swift`），权重放 `ONEBOOK/mili/` 首次使用释放到 Application Support；引擎选择新增「mili 离线朗读（内置·离线）」。
+- 多角色：旁白默认跟随主音色（苏晴 温柔），男声默认陆川 沉稳，女声默认苏晴 温柔；在线 / 离线引擎失败时按 思必驰 → Edge → mili → 导入源 顺序自动降级，全部不可用才回落系统 TTS。
+
+**弹窗统一（Android / iOS）**
+- Android：新增 `ui/common/AppDialogBuilder`（`AppDialog`）自绘弹窗——24dp 圆角白卡、深色标题 + 灰色正文、底部并排胶囊按钮（取消浅灰底 / 确认品牌蓝实心 / 危险操作红色）、单选与列表行高亮、缩放淡入淡出动画；全仓库 54 处 `MaterialAlertDialogBuilder` 调用直接替换为同 API 的自绘实现，原有 `getButton / setButton / setOnShowListener` 流程保持可用。
+- iOS：新增 `AppAlert.swift`（`.appAlert(...)`），暗色遮罩 + 24pt 圆角卡片 + 胶囊按钮，替代「我的」页的系统 `.alert`（发现新版本 / 提示）。
+
+**构建与产物**
+- Android 正式签名包：`app-android/release/ONEBOOK-0.3.4.apk`（31,426,651 字节，30.0 MB），SHA-256 `D1750918E3DB1A918326AB7BDFEDB879EE359CD0A950B46AA80561C82B29DD9E`
+- Windows 安装版：`app-windows/release/ONEBOOK-0.3.4-setup.exe`（101,321,067 字节，96.6 MB），SHA-256 `928D16A4FD5BEF25F2D4B184FA4D91F08BCCD037D7FC5DFA1C92E76F6B652217`
+- Windows 便携版：`app-windows/release/ONEBOOK-0.3.4-portable.exe`（101,190,256 字节，96.5 MB），SHA-256 `4BB49E6D3D96F73AF0B8B631A7FAC7084E277FD9FCFCF7B4C29B35695EBC51DF`
+- iOS 未签名 IPA：GitHub Release `ios-v0.3.4`（`onebook-0.3.4-unsigned.ipa`，由 `ios-build` 分支 CI 构建）。
+- 体积：三端安装包相比 v0.3.3 各增加约 20 MB（离线模型权重 + 原生引擎）。
+
+**验证**
+- Windows：渲染层冒烟 48/48 通过（新增 mili 引擎可选 / 3 音色 / 三角色默认 / 关闭外发仍可用用例）；Electron 实机 CDP 验证三音色经 `tts.audio` 返回 WAV，关闭外发后 mili 仍可合成。
+- Android：`:app:assembleRelease` 成功，`aapt` 校验 `versionCode=8 / versionName=0.3.4`；APK 含 `lib/arm64-v8a/libmili_engine.so` 与 `assets/mili/*.gguf`（未在真机点按实测）。
+- 引擎本地基准（桌面 x64）：三音色常驻约 113 MB 内存；热态合成 3–4 秒音频约 0.2–0.3 秒。
+
 ## 官网 — 2026-12-31（留言页与后台管理）
 
 官网 `onebookreader.click` 新增留言页面与后台管理（服务端 `/opt/onebook-feedback`，Node 服务 127.0.0.1:18874，由 nginx 反代；不涉及客户端版本变更）。

@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Rust
+target/
+zh_frontend/target/
+
+# Data, training runs, and binary artifacts
+/data/
+/runs/
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.wav
+*.mp3
+*.flac
+*.tar.zst
+*.zip

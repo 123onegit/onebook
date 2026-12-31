@@ -21,7 +21,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cat > release-notes.md <<'EOF'
-          ## ONEBOOK（一书）阅读器 v0.3.3
+          ## ONEBOOK（一书）阅读器 v0.3.4
 
           现代化简约电子书阅读器 · 丰富的插件功能。无账号、无广告、无遥测。
 
@@ -29,32 +29,32 @@ jobs:
 
           | 平台 | 文件 | 版本 | 大小 |
           | --- | --- | --- | --- |
-          | Android 8.0+ | `onebook-0.3.3.apk` | v0.3.3 | 9.4 MB |
-          | Windows 10 / 11（x64）安装版 | `onebook-0.3.3-setup.exe` | v0.3.3 | 77.2 MB |
-          | Windows 10 / 11（x64）便携版 | `onebook-0.3.3-portable.exe` | v0.3.3 | 77.0 MB |
+          | Android 8.0+ | `onebook-0.3.4.apk` | v0.3.4 | 30.0 MB |
+          | Windows 10 / 11（x64）安装版 | `onebook-0.3.4-setup.exe` | v0.3.4 | 96.6 MB |
+          | Windows 10 / 11（x64）便携版 | `onebook-0.3.4-portable.exe` | v0.3.4 | 96.5 MB |
 
-          Android 与 Windows 统一为正式版 **v0.3.3**（Android versionCode 7 / versionName 0.3.3）。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
+          Android 与 Windows 统一为正式版 **v0.3.4**（Android versionCode 8 / versionName 0.3.4），iOS 同步更新为 v0.3.4（build 8）。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。安装包比 v0.3.3 大约 20 MB，因为内置了端侧离线朗读模型与原生推理引擎。
 
           ### 更新亮点
 
-          - **Android 多角色朗读**：「朗读引擎设置」新增多角色朗读开关与旁白 / 男声 / 女声三套音色分配；朗读时自动拆分旁白与引号内对白，按上下文切换男声 / 女声，内置思必驰与 Edge 推荐默认音色，导入的 Legado 朗读源按分组自动匹配；朗读面板显示当前角色。
-          - **在线合成失败自动降级（双端）**：多角色朗读遇到 502 / 超时 / 未返回音频时，先换同引擎同性别备用音色，再按「思必驰 → Edge → 导入引擎」顺序自动切换在线引擎并保持男女声区分，不再卡住报错，也不会一次失败就退回单一系统音色。
-          - **修复朗读引擎单选异常**：嵌套布局导致的引擎多项同时选中、点击 Edge 等引擎无响应问题已修复，切换引擎后多角色音色区块即时刷新。
-          - **继续保留**：v0.3.2 的 Android 打开书源不闪退与书架真实封面、v0.3.1 的漫画阅读器 P0 与远程检查更新，以及书城翻页引擎、书源深度检测与失效换源、思必驰 / Edge / 系统离线朗读、TXT / EPUB / CBZ 导入、Wi-Fi 传书、单文件 zip 备份与恢复、插件中心等全部原有功能。
+          - **内置 mili 端侧离线朗读（三端）**：纯 CPU 的离线神经网络语音合成，内置苏晴 / 林溪（女声）与陆川（男声）三个 24 kHz 音色；正文不出端、断网可用，关闭「允许内容外发」也照常朗读。
+          - **离线也能多角色**：旁白默认苏晴、男声默认陆川、女声默认苏晴（可自行更换）；在线引擎失败时按 思必驰 → Edge → mili 离线 → 导入源 顺序自动降级，全部不可用才回落系统 TTS。
+          - **弹窗统一（Android / iOS）**：Android 全部弹窗改为自绘圆角白卡 + 胶囊按钮（取消浅灰、确认品牌蓝、危险操作红色，带缩放淡入动画）；iOS 的「发现新版本 / 提示」改为同款自绘卡片弹窗，与应用整体风格一致。
+          - **继续保留**：v0.3.3 的 Android 多角色朗读与失败自动降级、v0.3.2 的闪退修复与书源真实封面、v0.3.1 的漫画阅读器 P0 与远程检查更新，以及书城翻页引擎、书源深度检测与失效换源、思必驰 / Edge / 系统离线朗读、TXT / EPUB / CBZ 导入、Wi-Fi 传书、单文件 zip 备份与恢复、插件中心等全部原有功能。
 
           完整更新日志见仓库 [CHANGELOG.md](https://github.com/123onegit/onebook/blob/main/CHANGELOG.md)。
 
           ### SHA-256 校验
 
           ```text
-          05172C77E314A8E67384813D411D855772DE794E643649F0D2EA7963738FC150  onebook-0.3.3.apk
-          B5EF481F32E3A4822912B1E4B0E3BEDECB5BE031E84E315E7BB558009A8049A9  onebook-0.3.3-setup.exe
-          AC83357F5DB7B8117EA146A11275A2FE6D926DC8DEA65E65CDBAAF9F0EF26DDA  onebook-0.3.3-portable.exe
+          D1750918E3DB1A918326AB7BDFEDB879EE359CD0A950B46AA80561C82B29DD9E  onebook-0.3.4.apk
+          928D16A4FD5BEF25F2D4B184FA4D91F08BCCD037D7FC5DFA1C92E76F6B652217  onebook-0.3.4-setup.exe
+          4BB49E6D3D96F73AF0B8B631A7FAC7084E277FD9FCFCF7B4C29B35695EBC51DF  onebook-0.3.4-portable.exe
           ```
           EOF
           gh release create "$TAG" \
-            --title "ONEBOOK（一书）阅读器 v0.3.3" \
+            --title "ONEBOOK（一书）阅读器 v0.3.4" \
             --notes-file release-notes.md \
-            apps/web/download/onebook-0.3.3.apk \
-            apps/web/download/onebook-0.3.3-setup.exe \
-            apps/web/download/onebook-0.3.3-portable.exe
+            apps/web/download/onebook-0.3.4.apk \
+            apps/web/download/onebook-0.3.4-setup.exe \
+            apps/web/download/onebook-0.3.4-portable.exe
