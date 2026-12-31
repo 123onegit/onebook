@@ -71,6 +71,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: 安装 XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: brew install xcodegen
 
       - name: 生成 Xcode 工程
