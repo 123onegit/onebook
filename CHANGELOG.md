@@ -2,6 +2,47 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## 官网 — 2026-12-31（留言页与后台管理）
+
+官网 `onebookreader.click` 新增留言页面与后台管理（服务端 `/opt/onebook-feedback`，Node 服务 127.0.0.1:18874，由 nginx 反代；不涉及客户端版本变更）。
+
+**留言页面（`feedback.html`）**
+- 填写邮箱 → 获取 6 位邮箱验证码（QQ SMTP 发信，10 分钟有效、一次性、错 5 次作废）→ 填写留言内容（2–2000 字）提交。
+- 防滥用：同邮箱 60 秒冷却 / 5 次每小时 / 10 次每天，同 IP 8 次每小时 / 20 次每天；每步动作前取一次性动态校验令牌（HMAC 签名 + 绑定 IP）；蜜罐字段；存储仅保留 IP 的 HMAC 摘要。
+- 提交成功展示确认卡片，可「再写一条」；全站导航与页脚新增「留言 / 留言反馈」入口，`sitemap.xml`、`apps/web/README.md` 同步更新。
+
+**后台管理（隐藏路径 + 密码登录，12 小时会话）**
+- 留言管理：按全部 / 未读 / 已读筛选、搜索邮箱或内容、分页、标记已读 / 未读、单条 / 批量删除、导出 CSV。
+- 统计信息：留言总数、今日、近 7 天、未读、独立邮箱、验证码发送数、近 14 天留言趋势、下载中转点击（今日 / 近 7 天 / 累计）。
+- 下载链接：编辑 `/go/dl1`（Android APK）、`/go/dl2`（Windows 安装版）、`/go/dl3`（Windows 便携版）的跳转目标，保存立即生效，可一键恢复默认。
+
+**下载中转与访问统计**
+- nginx 的 `/go/dlN` 由静态 302 改为反代到 onebook-feedback 服务，按 `data/links.json` 动态 302，仍保留访问日志供访问统计看板计数。
+- `/opt/onebook-stats/collector.py` 适配动态中转：自动读取 `links.json` 作为下载目标做契约比对，告警清零。
+
+## Android / Windows v0.3.2 — 2026-12-31
+
+双端统一为 **v0.3.2**（Android `versionCode = 6` / `versionName = "0.3.2"`，Windows `0.3.2`）：修复 Android 打开书源小说闪退，并让安卓书架显示书源真实封面。
+
+**修复 Android 打开书源小说闪退**
+- 根因：`tts/TtsEngines.kt` 的 `LEGACY_TEXT_FIX` 正则 `\{\{[^{}]*speakText[^{}]*}}|%25?\{\{[^{}]*}}` 第二段 `{` 未转义，Android 运行时（ICU 正则）在 `TtsEngines` 静态初始化时抛 `PatternSyntaxException` → `ExceptionInInitializerError`；阅读器 `ReaderFragment.onViewCreated` 访问 `app.ttsManager` 触发 `TtsManager` 初始化，进程直接退出（新装 / 清数据后打开任意书都必现）。
+- 修复：正则补全花括号转义 `\{\{[^{}]*speakText[^{}]*\}\}|%25?\{\{[^{}]*\}\}`，不影响 Legado TTS 模板归一化逻辑。
+- 验证：Android 15 模拟器安装正式包，从书源搜索 → 详情 → 加入书架 → 打开阅读，连续下滑跨章（第 1 章 → 第 4 章，相邻章节预加载生效），logcat 崩溃缓冲区为空，进程保持前台。
+
+**Android 书架显示书源真实封面**
+- 书籍表 `books` 新增 `coverUrl` 字段（Room v3 → v4 无损迁移 `ALTER TABLE`，保留原有书架 / 进度 / 笔记 / 书源）。
+- 加入书架（`SourceRepository.addToShelf`）、切换书源（`applySourceSelection`）、书源 JSON 导入自动上架（`addImportedBook`）都会保存封面地址；已在书架的老书在详情页再次打开时自动补写封面地址。
+- 书架网格、列表与「继续阅读」卡片统一走 `ComicCovers.bindBookCover`：漫画取首张页面图，书源书籍通过 `RemoteCover` 加载真实封面（携带书页 Referer，内存 LRU，失败回退程序化色卡封面）；`RemoteCover` 增加可选 `referer` 参数，并清理复用 ImageView 的 tag 防止错位。
+- 备份恢复时对旧备份缺失的 `coverUrl` 做空串兜底。
+- 验证：Android 15 模拟器网格 / 列表 / 继续阅读卡均显示远程封面；新加书与老书补写两条路径都实测通过。
+
+**回归与产物**
+- Windows：`node test/run-tests.js` 41 项通过、`node test/renderer-smoke.js` 47 项通过（代码未改动，仅版本号统一）。
+- Android 正式签名包：`app-android/release/ONEBOOK-0.3.2.apk`（9,820,684 字节，9.4 MB），SHA-256 `57E5EBF3636AD2FD352664CD9D4B188138188ED6B602FB53D771021C9F59E7F4`，`aapt` 校验 `versionCode=6 / versionName=0.3.2`，`apksigner` v2 签名通过。
+- Windows 安装版：`app-windows/release/ONEBOOK-0.3.2-setup.exe`（80,913,593 字节，77.2 MB），SHA-256 `04876755ABC54A35A3ADF8BDFD224FF5CDFD819CDE90589CCB2DF179DBAE5F80`。
+- Windows 便携版：`app-windows/release/ONEBOOK-0.3.2-portable.exe`（80,782,773 字节，77.0 MB），SHA-256 `859BAB002B905FDEB36A23887F274F4046D8AF6B4976C3A09BF58833140CE35A`。
+- 站点 `apps/web/download/` 与 `download.html`、`index.html`、`features.html`、`preview.html`、`compliance.html` 及 README / README.en / apps/web/README / building.md / release.yml 已同步至 v0.3.2。
+
 ## Android / Windows v0.3.1 — 2026-12-27
 
 双端统一为 **v0.3.1**（Android `versionCode = 5` / `versionName = "0.3.1"`，Windows `0.3.1`）：漫画阅读器 P0 体验升级，两端设置字段同名同默认值（`comic*`），备份可互导。

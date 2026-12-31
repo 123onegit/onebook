@@ -21,7 +21,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cat > release-notes.md <<'EOF'
-          ## ONEBOOK（一书）阅读器 v0.3.1
+          ## ONEBOOK（一书）阅读器 v0.3.2
 
           现代化简约电子书阅读器 · 丰富的插件功能。无账号、无广告、无遥测。
 
@@ -29,34 +29,32 @@ jobs:
 
           | 平台 | 文件 | 版本 | 大小 |
           | --- | --- | --- | --- |
-          | Android 8.0+ | `onebook-0.3.1.apk` | v0.3.1 | 9.4 MB |
-          | Windows 10 / 11（x64）安装版 | `onebook-0.3.1-setup.exe` | v0.3.1 | 77.2 MB |
-          | Windows 10 / 11（x64）便携版 | `onebook-0.3.1-portable.exe` | v0.3.1 | 77.0 MB |
+          | Android 8.0+ | `onebook-0.3.2.apk` | v0.3.2 | 9.4 MB |
+          | Windows 10 / 11（x64）安装版 | `onebook-0.3.2-setup.exe` | v0.3.2 | 77.2 MB |
+          | Windows 10 / 11（x64）便携版 | `onebook-0.3.2-portable.exe` | v0.3.2 | 77.0 MB |
 
-          Android 与 Windows 统一为正式版 **v0.3.1**（Android versionCode 5 / versionName 0.3.1）。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
+          Android 与 Windows 统一为正式版 **v0.3.2**（Android versionCode 6 / versionName 0.3.2）。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，请选择「更多信息 → 仍要运行」。便携版免安装，双击即可运行。
 
           ### 更新亮点
 
-          - **漫画阅读器 P0（双端）**：双页并排、横屏自动双页、双页无缝、首张留白、每侧留白；阅读亮度、纯黑 AMOLED / 灰 / 米白背景、夜间阅读滤镜；信息条 HUD（页码 / 章节名 / 时间 / 全书进度 / 电量 / 网络，位置与显示项可调）。
-          - **漫画阅读交互（双端）**：关闭页面切换动画；双击切换「适应屏幕 / 适应宽度」或呼出菜单；左手 / 右手模式；音量键翻页（Android）；自动阅读（3–20 秒间隔，可随时暂停）；页码跳转。
-          - **章节与性能**：预加载图片数（0–4）与后续章节（0–2）；章末自动下一章 + 章节过渡卡片；条漫到顶 / 底继续滚轮或拖动切换章节；保存当前页到相册（Android）/ 另存为（Windows）；缓存上限 256 / 512 / 1024 MB 自动清理旧章节，也可手动清理。
-          - **阅读设置**：设置面板分页（翻页 / 显示 / 手势 / 高级），支持「全局默认 / 仅当前漫画」按 bookId 单独记忆；两端设置字段同名，备份可互导。
-          - **远程检查更新（双端）**：启动后静默检查并在「设置 / 我的 → 检查更新」手动检查；发现新版本弹窗展示更新要点与 SHA-256，点击「前往官网下载」跳转官网网盘（夸克网盘）下载页。
-          - **继续保留**：书城翻页引擎与 24 本一页瀑布流、书源深度检测与失效换源、思必驰 / Edge / 系统离线三档朗读与多角色音色、TXT / EPUB / CBZ 导入、Wi-Fi 传书、单文件 zip 备份与恢复、插件中心等全部原有功能。
+          - **修复 Android 打开书源小说闪退**：朗读引擎正则表达式在 Android 运行时初始化失败（PatternSyntaxException）导致进程退出，已修正并实测连续滚动跨章阅读正常。
+          - **Android 书架显示书源真实封面**：书籍表新增 coverUrl 字段（v3 → v4 无损迁移），加入书架 / 切换书源 / 打开详情页自动保存并补全封面地址，书架网格、列表与「继续阅读」卡片均加载真实封面并带 Referer。
+          - **数据库无损升级**：原有书架、阅读进度、笔记与书源全部保留。
+          - **继续保留**：v0.3.1 的漫画阅读器 P0、远程检查更新，以及书城翻页引擎、书源深度检测与失效换源、思必驰 / Edge / 系统离线三档朗读与多角色音色、TXT / EPUB / CBZ 导入、Wi-Fi 传书、单文件 zip 备份与恢复、插件中心等全部原有功能。
 
           完整更新日志见仓库 [CHANGELOG.md](https://github.com/123onegit/onebook/blob/main/CHANGELOG.md)。
 
           ### SHA-256 校验
 
           ```text
-          6CB9C3E1BA953F17377C7F8683EE58A70D0E2D03420D15700C20D6F554D9E572  onebook-0.3.1.apk
-          4D44E14A906BD48184538BA6859FD5CA89D3243282575EF600B7C5D9429C65E8  onebook-0.3.1-setup.exe
-          7DEA307BFA6D85DB330EA4D73705C55A2F98414A9BEDA13C66874DA9BD89D738  onebook-0.3.1-portable.exe
+          57E5EBF3636AD2FD352664CD9D4B188138188ED6B602FB53D771021C9F59E7F4  onebook-0.3.2.apk
+          04876755ABC54A35A3ADF8BDFD224FF5CDFD819CDE90589CCB2DF179DBAE5F80  onebook-0.3.2-setup.exe
+          859BAB002B905FDEB36A23887F274F4046D8AF6B4976C3A09BF58833140CE35A  onebook-0.3.2-portable.exe
           ```
           EOF
           gh release create "$TAG" \
-            --title "ONEBOOK（一书）阅读器 v0.3.1" \
+            --title "ONEBOOK（一书）阅读器 v0.3.2" \
             --notes-file release-notes.md \
-            apps/web/download/onebook-0.3.1.apk \
-            apps/web/download/onebook-0.3.1-setup.exe \
-            apps/web/download/onebook-0.3.1-portable.exe
+            apps/web/download/onebook-0.3.2.apk \
+            apps/web/download/onebook-0.3.2-setup.exe \
+            apps/web/download/onebook-0.3.2-portable.exe
