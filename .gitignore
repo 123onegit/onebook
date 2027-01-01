@@ -33,3 +33,12 @@ apps/macos/ONEBOOK.xcodeproj/
 apps/macos/build/
 apps/macos/native/
 dist-macos/
+
+# HarmonyOS 构建产物与测试依赖
+apps/harmony/tools/logic-test/node_modules/
+apps/harmony/tools/logic-test/build/
+apps/harmony/entry/build/
+apps/harmony/build/
+apps/harmony/oh_modules/
+apps/harmony/.hvigor/
+apps/harmony/local.properties

@@ -309,6 +309,7 @@ struct MacReaderView: View {
             barButton(icon: "backward.end.fill", label: "上一章", disabled: chapterIndex <= 0) {
                 jumpTo(chapterIndex - 1)
             }
+            .keyboardShortcut(.leftArrow, modifiers: [])
             barButton(icon: "list.bullet", label: "目录", disabled: false) {
                 showSettings = false
                 showCatalog.toggle()
@@ -322,6 +323,7 @@ struct MacReaderView: View {
             barButton(icon: "forward.end.fill", label: "下一章", disabled: chapterIndex + 1 >= (book?.chapters.count ?? 0)) {
                 jumpTo(chapterIndex + 1)
             }
+            .keyboardShortcut(.rightArrow, modifiers: [])
             barButton(icon: "textformat.size", label: "设置", disabled: false) {
                 showCatalog = false
                 showSettings.toggle()

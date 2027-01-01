@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "ONEBOOK 一书阅读器"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "ONEBOOK 一书阅读器"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "ONEBOOK"
+    }
+  ]
+}

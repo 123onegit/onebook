@@ -19,7 +19,7 @@ ONEBOOK 是一款现代化简约的电子书阅读器，内置丰富的插件功
 - **丰富的插件功能** 有声朗读、书源、离线下载、本地导入、数据备份五个内置插件可按需独立开关，每个模块都能单独关掉；扩展插件是一个 JSON 文件，导入后即可补上一组书源。
 - **三无** 无账号、无广告 / 无书城、无遥测。没有统计埋点，没有崩溃上报，网络请求只发往你在书源里填写的域名。
 
-仓库同时包含 **Windows 桌面版**（Electron，核心功能与 Android 版对齐）和 **官网静态站点** 的完整源码。
+仓库同时包含 **Windows 桌面版**（Electron，核心功能与 Android 版对齐）、**macOS 原生版**（SwiftUI，与 iOS 共用核心源码，`apps/macos`）、**HarmonyOS NEXT 版**（ArkTS / ArkUI，P0 核心闭环，`apps/harmony`）和 **官网静态站点** 的完整源码。
 
 **书源下载推荐**：[gooj.top](https://gooj.top/) —— 第三方小说书源下载与可用性检测站点。书源由该站独立维护，与本项目无隶属关系，请自行甄别并合法使用。
 
@@ -30,8 +30,10 @@ ONEBOOK 是一款现代化简约的电子书阅读器，内置丰富的插件功
 | Android 8.0+ | [`onebook-0.3.4.apk`](apps/web/download/onebook-0.3.4.apk) | v0.3.4 | 30.0 MB |
 | Windows 10 / 11（x64）安装版 | [`onebook-0.3.4-setup.exe`](apps/web/download/onebook-0.3.4-setup.exe) | v0.3.4 | 96.6 MB |
 | Windows 10 / 11（x64）便携版 | [`onebook-0.3.4-portable.exe`](apps/web/download/onebook-0.3.4-portable.exe) | v0.3.4 | 96.5 MB |
+| macOS 14+（arm64 + x86_64） | [`onebook-0.3.5-macos-universal.dmg`](https://github.com/123onegit/onebook/releases/download/macos-v0.3.5/onebook-0.3.5-macos-universal.dmg) · [`.zip`](https://github.com/123onegit/onebook/releases/download/macos-v0.3.5/onebook-0.3.5-macos-universal.zip) | v0.3.5 | 25.0 MB |
+| HarmonyOS NEXT（API 12+） | 源码见 `apps/harmony`，用 DevEco Studio 编译 HAP（详见 `apps/harmony/README.md`） | v0.3.5 | — |
 
-下载页：`apps/web/download.html`。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，选择「更多信息 → 仍要运行」。
+下载页：`apps/web/download.html`。Windows 版为开源构建，未做商业代码签名，首次运行若出现「未知发布者」提示，选择「更多信息 → 仍要运行」。macOS 版同样未签名未公证，首次打开若提示「已损坏」或「无法验证开发者」，请在终端执行 `xattr -cr /Applications/ONEBOOK.app` 后再打开（或右键 → 打开）。
 
 SHA-256：
 

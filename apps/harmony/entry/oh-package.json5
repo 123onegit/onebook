@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "0.3.5",
+  "description": "ONEBOOK 鸿蒙版入口模块",
+  "main": "",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
