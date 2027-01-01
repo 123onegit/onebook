@@ -113,7 +113,7 @@ enum Gooj {
                 "Accept-Language": "zh-CN,zh;q=0.9",
             ]
             for (k, v) in signedHeaders(url: url) { headers[k] = v }
-            for (k, v) in headers { req.setValue(v, forKey: k) }
+            for (k, v) in headers { req.setValue(v, forHTTPHeaderField: k) }
             do {
                 let (data, resp) = try await session.data(for: req)
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
@@ -403,9 +403,9 @@ enum Gooj {
         guard let url = URL(string: urlString) else { throw GoojError.message("地址无效") }
         var req = URLRequest(url: url)
         req.timeoutInterval = timeout
-        req.setValue(desktopUA, forKey: "User-Agent")
-        req.setValue("text/html,application/xhtml+xml", forKey: "Accept")
-        req.setValue("no-cache", forKey: "Cache-Control")
+        req.setValue(desktopUA, forHTTPHeaderField: "User-Agent")
+        req.setValue("text/html,application/xhtml+xml", forHTTPHeaderField: "Accept")
+        req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
         let (data, resp) = try await session.data(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
         if code != 200 { throw GoojError.message("官网返回 HTTP \(code)") }

@@ -387,7 +387,7 @@ struct HomeView: View {
             return
         }
         if done { return }
-        await fetchPage(pageLoaded + 1, false)
+        await fetchPage(pageLoaded + 1, replace: false)
     }
 
     @MainActor private func fetchPage(_ page: Int, replace: Bool) async {
@@ -474,7 +474,7 @@ struct HomeView: View {
         }
         // 内容不足一屏（返回不足一批）时自动补下一批
         if errorText.isEmpty, !done, !loadingMore, rendered >= items.count, items.count < batch {
-            await fetchPage(pageLoaded + 1, false)
+            await fetchPage(pageLoaded + 1, replace: false)
         }
     }
 }
