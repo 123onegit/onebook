@@ -2,7 +2,7 @@
 
 **A modern, minimal ebook reader with a rich plugin system.** A clean, restrained interface: import TXT / EPUB, or find books with the book-source rules you configure yourself. No account, no store, no content bundled, no telemetry — all data stays on your device.
 
-[中文 README](README.md) · Android 8.0+ (v0.3.4) · Windows 10 / 11 (v0.3.4) · Apache-2.0 License
+[中文 README](README.md) · Android 8.0+ (v0.3.4) · Windows 10 / 11 (v0.3.4) · macOS 14+ (v0.3.5) · HarmonyOS NEXT (v0.3.5, source) · Apache-2.0 License
 
 Repository: [123onegit/onebook](https://github.com/123onegit/onebook) · Website: [onebookreader.click](https://onebookreader.click/)
 
@@ -26,8 +26,10 @@ Repository: [123onegit/onebook](https://github.com/123onegit/onebook) · Website
 | Android 8.0+ | [`onebook-0.3.4.apk`](apps/web/download/onebook-0.3.4.apk) | v0.3.4 | 30.0 MB |
 | Windows 10 / 11 (x64) installer | [`onebook-0.3.4-setup.exe`](apps/web/download/onebook-0.3.4-setup.exe) | v0.3.4 | 96.6 MB |
 | Windows 10 / 11 (x64) portable | [`onebook-0.3.4-portable.exe`](apps/web/download/onebook-0.3.4-portable.exe) | v0.3.4 | 96.5 MB |
+| macOS 14+ (arm64 + x86_64) | [`onebook-0.3.5-macos-universal.dmg`](https://github.com/123onegit/onebook/releases/download/macos-v0.3.5/onebook-0.3.5-macos-universal.dmg) · [`.zip`](https://github.com/123onegit/onebook/releases/download/macos-v0.3.5/onebook-0.3.5-macos-universal.zip) | v0.3.5 | 25.1 MB |
+| HarmonyOS NEXT (API 12+) | Source in `apps/harmony`; build the HAP with DevEco Studio (see `apps/harmony/README.md`) | v0.3.5 | — |
 
-The Windows build is an open-source build without commercial code signing; if SmartScreen warns about an unknown publisher, choose "More info → Run anyway". The download page is `apps/web/download.html`.
+The Windows build is an open-source build without commercial code signing; if SmartScreen warns about an unknown publisher, choose "More info → Run anyway". The download page is `apps/web/download.html`. The macOS build is likewise **unsigned and not notarized**: if macOS reports the app is damaged or from an unidentified developer, run `xattr -cr /Applications/ONEBOOK.app` in Terminal, or right-click → Open.
 
 ## Importing books & book sources
 
@@ -76,6 +78,9 @@ Layers shared by both clients: **UI → capabilities (import / sources / TTS / p
 apps/
   android/      Android client (Kotlin, View system, single :app module)
   desktop/      Windows desktop app (Electron 32, plain HTML/CSS/JS)
+  ios/          iOS native app (SwiftUI; ONEBOOK/ = shared core + UI, native/ = mili engine)
+  macos/        macOS native app (SwiftUI desktop UI; XcodeGen reuses ios/ONEBOOK core, see docs/architecture/macos.md)
+  harmony/      HarmonyOS NEXT app (ArkTS / ArkUI, P0 core loop)
   web/          Static official website + download/ (Android APK, Windows setup / portable)
 docs/
   architecture/ Architecture documents + SVG diagrams
@@ -94,6 +99,12 @@ cd apps/android && ./gradlew :app:assembleDebug        # Windows: gradlew.bat :a
 # Windows desktop — Node.js 20+
 cd apps/desktop && npm install && npm start
 npm test                                               # offline core test suite (31 checks)
+
+# macOS native — macOS 14+ with Xcode + XcodeGen (see docs/guides/building.md; CI artifacts: Release macos-v0.3.5)
+cd apps/macos && xcodegen generate
+
+# HarmonyOS NEXT — open apps/harmony in DevEco Studio 5.0.5+ to build the HAP; SDK-free logic tests:
+cd apps/harmony/tools/logic-test && npm install && node run.mjs
 
 # Website — plain static files
 cd apps/web && python -m http.server 8080

@@ -2,6 +2,29 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## macOS 原生版 v0.3.5 — 2027-01-01
+
+新增 **macOS 原生版**（SwiftUI，`apps/macos`，`com.onebook.reader.macos`，最低 macOS 14.0，通用二进制 arm64 + x86_64，`0.3.5 (build 9)`）；同仓库新增 **HarmonyOS NEXT 版**（ArkTS / ArkUI，P0 核心闭环，`apps/harmony`，`0.3.5 / versionCode 9`，源码交付，HAP 需用 DevEco Studio 编译）。Android / Windows / iOS 未随本轮重新打包，仍为 v0.3.4。
+
+**macOS 原生版（新增）**
+- 与 iOS 共用同一套核心源码：`apps/ios/ONEBOOK` 的 `TextUtil / Models / HTTP / HTML / RuleEngine / Sources / TTS / MiliEngine / AppModel / AppAlert / Support` 共 11 个文件，由 `apps/macos/project.yml`（XcodeGen）直接引用、不做拷贝；共享文件只补了跨平台守卫（`Support.swift` 的 `import UIKit` → `canImport(UIKit)`，`TTS.swift` 的 `AVAudioSession` → `#if os(iOS)`）。
+- 桌面界面（`Mac*.swift`）：左侧边栏（书架 / 书城 / 搜索 / 书源管理 / 我的，带数量角标）+ 内容区；书籍详情与「添加书源」为居中卡片弹层，点击遮罩关闭；阅读器为全屏覆盖层，带右侧目录面板（自动定位当前章）与设置面板，`Esc` 退出、`←` / `→` 切换章节；弹窗继续使用自绘 `appAlert`，全局 Toast 位于内容区底部。
+- 功能与 iOS 版对齐：书架（继续阅读卡片 + 进度条、自适应封面网格、右键菜单「继续阅读 / 移出书架」、未加载目录的旧书点击时先拉目录）、书城（书源菜单、已关闭书源提示条、栏目条、每页 24 本滚动到底自动翻页、末页「已加载全部 N 本」、先显缓存再后台刷新）、搜索（并发 4、单源超时 14s）、详情（按书源规则补全字段）、阅读器（纸白 / 护眼 / 米黄 / 夜间 / 纯黑 5 套主题，字号 13–30，行距 2–20，系统 / 宋体（Songti SC）/ 楷体（Kaiti SC））、书源管理（极简三项添加、开关、单源 / 全部深度检测、清理失效、删除）、我的（默认字号、朗读引擎 / 音色、自动续读、备份导出 `NSSavePanel` / 导入 `NSOpenPanel`、检查更新、官网与仓库链接）。
+- 朗读：mili 端侧离线朗读（内置，默认）、微软 Edge（官网中转 `onebookreader.click/tts` + HMAC-SHA256 动态签名）、思必驰 AI（`dds.dui.ai`）、系统离线（`AVSpeechSynthesizer`）；按标点切句、预取下一句、读完自动续读下一章；离开阅读器后侧边栏仍保留「朗读中」迷你控制（暂停 / 停止）；在线引擎连续失败 3 次自动降级系统朗读。
+- mili 静态库由 CI 在 macOS 上用 Rust 交叉编译 `aarch64-apple-darwin` 与 `x86_64-apple-darwin` 后 `lipo -create` 合成通用 `apps/macos/native/libmili_engine.a`；4 个 GGUF 权重作为 `.app/Contents/Resources` 资源随包发布，首次使用时释放到 `~/Library/Application Support/ONEBOOK/mili`。
+
+**构建与产物**
+- 新增 `.github/workflows/macos.yml`：推送 `macos-build` 分支或手动 `workflow_dispatch` 触发；`syntax`（Linux 容器 `swiftc -typecheck` 核心逻辑）+ `dmg`（`macos-15`：`brew install xcodegen` → mili 通用库 → `xcodegen generate` → `xcodebuild -destination 'generic/platform=macOS' ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO` → `ditto` 出 zip、`hdiutil create -format UDZO` 出 dmg → `gh release upload` 到 Release `macos-v0.3.5`）；失败时把错误写入 `macos-ci-log` 分支。共运行 3 次均成功（`03a0e3c` 首个可运行包、`dc5275d` 补打 mili GGUF 权重、`f3ea516` 增加键盘快捷键与文档）。
+- `onebook-0.3.5-macos-universal.dmg`：26,293,379 字节（25.1 MB），SHA-256 `a6402040d2c9f205468be732aadb8741d86ec18d66891a084a01a774846e4073`
+- `onebook-0.3.5-macos-universal.zip`：25,458,156 字节（24.3 MB），SHA-256 `dee9ad577de659a315722462d809e8990ba4d2ad6c8c3c54a7ce3bc50b17045d`
+- 下载：GitHub Release `macos-v0.3.5`（免登录）。**未签名未公证**：首次打开若提示「已损坏」或「无法验证开发者」，执行 `xattr -cr /Applications/ONEBOOK.app` 后再打开，或右键 → 打开。
+- 验证：CI 编译成功；核对 zip 内容为 `ONEBOOK.app` 通用二进制（`Contents/MacOS/ONEBOOK`）、`AppIcon.icns` 与 4 个 mili GGUF（`mili-tts-zh-suqing / linxi / luchuan` 各 5,054,688 字节，`mili-yomi-zh` 3,003,648 字节）；**未在 macOS 真机上逐项点按实测**。架构说明见 `docs/architecture/macos.md`，构建说明见 `docs/guides/building.md`，目录说明见 `apps/macos/README.md`。
+
+**HarmonyOS NEXT 版（新增，P0 源码）**
+- `apps/harmony`（ArkTS / ArkUI，`compatibleSdkVersion 5.0.0(12)`，`com.onebook.reader.harmony`，`0.3.5 / versionCode 9`）：书架、书城（每页 24 本自动加载、缓存先显后刷、筛选超过 3 项收进「更多」左弹层）、搜索（并发 4）、详情、阅读器（5 主题、字号 / 行距 / 字体、目录面板、滚动比例进度）、全局朗读（Edge 签名中转 / 思必驰 / CoreSpeechKit 系统朗读，连续失败 3 次降级，迷你控制条）、书源管理（极简三项、深度检测、全部检测、清理失效）、我的（备份导出 / 粘贴导入、检查更新、外链）。
+- 逻辑层从 iOS 版逐函数迁移；Node 侧 `tools/logic-test`（`tsc` 类型检查 + 178 项断言，`@kit.*` 用模拟实现：HTTP / util / fileIo / crypto）全部通过，`tools/check-ets.mjs` 对 24 个 `.ets` 做括号配平与导入导出自检 0 问题。
+- 不含 mili 端侧模型、本地 TXT / EPUB 导入与漫画；GBK 站点搜索关键词按 UTF-8 发送（页面解码 GBK / GB18030 / Big5 正常）。本机无鸿蒙 SDK，未产出 HAP：用 DevEco Studio 5.0.5+ 打开 `apps/harmony` 自动签名后 `Build Hap`，详见 `apps/harmony/README.md`。
+
 ## Android / Windows / iOS v0.3.4 — 2026-12-31
 
 三端统一为 **v0.3.4**（Android `versionCode = 8` / `versionName = "0.3.4"`，Windows `0.3.4`，iOS `0.3.4 (build 8)`）：内置 **mili 端侧离线朗读引擎**，并把 Android / iOS 弹窗重做为与应用整体风格一致的自绘卡片。

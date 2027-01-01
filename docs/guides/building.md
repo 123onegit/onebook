@@ -6,6 +6,9 @@
 | --- | --- | --- |
 | Android | `apps/android` | JDK 17（Android Studio 自带 JBR 即可）、Android SDK Platform 35、Build-Tools；Gradle 由 wrapper 自动下载 8.13 |
 | Windows 桌面版 | `apps/desktop` | Node.js 20+（开发时使用 v24）、npm |
+| iOS 原生版 | `apps/ios` | macOS + Xcode、XcodeGen、Rust（CI 用 `ios.yml` 在 macOS runner 上编译） |
+| macOS 原生版 | `apps/macos` | macOS 14+ + Xcode 15+、XcodeGen、Rust（CI 用 `macos.yml` 的 `macos-15` runner） |
+| HarmonyOS NEXT 版 | `apps/harmony` | DevEco Studio 5.0.5+（HarmonyOS NEXT，API 12 SDK）；离线逻辑测试只需 Node.js 20+ |
 | 官网 | `apps/web` | 任意静态服务器（如 `python -m http.server`） |
 
 ---
@@ -106,6 +109,82 @@ npm run build:dir    # 仅生成未打包目录
 ### 数据目录
 
 默认 `%APPDATA%\OneBookDesktop`（存储、设置、备份、启动诊断日志 `startup.log`）。设置环境变量 `ONEBOOK_DATA_DIR` 可指向其他目录，便于测试或多份数据隔离。
+
+---
+
+## macOS 原生版
+
+`apps/macos` 是 SwiftUI 原生应用，核心源码直接引用 `apps/ios/ONEBOOK`（见 `apps/macos/project.yml` 的 `sources: ../ios/ONEBOOK`），不需要拷贝文件；只有 `Mac*.swift` 界面层是本目录独有的。
+
+### 1. 准备 mili 通用静态库（在 macOS 上）
+
+```bash
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+cd apps/ios/native/mili-engine/ios-ffi
+cargo build --release --lib --target aarch64-apple-darwin
+cargo build --release --lib --target x86_64-apple-darwin
+mkdir -p ../../../../macos/native
+lipo -create \
+  target/aarch64-apple-darwin/release/libmili_engine.a \
+  target/x86_64-apple-darwin/release/libmili_engine.a \
+  -output ../../../../macos/native/libmili_engine.a
+```
+
+### 2. 生成工程并编译
+
+```bash
+brew install xcodegen
+cd apps/macos
+xcodegen generate
+xcodebuild -project ONEBOOK.xcodeproj -scheme ONEBOOK -configuration Release \
+  -destination 'generic/platform=macOS' ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+  -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+```
+
+产物：`apps/macos/build/Build/Products/Release/ONEBOOK.app`（通用二进制，未签名）。也可以 `open ONEBOOK.xcodeproj` 后用 Xcode 运行（调试时需自行在 Build Settings 里签名，或选择 "Sign to Run Locally"）。
+
+### 3. CI 构建与发布
+
+`.github/workflows/macos.yml`（推送 `macos-build` 分支或手动 `workflow_dispatch`）：
+
+1. `syntax`：Linux 容器里 `swiftc -typecheck` 核心逻辑文件（`TextUtil / Models / HTTP / HTML / RuleEngine / Sources`）。
+2. `dmg`（`macos-15`）：`brew install xcodegen` → 按上面第 1 步编译 mili 通用库 → `xcodegen generate` → `xcodebuild`（通用二进制、不签名）→ `ditto -c -k --sequesterRsrc --keepParent` 出 zip、`hdiutil create -volname "ONEBOOK" -format UDZO` 出 dmg → `gh release upload` 到 Release `macos-v0.3.5`（`onebook-0.3.5-macos-universal.dmg` / `.zip`）。
+3. 失败时把 `xcodebuild.log` 里的 `error:` 行与日志尾部写入 `macos-ci-log` 分支，便于排查。
+
+### 4. 说明
+
+- 分发包**未签名未公证**（与 Windows 版一致）：首次打开若提示「已损坏」或「无法验证开发者」，执行 `xattr -cr /Applications/ONEBOOK.app` 后再打开，或右键 → 打开。要正式分发需自行配置 Developer ID 签名与公证。
+- 版本号与产物名在 `apps/macos/project.yml`（`MARKETING_VERSION` / `CURRENT_PROJECT_VERSION`）与 `macos.yml`（文件名、`TAG`）中同步修改。
+- mili 权重不做拷贝，随包引用 `apps/ios/ONEBOOK/mili/*.gguf`（XcodeGen `buildPhase: resources`）。
+
+架构见 [../architecture/macos.md](../architecture/macos.md)，目录说明见 [../../apps/macos/README.md](../../apps/macos/README.md)。
+
+---
+
+## HarmonyOS NEXT 版（P0）
+
+`apps/harmony` 是 ArkTS / ArkUI 工程（Stage 模型，`compatibleSdkVersion 5.0.0(12)`，`runtimeOS: HarmonyOS`，包名 `com.onebook.reader.harmony`）。
+
+1. 用 **DevEco Studio 5.0.5+** 打开 `apps/harmony`，等待 hvigor 同步完成（若提示插件版本不匹配，按 IDE 提示 Sync）。
+2. `File → Project Structure → Signing Configs` 勾选 *Automatically generate signature* 并登录华为开发者账号。
+3. 选中 `entry` 模块，`Build → Build Hap(s)/APP(s) → Build Hap(s)`，产物在 `entry/build/default/outputs/default/entry-default-signed.hap`；`hdc install entry-default-signed.hap` 安装到真机。
+
+命令行（已安装 Command Line Tools 时）：
+
+```bash
+hvigorw assembleHap --mode module -p product=default -p buildMode=release --no-daemon
+```
+
+不需要鸿蒙 SDK 的离线自检（Node 20+）：
+
+```bash
+cd apps/harmony/tools/logic-test
+npm install           # esbuild + typescript
+node run.mjs          # tsc 类型检查 + 178 项核心逻辑断言（@kit.* 用模拟实现）
+node ../check-ets.mjs # 24 个 .ets 的括号配平与导入导出自检
+```
+
+说明：本仓库未附带 HAP 产物；P0 不含 mili 端侧模型、本地 TXT / EPUB 导入与漫画。详见 [../../apps/harmony/README.md](../../apps/harmony/README.md)。
 
 ---
 

@@ -88,9 +88,11 @@ SHA-256：
 
 - `apps/android`：Kotlin · 原生 View · 单 Activity + Fragment · Room · QuickJS · OkHttp · Jsoup
 - `apps/desktop`：Electron 32 · 主进程（Node）· 原生 DOM 渲染层
+- `apps/ios` · `apps/macos`：SwiftUI 原生端，共享 `apps/ios/ONEBOOK` 核心源码（规则引擎 / 书源 / 朗读 / mili），JSON 文件存储
+- `apps/harmony`：ArkTS / ArkUI · HarmonyOS NEXT（P0 核心闭环）
 - `apps/web`：原生 HTML / CSS / JS 静态站点
 
-两端共用同一套分层：**界面层 → 能力层（导入 / 书源 / 听读 / 插件）→ 内容抽象 `BookContentProvider` → 数据层（Room / 本地 JSON 仓库）**。完整架构图与设计决策见 [docs/architecture/README.md](docs/architecture/README.md)。
+各端共用同一套分层：**界面层 → 能力层（导入 / 书源 / 听读 / 插件）→ 内容抽象 `BookContentProvider` → 数据层（Room / 本地 JSON 仓库）**。完整架构图与设计决策见 [docs/architecture/README.md](docs/architecture/README.md)；macOS 原生版（复用 iOS 核心、mili 通用静态库、CI 构建）见 [docs/architecture/macos.md](docs/architecture/macos.md)。
 
 ## 仓库结构
 
@@ -114,6 +116,9 @@ SHA-256：
 │   │   ├── scripts/             图标生成脚本
 │   │   └── test/                核心逻辑离线自测（31 项）
 │   │
+│   ├── ios/                     iOS 原生版（SwiftUI；ONEBOOK/ 为共享核心与界面，native/ 为 mili 引擎）
+│   ├── macos/                   macOS 原生版（SwiftUI 桌面界面 Mac*.swift，XcodeGen 复用 ios/ONEBOOK 核心）
+│   ├── harmony/                 HarmonyOS NEXT 版（ArkTS / ArkUI；entry/ 工程 + tools/ 离线逻辑测试）
 │   └── web/                     官网静态站点（HTML + CSS + 原生 JS）
 │       └── download/            Android APK · Windows 安装版 / 便携版（v0.3.4）
 │
@@ -145,6 +150,13 @@ npm start                             # 启动 Electron 应用
 npm test                              # 核心逻辑离线自测（31 项）
 npm run build                         # 打包到 apps/desktop/release/
 
+# macOS 原生版 —— 需要 macOS + XcodeGen（mili 通用库与打包步骤见 docs/guides/building.md；CI 产物见 Release macos-v0.3.5）
+cd apps/macos
+xcodegen generate                     # 引用 ../ios/ONEBOOK 核心源码，见 project.yml
+
+# HarmonyOS NEXT 版 —— 用 DevEco Studio 5.0.5+ 打开 apps/harmony 编译 HAP；无需 SDK 的离线逻辑测试：
+cd apps/harmony/tools/logic-test && npm install && node run.mjs
+
 # 官网 —— 纯静态站点
 cd apps/web
 python -m http.server 8080            # 打开 http://localhost:8080
@@ -159,11 +171,12 @@ python -m http.server 8080            # 打开 http://localhost:8080
 | [docs/README.md](docs/README.md) | 文档总索引与推荐阅读顺序 |
 | [docs/architecture/README.md](docs/architecture/README.md) | 整体架构、设计原则、分层、关键架构决策 |
 | [docs/architecture/android.md](docs/architecture/android.md) | Android 模块划分、启动与导航、界面与能力协作、插件门控 |
+| [docs/architecture/macos.md](docs/architecture/macos.md) | macOS 原生版：复用 iOS 核心的方式、`Mac*.swift` 界面层、存储备份、朗读与 mili 静态库、CI 构建与发布 |
 | [docs/architecture/desktop.md](docs/architecture/desktop.md) | Windows 版进程边界、主进程模块、与 Android 的对应、测试架构 |
 | [docs/architecture/reader-engine.md](docs/architecture/reader-engine.md) | 阅读链路：内容抽象、排版配置、ReaderView、自动阅读与听读、进度回写 |
 | [docs/architecture/source-engine.md](docs/architecture/source-engine.md) | 书源引擎：调度、URL 模板、HTTP、规则求值、发现页、健康度 |
 | [docs/architecture/data-model.md](docs/architecture/data-model.md) | 七张表、关系、文件布局、备份格式与数据生命周期 |
-| [docs/guides/building.md](docs/guides/building.md) | 三端的环境要求、构建、签名、测试与发布检查清单 |
+| [docs/guides/building.md](docs/guides/building.md) | 各端（Android / Windows / iOS / macOS / HarmonyOS / 官网）的环境要求、构建、签名、测试与发布检查清单 |
 | [docs/guides/book-sources.md](docs/guides/book-sources.md) | 书源 JSON 字段、规则语法支持范围、不支持的能力 |
 | [docs/guides/plugins.md](docs/guides/plugins.md) | 内置插件开关与扩展书源插件包格式 |
 | [docs/guides/screenshots.md](docs/guides/screenshots.md) | 截图与品牌素材索引 |

@@ -40,8 +40,14 @@ Android 8.0（API 26）及以上。听读使用系统朗读引擎，若手机没
 **Windows 版测试为什么不需要 Electron？**
 `apps/desktop/test/run-tests.js` 只加载主进程的纯 Node 模块（规则引擎、书源仓储、导入、备份、插件等），并启动一个本地 mock 书源站点，所以 `npm test` 在安装好依赖后即可运行。
 
-**Web 版 / iOS 版有吗？**
-仓库目前包含 Android 客户端、Windows 桌面版与官网静态站点。其他平台没有官方实现，欢迎在 Issue 中讨论。
+**Web 版 / iOS 版 / macOS 版 / 鸿蒙版有吗？**
+仓库目前包含 Android 客户端（`apps/android`）、Windows 桌面版（`apps/desktop`，Electron）、iOS 原生版（`apps/ios`）、macOS 原生版（`apps/macos`，复用 iOS 核心源码，安装包见 Release `macos-v0.3.5`）、HarmonyOS NEXT 版（`apps/harmony`，P0 核心闭环，源码交付，HAP 需用 DevEco Studio 编译）与官网静态站点（`apps/web`）。没有 Web 在线版。
+
+**macOS 版怎么安装？**
+从 Release `macos-v0.3.5` 下载 `onebook-0.3.5-macos-universal.dmg`（或 `onebook-0.3.5-macos-universal.zip`），把 `ONEBOOK.app` 拖进「应用程序」。分发包**未签名未公证**，首次打开若提示「已损坏」或「无法验证开发者」，请在终端执行 `xattr -cr /Applications/ONEBOOK.app` 后再打开，或右键 → 打开。详见 [../apps/macos/README.md](../apps/macos/README.md)。
+
+**macOS 版和 iOS 版是什么关系？**
+两者共用同一套核心源码：`apps/ios/ONEBOOK` 的 `TextUtil / Models / HTTP / HTML / RuleEngine / Sources / TTS / MiliEngine / AppModel / AppAlert / Support` 共 11 个文件，由 `apps/macos/project.yml`（XcodeGen）直接引用、不复制；macOS 只新增 `Mac*.swift` 桌面界面层，构建与发布走 `.github/workflows/macos.yml`。架构说明见 [architecture/macos.md](architecture/macos.md)。
 
 **为什么 release 包没有开启代码压缩？**
 QuickJS 的 JS 桥、Gson、OkHttp 依赖反射与 JNI，裁剪配置不完整时容易在书源引擎上出问题；当前版本选择关闭 R8 / 资源压缩以确保行为一致。开启前请完整回归相关路径。
