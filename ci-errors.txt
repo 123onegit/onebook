@@ -1,0 +1,6 @@
+/Users/runner/work/onebook/onebook/apps/acfan-ios/AcFanBX/Gooj.swift:116:49: error: incorrect argument label in call (have '_:forKey:', expected '_:forHTTPHeaderField:')
+/Users/runner/work/onebook/onebook/apps/acfan-ios/AcFanBX/Gooj.swift:406:21: error: incorrect argument label in call (have '_:forKey:', expected '_:forHTTPHeaderField:')
+/Users/runner/work/onebook/onebook/apps/acfan-ios/AcFanBX/Gooj.swift:407:21: error: incorrect argument label in call (have '_:forKey:', expected '_:forHTTPHeaderField:')
+/Users/runner/work/onebook/onebook/apps/acfan-ios/AcFanBX/Gooj.swift:408:21: error: incorrect argument label in call (have '_:forKey:', expected '_:forHTTPHeaderField:')
+/Users/runner/work/onebook/onebook/apps/acfan-ios/AcFanBX/HomeView.swift:390:24: error: missing argument label 'replace:' in call
+/Users/runner/work/onebook/onebook/apps/acfan-ios/AcFanBX/HomeView.swift:477:28: error: missing argument label 'replace:' in call
