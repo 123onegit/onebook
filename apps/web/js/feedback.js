@@ -196,6 +196,74 @@
     emailEl.focus();
   });
 
+  /* ---------------- 留言板（只展示审核通过的留言） ---------------- */
+  var boardEl = document.getElementById('fbBoard');
+  if (boardEl) {
+    var boardEmpty = document.getElementById('fbBoardEmpty');
+    var boardMore = document.getElementById('fbBoardMore');
+    var boardTotal = document.getElementById('fbBoardTotal');
+    var boardPage = 0;
+    var boardPages = 1;
+    var boardLoading = false;
+
+    var esc = function (s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+      });
+    };
+    var fmtDate = function (iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      try {
+        return d.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' });
+      } catch (e) {
+        return d.toLocaleDateString();
+      }
+    };
+
+    var loadBoard = function () {
+      if (boardLoading || boardPage >= boardPages) return;
+      boardLoading = true;
+      if (boardMore) { boardMore.disabled = true; boardMore.textContent = '加载中…'; }
+      fetch('/api/feedback/board?page=' + (boardPage + 1) + '&size=9', { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data || !data.ok) throw new Error('bad response');
+          boardPage = data.page;
+          boardPages = data.pages;
+          if (data.page === 1) boardEl.innerHTML = '';
+          boardEl.insertAdjacentHTML('beforeend', data.items.map(function (it) {
+            return '<article class="fb-post">' +
+              '<p class="fb-post-text">' + esc(it.content) + '</p>' +
+              '<footer class="fb-post-foot">' +
+                '<span class="fb-post-mail">' + esc(it.email) + '</span>' +
+                '<time datetime="' + esc(it.createdAt) + '">' + esc(fmtDate(it.createdAt)) + '</time>' +
+              '</footer>' +
+            '</article>';
+          }).join(''));
+          if (boardEmpty) boardEmpty.hidden = data.total > 0;
+          if (boardTotal) {
+            boardTotal.hidden = data.total <= 0;
+            boardTotal.textContent = '共 ' + data.total + ' 条公开留言';
+          }
+          if (boardMore) boardMore.hidden = boardPage >= boardPages;
+        })
+        .catch(function () {
+          if (boardPage === 0 && boardEmpty) {
+            boardEmpty.hidden = false;
+            boardEmpty.textContent = '留言板加载失败，请稍后再试。';
+          }
+        })
+        .finally(function () {
+          boardLoading = false;
+          if (boardMore) { boardMore.disabled = false; boardMore.textContent = '加载更多留言'; }
+        });
+    };
+
+    if (boardMore) boardMore.addEventListener('click', loadBoard);
+    loadBoard();
+  }
+
   /* ---------------- 初始化 ---------------- */
   var savedEmail = storeGet(EMAIL_KEY);
   if (savedEmail && EMAIL_RE.test(savedEmail)) emailEl.value = savedEmail;

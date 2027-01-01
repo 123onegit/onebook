@@ -2,6 +2,27 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## 官网 — 2027-01-01（iOS 版上线：下载模块与自签教程）
+
+iOS 版（v0.3.4 build 8，未签名 IPA，20.3 MB，SHA-256 `824939AC…70C7030`）正式上线官网，不涉及客户端版本变更。
+
+**下载模块（`apps/web/download.html`）**
+- 新增「ONEBOOK for iOS」区块：版本 v0.3.4（build 8）、iOS 16.0 及以上、20.3 MB（21,273,511 字节）、包名 `com.onebook.reader`、未签名 IPA 需自签；下载按钮 `/go/dl4`（与 Android / Windows 同一个夸克网盘入口），并提供 IPA SHA-256 校验与复制、三步安装说明与自签教程入口。
+- 页头 / 标题 / 描述 / og / Twitter 卡片改为「Android / Windows / iOS」，平台快捷链接新增「iOS 未签名 IPA」「iOS 自签教程」，更新日志补充 iOS 版上线条目。
+- 下载中转新增第 4 个链接位 `/go/dl4`（`onebook-feedback` 的 `DEFAULT_LINKS.dl4`，后台「下载链接」可编辑，默认同为夸克网盘；nginx 规则改为 `^/go/dl[1-4]$`；访问统计 `collector.py` 契约同步识别 `dl4`）。
+
+**iOS 自签教程（`apps/web/ios-sign.html`，新增页面）**
+- 按官网风格的图文教程：原理与免费 Apple ID 自签限制表、准备清单、8 步「轻松签」图文步骤（示意图 `assets/ios-sign/01_install.png…08_renew.png`）、三种签名模式对比、满 7 天续签、Windows 电脑端替代工具（爱思助手 / Sideloadly / AltStore）、常见问题与安全合规提示。
+- 附件下载：`download/onebook-ios-sign-tutorial.mp4`（5.6 MB，8 步流程演示）、`download/onebook-ios-sign-tutorial.docx`（672 KB，Word 版）。
+- `sitemap.xml` 收录 `ios-sign.html` 并刷新各页 `lastmod`；`apps/web/README.md` 同步页面表、下载目录表与发版步骤。
+
+**相关文案同步**
+- 首页（`index.html`）：首屏与下载 CTA 新增 iOS 版入口、`iOS 16.0+` 标签、JSON-LD 的 `operatingSystem` / `softwareVersion` / `fileSize` 补 iOS；全站页脚改为「提供 Android、Windows 与 iOS 客户端」。
+- 常见问题（`faq.html`）：新增「有 iOS 版吗？怎么安装？」「iOS 版和 Android / Windows 版功能一样吗？」两条，明确 iOS 版能力范围（不含本地导入、漫画与插件中心）。
+- 书源教程（`booksource.html`）：新增「iOS 版」导入与深度检测步骤，说明 iOS 原生规则子集（不含 `@js:`、XPath、WebView 类书源）。
+- 合规与版权（`compliance.html`）：更新站点说明（iOS 未签名 IPA 与自签教程、与第三方签名工具无隶属关系）与开源许可范围；`css/style.css?v=7` 追加教程样式（步骤网格、表格、附件卡片）。
+- 线上 `/update.json` 新增 `ios` 区块（version / build / minOS / size / sha256 / url / notes），并在 `notes` 顶部条目补充 iOS 版上线说明。
+
 ## macOS 原生版 v0.3.5 — 2027-01-01
 
 新增 **macOS 原生版**（SwiftUI，`apps/macos`，`com.onebook.reader.macos`，最低 macOS 14.0，通用二进制 arm64 + x86_64，`0.3.5 (build 9)`）；同仓库新增 **HarmonyOS NEXT 版**（ArkTS / ArkUI，P0 核心闭环，`apps/harmony`，`0.3.5 / versionCode 9`，源码交付，HAP 需用 DevEco Studio 编译）。Android / Windows / iOS 未随本轮重新打包，仍为 v0.3.4。

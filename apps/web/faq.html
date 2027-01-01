@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>常见问题 — ONEBOOK（一书）阅读器 · 现代化简约电子书阅读器</title>
-  <meta name="description" content="ONEBOOK 常见问题：是否需要登录、是否收费、书源从哪里来、支持哪些本地格式、下载的书保存在哪、旧版本如何升级、是否收集数据。">
+  <meta name="description" content="ONEBOOK 常见问题：是否需要登录、是否收费、书源从哪里来、支持哪些本地格式、有没有 Windows / iOS 版、下载的书保存在哪、旧版本如何升级、是否收集数据。">
   <meta name="theme-color" content="#F7F5F1">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://onebookreader.click/assets/og-cover.jpg">
   <link rel="canonical" href="https://onebookreader.click/faq.html">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
   <!-- 字节跳动搜索（头条搜索）站点推送：用户浏览时自动推送当前页面链接，提高收录概率 -->
   <script>
   (function(){
@@ -117,6 +117,14 @@
           <p>有。Windows 10 / 11（x64）提供安装版与便携版，书源、导入、阅读器、下载与备份均与 Android 版一致；到下载页选择 Windows 客户端即可。</p>
         </details>
         <details class="faq reveal">
+          <summary>有 iOS 版吗？怎么安装？</summary>
+          <p>有。iOS 16.0 及以上提供 v0.3.4 未签名 IPA（20.3 MB，build 8），到 <a href="download.html#ios">下载页 iOS 区块</a>获取。iOS 版不上架 App Store，需要用自己的免费 Apple ID 自签后安装：手机端可在「轻松签」里签名，或电脑端用爱思助手 / Sideloadly / AltStore。免费签名 7 天有效、最多 3 台设备，到期用同一 Apple ID 重签即可，完整步骤见 <a href="ios-sign.html">iOS 自签教程</a>（含图文与视频）。</p>
+        </details>
+        <details class="faq reveal">
+          <summary>iOS 版和 Android / Windows 版功能一样吗？</summary>
+          <p>iOS 版用原生 SwiftUI 编写，提供书架、书城、搜索、阅读器、全局朗读（含 mili 端侧离线朗读，正文不出端）、书源管理与备份恢复；本地文件导入、漫画阅读、插件中心等能力以 Android / Windows 版为准。</p>
+        </details>
+        <details class="faq reveal">
           <summary>支持哪些 Android 版本？</summary>
           <p>Android 8.0 及以上。朗读默认使用内置在线引擎，同时内置 mili 端侧离线朗读（模型随包内置，无需联网），系统离线朗读作为最后兜底；即使手机没有中文语音包也能使用离线朗读。</p>
         </details>
@@ -168,7 +176,7 @@
       <a href="compliance.html">合规与版权</a>
       <a href="https://github.com/123onegit/onebook" target="_blank" rel="noopener">GitHub 开源仓库</a>
     </nav>
-    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android 与 Windows 客户端</p>
+    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android、Windows 与 iOS 客户端</p>
     <!-- friend-links:start -->
     <section class="footer-friends" aria-labelledby="friend-links-title">
       <h2 class="footer-friends-title" id="friend-links-title">友情链接</h2>

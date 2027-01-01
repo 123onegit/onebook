@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>书源配置教程 — ONEBOOK（一书）阅读器 · 现代化简约电子书阅读器</title>
-  <meta name="description" content="ONEBOOK 书源配置教程：如何准备兼容开源阅读（Legado）格式的书源 JSON，在 Android 与 Windows 客户端导入书源、运行搜索 / 目录 / 正文三段测试、用书源搜索与书城发现页找书，以及常见失败原因排查。">
+  <meta name="description" content="ONEBOOK 书源配置教程：如何准备兼容开源阅读（Legado）格式的书源 JSON，在 Android、Windows 与 iOS 客户端导入书源、运行搜索 / 目录 / 正文三段测试、用书源搜索与书城发现页找书，以及常见失败原因排查。">
   <meta name="theme-color" content="#F7F5F1">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://onebookreader.click/assets/og-cover.jpg">
   <link rel="canonical" href="https://onebookreader.click/booksource.html">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
     "inLanguage": "zh-CN",
     "totalTime": "PT5M",
     "tool": [
-      { "@type": "HowToTool", "name": "ONEBOOK（一书）阅读器（Android / Windows）" },
+      { "@type": "HowToTool", "name": "ONEBOOK（一书）阅读器（Android / Windows / iOS）" },
       { "@type": "HowToSupply", "name": "兼容开源阅读（Legado）格式的书源 JSON 文件" }
     ],
     "step": [
@@ -173,7 +173,13 @@
             <li><i>1</i><span><strong>填地址添加</strong>：在「书城」或「书源管理」页点右上角「＋」，填书源地址（必填），名称、备注选填，规则自动获取。</span></li>
             <li><i>2</i><span><strong>导入文件</strong>：点右上角「导入书源」选择本地书源文件，也可以直接把文件拖进窗口；文件里如果附带书籍，会自动上架到书架。</span></li>
           </ol>
+          <h3>iOS 版</h3>
+          <ol class="steps">
+            <li><i>1</i><span>打开「书源」页，点右上角「＋」，填书源地址（必填），名称、备注选填，规则自动从地址获取；也支持订阅链接或直接粘贴开源阅读（Legado）书源 JSON。</span></li>
+            <li><i>2</i><span>点书源可运行深度检测（发现 / 搜索 → 目录 → 正文），失败的书源标红，可一键「清理失效」。</span></li>
+          </ol>
           <p style="margin-top:12px">导入完成后，应用会自动检测每个书源的状态：<strong>待检测 → 检测中 → 健康 / 偏慢 / 失败</strong>。检测在后台进行，最多 2 个并发，不影响你继续操作。</p>
+          <p>iOS 版原生实现了 Legado 规则的常用子集，暂不支持 <code>@js:</code> 自定义脚本、XPath、WebView 类书源与音频 / 漫画 / 文件类书源；含脚本规则的书源会在深度检测中失败并给出原因。</p>
         </article>
 
         <article class="prose-card reveal" id="test">
@@ -249,7 +255,7 @@
             </details>
             <details class="faq reveal">
               <summary>换手机或换电脑，书源怎么迁移？</summary>
-              <p>在「我的 → 备份与恢复」导出备份 zip（含书架、进度、标注与书源），在新设备上恢复即可。Android 与 Windows 版共用同一套书源格式与规则语义。</p>
+              <p>在「我的 → 备份与恢复」导出备份 zip（含书架、进度、标注与书源），在新设备上恢复即可。Android、Windows 与 iOS 版共用同一套书源格式与规则语义。</p>
             </details>
           </div>
         </div>
@@ -263,7 +269,7 @@
       <div class="cta-band reveal" style="margin-top:36px">
         <div>
           <h2>准备好配置你的第一个书源了吗？</h2>
-          <p>下载 ONEBOOK（Android / Windows 统一入口），导入书源后即可开始找书。</p>
+          <p>下载 ONEBOOK（Android / Windows / iOS 统一入口），导入书源后即可开始找书。</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="download.html">
@@ -296,7 +302,7 @@
       <a href="compliance.html">合规与版权</a>
       <a href="https://github.com/123onegit/onebook" target="_blank" rel="noopener">GitHub 开源仓库</a>
     </nav>
-    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android 与 Windows 客户端</p>
+    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android、Windows 与 iOS 客户端</p>
     <!-- friend-links:start -->
     <section class="footer-friends" aria-labelledby="friend-links-title">
       <h2 class="footer-friends-title" id="friend-links-title">友情链接</h2>

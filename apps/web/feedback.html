@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://onebookreader.click/assets/og-cover.jpg">
   <link rel="canonical" href="https://onebookreader.click/feedback.html">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -118,7 +118,7 @@
           <div class="fb-done" id="fbDone" hidden>
             <span class="fb-done-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
             <h2>留言已提交</h2>
-            <p>感谢你的反馈！我们已收到你的留言，会尽快通过邮箱回复你。</p>
+            <p>感谢你的反馈！我们已收到你的留言，会尽快通过邮箱回复你；审核通过后也会展示在下方留言板。</p>
             <button class="btn btn-ghost" id="fbAgain" type="button">再写一条</button>
           </div>
         </div>
@@ -127,7 +127,7 @@
           <div class="fb-tips reveal">
             <h3>这样写，回复更准确</h3>
             <ul>
-              <li><b>反馈问题时</b>，请附上设备（Android / Windows）与版本号，可在「我的 → 关于」里查看。</li>
+              <li><b>反馈问题时</b>，请附上设备（Android / Windows / iOS）与版本号，可在「我的 → 关于」里查看。</li>
               <li><b>书源相关问题</b>，请写明书名、作者与使用的书源名称，方便我们复现。</li>
               <li><b>安装或闪退问题</b>，请说明系统版本与报错提示原文，步骤越具体越好。</li>
               <li><b>功能建议</b>，欢迎描述你的使用场景，而不只是「希望加上某某功能」。</li>
@@ -135,9 +135,28 @@
           </div>
           <div class="fb-privacy reveal">
             <span class="fb-privacy-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <p>留言不会公开展示。邮箱仅用于接收验证码与回复你的留言，我们不会用于其他用途。更多说明见 <a href="compliance.html">合规与隐私</a>，或直接到 <a href="https://github.com/123onegit/onebook/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</p>
+            <p>留言默认不公开：只有审核通过的留言才会以打码邮箱（如 de***@qq.com）展示在留言板；邮箱仅用于接收验证码与回复你的留言，不会用于其他用途。更多说明见 <a href="compliance.html">合规与隐私</a>，或直接到 <a href="https://github.com/123onegit/onebook/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</p>
           </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 留言板：仅展示审核通过（approved）的留言，数据来自 /api/feedback/board -->
+  <section class="section fb-board" id="board" aria-labelledby="fbBoardTitle">
+    <div class="container">
+      <div class="fb-board-head">
+        <div>
+          <p class="eyebrow">留言板</p>
+          <h2 id="fbBoardTitle">大家的声音</h2>
+          <p class="fb-board-sub">审核通过的留言会公开展示在这里，邮箱已打码保护隐私。</p>
+        </div>
+        <span class="fb-board-total" id="fbBoardTotal" hidden></span>
+      </div>
+      <div class="fb-board-grid" id="fbBoard" aria-live="polite"></div>
+      <p class="fb-board-empty" id="fbBoardEmpty" hidden>还没有公开留言，欢迎写下第一条。</p>
+      <div class="fb-board-more">
+        <button class="btn btn-ghost" id="fbBoardMore" type="button" hidden>加载更多留言</button>
       </div>
     </div>
   </section>
@@ -163,7 +182,7 @@
       <a href="compliance.html">合规与版权</a>
       <a href="https://github.com/123onegit/onebook" target="_blank" rel="noopener">GitHub 开源仓库</a>
     </nav>
-    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android 与 Windows 客户端</p>
+    <p class="footer-copy">© 2026 ONEBOOK（一书）阅读器 · 提供 Android、Windows 与 iOS 客户端</p>
     <!-- friend-links:start -->
     <section class="footer-friends" aria-labelledby="friend-links-title">
       <h2 class="footer-friends-title" id="friend-links-title">友情链接</h2>
