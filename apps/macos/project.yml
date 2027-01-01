@@ -32,6 +32,9 @@ targets:
           - AppModel.swift
           - AppAlert.swift
           - Support.swift
+      # mili 端侧离线朗读的 GGUF 权重（与 iOS 共用同一份文件，拷贝进 .app/Contents/Resources）
+      - path: ../ios/ONEBOOK/mili
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.onebook.reader.macos
