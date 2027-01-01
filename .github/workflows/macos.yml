@@ -1,0 +1,140 @@
+name: macOS (unsigned dmg / zip)
+
+on:
+  push:
+    branches: [macos-build]
+    paths:
+      - 'apps/macos/**'
+      - 'apps/ios/ONEBOOK/**'
+      - '.github/workflows/macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macos-dmg-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  syntax:
+    name: Swift 核心逻辑类型检查（Linux）
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: 核心逻辑类型检查
+        run: |
+          cd apps/ios/ONEBOOK
+          swiftc -typecheck TextUtil.swift Models.swift HTTP.swift HTML.swift RuleEngine.swift Sources.swift > /tmp/typecheck.log 2>&1 || true
+          grep -E "error:" /tmp/typecheck.log | sort -u | head -80 > "$GITHUB_WORKSPACE/syntax-errors.txt" || true
+          cat "$GITHUB_WORKSPACE/syntax-errors.txt" || true
+          if [ -s "$GITHUB_WORKSPACE/syntax-errors.txt" ]; then
+            echo "核心逻辑类型检查失败"
+            exit 1
+          fi
+          echo "核心逻辑类型检查通过"
+      - name: 失败时把错误写入 macos-ci-log 分支
+        if: failure()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          [ -f syntax-errors.txt ] || echo "job failed before producing errors" > syntax-errors.txt
+          git config --global --add safe.directory "$GITHUB_WORKSPACE" || true
+          git config user.email "ci@onebook.local"
+          git config user.name "onebook-ci"
+          git add -f syntax-errors.txt
+          git commit -q -m "ci: macos syntax errors" || true
+          git push -f origin HEAD:refs/heads/macos-ci-log
+
+  dmg:
+    name: 构建 macOS 通用版（arm64 + x86_64，未签名）
+    needs: syntax
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: brew install xcodegen
+
+      - name: 编译 mili 端侧离线朗读静态库（Rust → arm64 + x86_64 → 通用库）
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin --toolchain stable
+          cd apps/ios/native/mili-engine/ios-ffi
+          cargo +stable build --release --lib --target aarch64-apple-darwin
+          cargo +stable build --release --lib --target x86_64-apple-darwin
+          mkdir -p ../../../../macos/native
+          lipo -create \
+            target/aarch64-apple-darwin/release/libmili_engine.a \
+            target/x86_64-apple-darwin/release/libmili_engine.a \
+            -output ../../../../macos/native/libmili_engine.a
+          ls -la ../../../../macos/native/libmili_engine.a
+          lipo -info ../../../../macos/native/libmili_engine.a
+
+      - name: 生成 Xcode 工程
+        run: |
+          cd apps/macos
+          xcodegen generate
+          ls -la
+
+      - name: 编译（通用二进制，不签名）
+        id: build
+        run: |
+          cd apps/macos
+          set -o pipefail
+          xcodebuild -project ONEBOOK.xcodeproj -scheme ONEBOOK -configuration Release \
+            -destination 'generic/platform=macOS' ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            ENABLE_HARDENED_RUNTIME=NO build > xcodebuild.log 2>&1 || true
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" xcodebuild.log | sort -u | head -100 || true
+          if grep -q "BUILD SUCCEEDED" xcodebuild.log; then
+            echo "macOS 构建成功"
+          else
+            echo "::error::macOS 构建失败，错误见 macos-ci-log 分支"
+            exit 1
+          fi
+
+      - name: 打包 zip 与 dmg（未签名）
+        run: |
+          cd apps/macos
+          APP="build/Build/Products/Release/ONEBOOK.app"
+          ls -la "$APP/Contents/MacOS"
+          lipo -info "$APP/Contents/MacOS/ONEBOOK"
+          mkdir -p ../../dist-macos
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "../../dist-macos/onebook-0.3.5-macos-universal.zip"
+          hdiutil create -volname "ONEBOOK" -srcfolder "$APP" -ov -format UDZO "../../dist-macos/onebook-0.3.5-macos-universal.dmg"
+          cd ../..
+          shasum -a 256 dist-macos/onebook-0.3.5-macos-universal.zip dist-macos/onebook-0.3.5-macos-universal.dmg | tee dist-macos/SHA256SUMS.txt
+          ls -la dist-macos
+
+      - name: 上传到 GitHub Release（免登录下载）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="macos-v0.3.5"
+          for i in 1 2 3 4 5; do
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" dist-macos/onebook-0.3.5-macos-universal.zip dist-macos/onebook-0.3.5-macos-universal.dmg --clobber && break
+            else
+              gh release create "$TAG" dist-macos/onebook-0.3.5-macos-universal.zip dist-macos/onebook-0.3.5-macos-universal.dmg \
+                --title "ONEBOOK macOS v0.3.5 未签名安装包（arm64 + x86_64）" \
+                --notes "macOS 14+ 通用二进制，未签名未公证。首次打开如提示“已损坏”或“无法验证开发者”，请在终端执行 xattr -cr /Applications/ONEBOOK.app 后再打开，或右键 → 打开。" && break
+            fi
+            sleep 5
+          done
+
+      - name: 构建失败时把错误写入 macos-ci-log 分支
+        if: failure()
+        run: |
+          grep -E "error:" apps/macos/xcodebuild.log 2>/dev/null | sort -u | head -150 > ci-errors.txt || true
+          tail -80 apps/macos/xcodebuild.log > ci-tail.txt 2>/dev/null || true
+          echo "--- project.yml / xcodegen ---" >> ci-errors.txt
+          ls -la apps/macos >> ci-errors.txt 2>/dev/null || true
+          git config user.email "ci@onebook.local"
+          git config user.name "onebook-ci"
+          git add -f ci-errors.txt ci-tail.txt
+          git commit -q -m "ci: macos build errors" || true
+          git push -f origin HEAD:refs/heads/macos-ci-log

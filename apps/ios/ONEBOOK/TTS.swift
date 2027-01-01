@@ -363,9 +363,12 @@ final class TTSPlayer: ObservableObject {
     }
 
     private func configureSession() {
+        #if os(iOS) || os(tvOS) || os(visionOS)
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .spokenAudio, options: [])
         try? session.setActive(true)
+        #endif
+        // macOS 不需要也不存在 AVAudioSession
     }
 
     private func startTimerIfNeeded() {

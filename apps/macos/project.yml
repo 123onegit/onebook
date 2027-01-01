@@ -1,0 +1,65 @@
+name: ONEBOOK
+options:
+  bundleIdPrefix: com.onebook
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  ONEBOOK:
+    type: application
+    platform: macOS
+    sources:
+      # macOS 原生界面
+      - path: ONEBOOK
+        excludes:
+          - "Info.plist"
+      # 与 iOS 共用的核心（纯逻辑 + 通用组件 + 全局朗读），单一源码放在 ../ios/ONEBOOK
+      - path: ../ios/ONEBOOK
+        includes:
+          - TextUtil.swift
+          - Models.swift
+          - HTTP.swift
+          - HTML.swift
+          - RuleEngine.swift
+          - Sources.swift
+          - TTS.swift
+          - MiliEngine.swift
+          - AppModel.swift
+          - AppAlert.swift
+          - Support.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onebook.reader.macos
+        PRODUCT_NAME: ONEBOOK
+        INFOPLIST_FILE: Support/Info.plist
+        MARKETING_VERSION: "0.3.5"
+        CURRENT_PROJECT_VERSION: "9"
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+        # mili 端侧离线朗读：Rust 静态库 libmili_engine.a（由 macos.yml 在 macOS 上编译，arm64 + x86_64 通用）+ 与 iOS 共用的 C 桥接头
+        SWIFT_OBJC_BRIDGING_HEADER: "$(SRCROOT)/../ios/ONEBOOK/MiliBridge.h"
+        LIBRARY_SEARCH_PATHS:
+          - "$(SRCROOT)/native"
+        OTHER_LDFLAGS:
+          - "-lmili_engine"
+schemes:
+  ONEBOOK:
+    build:
+      targets:
+        ONEBOOK: all
+    run:
+      config: Debug
+    archive:
+      config: Release

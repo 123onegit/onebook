@@ -27,3 +27,9 @@ Thumbs.db
 
 # 临时目录
 .tmp/
+
+# macOS 构建产物（XcodeGen 生成 / 本地编译）
+apps/macos/ONEBOOK.xcodeproj/
+apps/macos/build/
+apps/macos/native/
+dist-macos/
