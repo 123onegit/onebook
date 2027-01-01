@@ -320,7 +320,7 @@ export struct StorePage {
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
               .constraintSize({ maxWidth: 130 })
-            Text('▾').fontSize(11).fontColor(COLOR_BRAND)
+            Text('▼').fontSize(11).fontColor(COLOR_BRAND)
           }
           .padding({ left: 12, right: 12, top: 6, bottom: 6 })
           .backgroundColor(COLOR_BRAND_SOFT)
@@ -383,7 +383,7 @@ export struct StorePage {
             }, (ch: Channel, idx: number) => ch.name + '|' + ch.url + '|' + idx)
 
             if (this.channels().length > 3) {
-              Text(this.channelIndex >= 3 ? '更多 · ' + this.currentChannelName() : '更多 ▾')
+              Text(this.channelIndex >= 3 ? '更多 · ' + this.currentChannelName() : '更多 ▼')
                 .fontSize(13)
                 .fontWeight(FontWeight.Medium)
                 .fontColor(this.channelIndex >= 3 ? '#FFFFFF' : COLOR_SUB)

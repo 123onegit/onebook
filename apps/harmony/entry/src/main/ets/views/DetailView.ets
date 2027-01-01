@@ -56,28 +56,19 @@ export struct DetailView {
       if (ni === null) {
         return;
       }
-      const merged = base;
-      if (ni.title.length > 0) {
-        merged.title = ni.title;
-      }
-      if (ni.author.length > 0) {
-        merged.author = ni.author;
-      }
-      if (ni.kind.length > 0) {
-        merged.kind = ni.kind;
-      }
-      if (ni.wordCount.length > 0) {
-        merged.wordCount = ni.wordCount;
-      }
-      if (ni.lastChapter.length > 0) {
-        merged.lastChapter = ni.lastChapter;
-      }
-      if (ni.intro.length > 0) {
-        merged.intro = ni.intro;
-      }
-      if (ni.cover.length > 0) {
-        merged.cover = ni.cover;
-      }
+      // 构造新对象整体赋值，保证 @State 触发刷新
+      const merged: BookMeta = {
+        title: ni.title.length > 0 ? ni.title : base.title,
+        author: ni.author.length > 0 ? ni.author : base.author,
+        cover: ni.cover.length > 0 ? ni.cover : base.cover,
+        intro: ni.intro.length > 0 ? ni.intro : base.intro,
+        kind: ni.kind.length > 0 ? ni.kind : base.kind,
+        wordCount: ni.wordCount.length > 0 ? ni.wordCount : base.wordCount,
+        lastChapter: ni.lastChapter.length > 0 ? ni.lastChapter : base.lastChapter,
+        bookUrl: base.bookUrl,
+        sourceUrl: base.sourceUrl,
+        sourceName: base.sourceName
+      };
       this.meta = merged;
     }).catch(() => {
       // 详情刷新失败保持列表里的信息
