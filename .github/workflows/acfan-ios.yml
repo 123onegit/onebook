@@ -1,0 +1,134 @@
+name: AcFan iOS (unsigned IPA)
+
+on:
+  push:
+    branches: [acfan-ios-build]
+    paths:
+      - 'apps/acfan-ios/**'
+      - '.github/workflows/acfan-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acfan-ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  syntax:
+    name: Swift 语法检查（Linux）
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: 全部源码语法检查
+        run: |
+          cd apps/acfan-ios/AcFanBX
+          fail=0
+          : > "$GITHUB_WORKSPACE/syntax-errors.txt"
+          for f in *.swift; do
+            if ! swiftc -parse "$f" > /tmp/parse.log 2>&1; then
+              echo "== $f" >> "$GITHUB_WORKSPACE/syntax-errors.txt"
+              head -30 /tmp/parse.log >> "$GITHUB_WORKSPACE/syntax-errors.txt"
+              fail=1
+            fi
+          done
+          if [ -s "$GITHUB_WORKSPACE/syntax-errors.txt" ]; then
+            cat "$GITHUB_WORKSPACE/syntax-errors.txt"
+          else
+            echo "全部源码语法检查通过"
+          fi
+          exit $fail
+      - name: 失败时把错误写入 acfan-ios-ci-log 分支
+        if: failure()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE" || true
+          git config user.email "ci@acfanbx.local"
+          git config user.name "acfanbx-ci"
+          git add -f syntax-errors.txt
+          git commit -q -m "ci: acfan ios syntax errors" || true
+          git push -f origin HEAD:refs/heads/acfan-ios-ci-log
+
+  ipa:
+    name: 构建未签名 IPA (${{ matrix.runner }})
+    needs: syntax
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: brew install xcodegen
+
+      - name: 生成 Xcode 工程
+        run: |
+          cd apps/acfan-ios
+          xcodegen generate
+          ls -la
+
+      - name: 编译（不签名）
+        id: build
+        run: |
+          cd apps/acfan-ios
+          set -o pipefail
+          xcodebuild -project AcFanBX.xcodeproj -scheme AcFanBX -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            ENABLE_BITCODE=NO build > xcodebuild.log 2>&1 || true
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" xcodebuild.log | sort -u | head -120 || true
+          if grep -q "BUILD SUCCEEDED" xcodebuild.log; then
+            echo "iOS 构建成功"
+          else
+            echo "::error::iOS 构建失败，错误见 acfan-ios-ci-log 分支"
+            exit 1
+          fi
+
+      - name: 打包未签名 IPA
+        run: |
+          cd apps/acfan-ios
+          APP_DIR="build/Build/Products/Release-iphoneos"
+          ls -la "$APP_DIR"
+          rm -rf Payload && mkdir -p Payload
+          cp -R "$APP_DIR/AcFanBX.app" Payload/
+          mkdir -p ../../dist-acfan-ios
+          ditto -c -k --sequesterRsrc --keepParent Payload "../../dist-acfan-ios/acfanbx-1.1.3-unsigned.ipa"
+          cd ../..
+          ls -la dist-acfan-ios
+          shasum -a 256 dist-acfan-ios/acfanbx-1.1.3-unsigned.ipa | tee dist-acfan-ios/acfanbx-1.1.3-unsigned.ipa.sha256
+
+      - name: 上传到 GitHub Release（免登录下载）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="acfan-ios-v1.1.3"
+          for i in 1 2 3 4 5; do
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" dist-acfan-ios/acfanbx-1.1.3-unsigned.ipa dist-acfan-ios/acfanbx-1.1.3-unsigned.ipa.sha256 --clobber && break
+            else
+              gh release create "$TAG" dist-acfan-ios/acfanbx-1.1.3-unsigned.ipa dist-acfan-ios/acfanbx-1.1.3-unsigned.ipa.sha256 \
+                --title "AcFan 鼻血 漫画阅读器 iOS v1.1.3 未签名 IPA（自签安装）" \
+                --notes "未签名 IPA，使用轻松签 / Sideloadly 以自己 Apple ID 签名安装。" && break
+            fi
+            sleep 5
+          done
+
+      - name: 构建失败时把错误写入 acfan-ios-ci-log 分支
+        if: failure()
+        run: |
+          grep -E "error:" apps/acfan-ios/xcodebuild.log 2>/dev/null | sort -u | head -150 > ci-errors.txt || true
+          grep -E "warning: .*(deprecated|unused)" apps/acfan-ios/xcodebuild.log 2>/dev/null | sort -u | head -40 > ci-warnings.txt || true
+          tail -80 apps/acfan-ios/xcodebuild.log > ci-tail.txt 2>/dev/null || true
+          if [ -s ci-errors.txt ] || [ -s ci-tail.txt ]; then
+            git config user.email "ci@acfanbx.local"
+            git config user.name "acfanbx-ci"
+            git add -f ci-errors.txt ci-warnings.txt ci-tail.txt
+            git commit -q -m "ci: acfan ios build errors" || true
+            git push -f origin HEAD:refs/heads/acfan-ios-ci-log
+          fi
