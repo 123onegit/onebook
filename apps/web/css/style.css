@@ -686,6 +686,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 .flow-step h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
 .flow-step p { margin: 0; font-size: 14.5px; line-height: 1.8; color: var(--ink-2); }
+.flow-step .flow-btn { margin-top: 14px; }
 
 /* ---------- 界面预览 ---------- */
 .section-soft {

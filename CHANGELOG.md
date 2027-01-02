@@ -2,6 +2,11 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## 官网 — 2027-01-02（书源教程：步骤 01 增加「下载书源」按钮）
+
+- `apps/web/booksource.html`「四步完成书源配置」流程模块的第 01 步「准备书源文件」卡片内新增蓝色小按钮「下载书源」（带下载图标，`.flow-btn`），点击在新标签页打开 `https://gooj.top/`（`target="_blank" rel="noopener"`）。
+- `css/style.css` 增加 `.flow-step .flow-btn { margin-top: 14px; }`，全站样式引用升至 `style.css?v=11`。
+
 ## 官网 — 2027-01-02（下载页重设计：紧凑下载列表）
 
 下载页 `apps/web/download.html` 改版，去掉每端一张的大号 `download-card` 与各端重复的 6 格 `info-grid` 基础信息块（版本 / 大小 / 系统要求 / 包名 / 发布日期 / 签名），改为一行一端的紧凑列表（不涉及客户端版本变更）：
