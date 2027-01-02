@@ -19,13 +19,15 @@ python -m http.server 8080
 | `features.html` | 六项功能详情、插件中心、四步流程 |
 | `preview.html` | 书架 / 书城 / 阅读器 / 我的界面示意与四套阅读主题 |
 | `download.html` | Android / Windows / iOS 三端下载：版本信息、SHA-256 校验、安装步骤、更新日志、升级说明 |
-| `ios-sign.html` | iOS 自签教程：轻松签图文步骤、视频 / Word 附件下载、续签与 Windows 端替代工具 |
+| `ios-sign.html` | iOS 安装教程：下载 IPA，外链电脑端（B 站视频 + designshidai.com 文字教程）与 iOS 端（B 站视频）的 IPA 安装教程，附续签与常见问题 |
 | `faq.html` | 常见问题 |
 | `feedback.html` | 留言反馈：邮箱 + 邮箱验证码提交留言（对接 `/api/feedback/*`） |
 | `compliance.html` | 合规与版权 |
 | `404.html` | 404 页 |
 
-资源：`css/style.css`、`js/main.js`、`js/feedback.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`、`assets/ios-sign/01_install.png…08_renew.png`（自签教程示意截图）。
+资源：`css/style.css`、`js/main.js`、`js/feedback.js`、`assets/logo.svg`、`assets/favicon.svg`、`assets/hero-covers.jpg`。
+
+iOS IPA 安装教程不托管在站内，`ios-sign.html` 只列出外链：电脑端视频（B 站 `BV1Jg4y1n7hi`）、电脑端文字教程（`designshidai.com/34343.html`）、iOS 端视频（B 站 `BV1Zmgj66E9b`）。
 
 留言页依赖线上服务 `onebook-feedback`（`/opt/onebook-feedback`，nginx 反代 `/api/feedback/`、`/go/dlN` 与后台路径）；纯静态本地预览时只有页面样式，发码/提交不可用。下载按钮统一走 `/go/dlN` 动态跳转（`dl1` Android APK、`dl2` Windows 安装版、`dl3` Windows 便携版、`dl4` iOS 未签名 IPA），目标地址由后台「下载链接」维护。
 
@@ -38,8 +40,6 @@ python -m http.server 8080
 | `onebook-0.3.4.apk` | Android 8.0+ | v0.3.4 |
 | `onebook-0.3.4-setup.exe` | Windows 10 / 11（x64）安装版 | v0.3.4 |
 | `onebook-0.3.4-portable.exe` | Windows 10 / 11（x64）便携版 | v0.3.4 |
-| `onebook-ios-sign-tutorial.docx` | iOS 自签教程（Word 版） | 与 `ios-sign.html` 同内容 |
-| `onebook-ios-sign-tutorial.mp4` | iOS 自签教程（视频版） | 8 步流程演示 |
 
 iOS 未签名 IPA（`onebook-0.3.4-unsigned.ipa`，20.3 MB，SHA-256 `824939AC6DA503A3124A5B5F4E57CC5902A166DA68CC0A2BAE822BB0ED7C7030`）不随站点直链分发，与 Android / Windows 安装包一样通过夸克网盘（`/go/dl4` → links.json）提供。
 

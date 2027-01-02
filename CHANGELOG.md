@@ -2,6 +2,16 @@
 
 本项目遵循语义化版本。Android 正式版自 v0.2.0 起编号（此前 0.1.0–0.4.1 为开发期迭代版本）。
 
+## 官网 — 2027-01-02（iOS 安装教程改为外链视频 / 文字教程）
+
+按用户提供的教程来源替换官网的 IPA 安装教程内容（不涉及客户端版本变更）：
+
+- `apps/web/ios-sign.html` 重写为「iOS 安装教程 — 安装 ONEBOOK for iOS（未签名 IPA）」：先下载 IPA（`/go/dl4` + SHA-256）与准备事项，再分「电脑端安装 IPA」和「iOS 端安装 IPA（无需电脑）」两种方式给出外链：电脑端 B 站视频 `BV1Jg4y1n7hi` + 文字教程 `https://designshidai.com/34343.html`；iOS 端 B 站视频 `BV1Zmgj66E9b`。保留通用安装常见问题与安全合规章节（注明外链为第三方内容、与官方无隶属关系）。
+- 移除站内自制教程资源：`download/onebook-ios-sign-tutorial.mp4`、`download/onebook-ios-sign-tutorial.docx` 与 `assets/ios-sign/01_install.png…08_renew.png`（服务器同步删除），`style.css` 去掉不再使用的教程图文 / 表格样式（新增 `.tut-actions` 按钮组；`.prose-card a` 改为 `:not(.btn)` 避免覆盖按钮文字颜色，`.steps a` 补品牌色），引用版本号升到 `style.css?v=9`。
+- `download.html`：iOS 区块「查看自签教程」改为「查看安装教程」，说明文案与安装第 2 步改为电脑端 / iOS 端任选其一并链到安装教程；平台快捷链接与更新日志同步改名。
+- `faq.html`、`compliance.html`：iOS 安装说明与站点说明改为引用新的安装教程页，并声明外链属第三方内容（哔哩哔哩、designshidai.com）。
+- `sitemap.xml` 各页 `lastmod` 更新为 2027-01-02；`apps/web/README.md` 同步页面说明与下载目录；线上 `/update.json` 的 `notes[0]` 与 `ios.notes` 文案改为「安装教程（电脑端 / iOS 端视频 + 文字教程）」。
+
 ## 官网 — 2027-01-01（iOS 版上线：下载模块与自签教程）
 
 iOS 版（v0.3.4 build 8，未签名 IPA，20.3 MB，SHA-256 `824939AC…70C7030`）正式上线官网，不涉及客户端版本变更。
