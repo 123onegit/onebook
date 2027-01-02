@@ -1547,3 +1547,72 @@ section[id] { scroll-margin-top: 84px; }
 @media (max-width: 480px) {
   .tut-actions .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ---------- 下载页：紧凑下载列表（download.html） ---------- */
+.dl-list { display: flex; flex-direction: column; gap: 14px; }
+.dl-row { padding: 24px 30px 20px; border-radius: 26px; background: #fff; }
+.dl-row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+.dl-plat { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.dl-plat-tag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 13px;
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.dl-plat h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; }
+.dl-plat h3 span { margin-left: 6px; font-size: 14px; font-weight: 700; color: var(--brand); }
+.dl-plat p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.dl-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dl-row-actions .btn { padding: 12px 22px; font-size: 15px; }
+.dl-more { margin-top: 14px; }
+.dl-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  transition: color .2s ease;
+}
+.dl-more summary::-webkit-details-marker { display: none; }
+.dl-more summary::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dl-more[open] summary::after { content: "–"; }
+.dl-more summary:hover { color: var(--brand); }
+.dl-more-body { margin-top: 12px; padding: 20px 22px 18px; border-radius: 18px; background: var(--bg); }
+.dl-more-body .steps { margin-bottom: 14px; }
+.dl-more-body .checksum { background: #fff; }
+.dl-more-body .checksum + .checksum { margin-top: 8px; }
+.dl-more-body .download-note { margin-top: 14px; }
+.dl-common { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 18px 4px 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
+.dl-common b { margin-right: 6px; color: var(--ink-2); font-weight: 700; }
+@media (max-width: 720px) {
+  .dl-row { padding: 20px 18px 16px; border-radius: 22px; }
+  .dl-plat { gap: 12px; }
+  .dl-plat h3 { font-size: 17.5px; }
+  .dl-row-actions { width: 100%; }
+  .dl-row-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .dl-more-body { padding: 16px 16px 14px; }
+  .dl-common { margin: 14px 2px 0; gap: 6px 18px; }
+}

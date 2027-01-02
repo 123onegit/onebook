@@ -34,9 +34,9 @@
     });
   }
 
-  /* 复制 SHA-256 */
-  var copyBtn = document.querySelector('.copy-btn');
-  if (copyBtn) {
+  /* 复制 SHA-256（一页可能有多个校验值，统一绑定所有 .copy-btn） */
+  var copyBtns = document.querySelectorAll('.copy-btn');
+  if (copyBtns.length) {
     var copyText = function (text) {
       if (navigator.clipboard && window.isSecureContext) {
         return navigator.clipboard.writeText(text);
@@ -59,20 +59,22 @@
       });
     };
 
-    copyBtn.addEventListener('click', function () {
-      var target = document.querySelector(copyBtn.getAttribute('data-copy'));
-      if (!target) return;
-      var label = copyBtn.querySelector('span');
-      copyText(target.textContent.trim()).then(function () {
-        copyBtn.classList.add('done');
-        if (label) label.textContent = '已复制';
-        clearTimeout(copyBtn._timer);
-        copyBtn._timer = setTimeout(function () {
-          copyBtn.classList.remove('done');
-          if (label) label.textContent = '复制';
-        }, 1800);
-      }).catch(function () {
-        if (label) label.textContent = '请手动复制';
+    Array.prototype.forEach.call(copyBtns, function (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var target = document.querySelector(copyBtn.getAttribute('data-copy'));
+        if (!target) return;
+        var label = copyBtn.querySelector('span');
+        copyText(target.textContent.trim()).then(function () {
+          copyBtn.classList.add('done');
+          if (label) label.textContent = '已复制';
+          clearTimeout(copyBtn._timer);
+          copyBtn._timer = setTimeout(function () {
+            copyBtn.classList.remove('done');
+            if (label) label.textContent = '复制';
+          }, 1800);
+        }).catch(function () {
+          if (label) label.textContent = '请手动复制';
+        });
       });
     });
   }

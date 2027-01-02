@@ -18,7 +18,7 @@ python -m http.server 8080
 | `index.html` | 首页：首屏、三个「无」、功能概览、四个界面示意、下载 CTA、合规说明 |
 | `features.html` | 六项功能详情、插件中心、四步流程 |
 | `preview.html` | 书架 / 书城 / 阅读器 / 我的界面示意与四套阅读主题 |
-| `download.html` | Android / Windows / iOS 三端下载：版本信息、SHA-256 校验、安装步骤、更新日志、升级说明 |
+| `download.html` | Android / Windows / iOS 紧凑下载列表：每端一行（版本 / 系统要求 / 体积 + 下载按钮），SHA-256 与安装步骤折叠在行内；公共信息条、更新日志、升级说明 |
 | `ios-sign.html` | iOS 安装教程：下载 IPA，外链电脑端（B 站视频 + designshidai.com 文字教程）与 iOS 端（B 站视频）的 IPA 安装教程，附续签与常见问题 |
 | `faq.html` | 常见问题 |
 | `feedback.html` | 留言反馈：邮箱 + 邮箱验证码提交留言（对接 `/api/feedback/*`） |

@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://onebookreader.click/assets/og-cover.jpg">
   <link rel="canonical" href="https://onebookreader.click/download.html">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <!-- 字节跳动搜索（头条搜索）站点推送：用户浏览时自动推送当前页面链接，提高收录概率 -->
   <script>
   (function(){
@@ -87,50 +87,135 @@
       </nav>
       <p class="eyebrow">下载</p>
       <h1>下载 ONEBOOK（一书）阅读器</h1>
-      <p class="lead">Android、Windows 与 iOS 客户端，免费，无广告。</p>
-      <p class="plat-links"><a class="btn btn-ghost btn-sm" href="#android">Android APK</a><a class="btn btn-ghost btn-sm" href="#windows">Windows 安装版 / 便携版</a><a class="btn btn-ghost btn-sm" href="#ios">iOS 未签名 IPA</a><a class="btn btn-ghost btn-sm" href="ios-sign.html">iOS 安装教程</a></p>
+      <p class="lead">三端统一 v0.3.4，免费，无广告。选择你的设备直接下载。</p>
     </div>
   </section>
 
   <section class="section first">
     <div class="container">
-      <div class="download-card reveal" id="android">
-        <div class="download-main">
-          <p class="eyebrow">Android 客户端</p>
-          <h2>ONEBOOK <span>v0.3.4</span></h2>
-          <p class="download-sub">Android 8.0 及以上 · 30.0 MB · 免费</p>
-          <a class="btn btn-primary btn-xl" href="/go/dl1">
-            <svg class="icon"><use href="#i-download"/></svg>立即下载 APK
-          </a>
-          <p class="download-tip">点击按钮将跳转至夸克网盘下载页；下载完成后若浏览器提示风险，请选择「仍要下载」。</p>
+      <div class="dl-list">
 
-          <div class="checksum">
-            <span class="checksum-label">SHA-256</span>
-            <code id="sha256">D1750918E3DB1A918326AB7BDFEDB879EE359CD0A950B46AA80561C82B29DD9E</code>
-            <button class="copy-btn" type="button" data-copy="#sha256" aria-label="复制 SHA-256 校验值">
-              <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
-            </button>
+        <article class="dl-row reveal" id="android">
+          <div class="dl-row-top">
+            <div class="dl-plat">
+              <span class="dl-plat-tag">Android</span>
+              <div>
+                <h3>Android 客户端 <span>v0.3.4</span></h3>
+                <p>Android 8.0 及以上 · APK · 30.0 MB</p>
+              </div>
+            </div>
+            <div class="dl-row-actions">
+              <a class="btn btn-primary btn-lg" href="/go/dl1">
+                <svg class="icon"><use href="#i-download"/></svg>下载 APK
+              </a>
+            </div>
           </div>
-        </div>
+          <details class="dl-more">
+            <summary>SHA-256 校验与安装步骤</summary>
+            <div class="dl-more-body">
+              <ol class="steps">
+                <li><i>1</i><span>下载 APK 并保存到手机。</span></li>
+                <li><i>2</i><span>按提示允许浏览器「安装未知应用」。</span></li>
+                <li><i>3</i><span>打开安装。首次启动会显示版权与合规提示。</span></li>
+              </ol>
+              <div class="checksum">
+                <span class="checksum-label">SHA-256</span>
+                <code id="sha256">D1750918E3DB1A918326AB7BDFEDB879EE359CD0A950B46AA80561C82B29DD9E</code>
+                <button class="copy-btn" type="button" data-copy="#sha256" aria-label="复制 SHA-256 校验值">
+                  <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
+                </button>
+              </div>
+              <p class="download-note">更名前的旧版（包名或签名不同）无法覆盖安装：请先在旧版「我的 → 备份与恢复」导出备份，卸载后再安装本版并恢复。</p>
+            </div>
+          </details>
+        </article>
 
-        <div class="download-side">
-          <h3>安装步骤</h3>
-          <ol class="steps">
-            <li><i>1</i><span>下载 APK 并保存到手机。</span></li>
-            <li><i>2</i><span>按提示允许浏览器「安装未知应用」。</span></li>
-            <li><i>3</i><span>打开安装。首次启动会显示版权与合规提示。</span></li>
-          </ol>
-          <p class="download-note">更名前的旧版（包名或签名不同）无法覆盖安装：请先在旧版「我的 → 备份与恢复」导出备份，卸载后再安装本版并恢复。</p>
-        </div>
+        <article class="dl-row reveal" id="windows">
+          <div class="dl-row-top">
+            <div class="dl-plat">
+              <span class="dl-plat-tag">Windows</span>
+              <div>
+                <h3>Windows 客户端 <span>v0.3.4</span></h3>
+                <p>Windows 10 / 11（x64）· 安装版 96.6 MB · 便携版 96.5 MB</p>
+              </div>
+            </div>
+            <div class="dl-row-actions">
+              <a class="btn btn-primary btn-lg" href="/go/dl2">
+                <svg class="icon"><use href="#i-download"/></svg>下载安装版
+              </a>
+              <a class="btn btn-outline btn-lg" href="/go/dl3">下载便携版</a>
+            </div>
+          </div>
+          <details class="dl-more">
+            <summary>SHA-256 校验与安装步骤</summary>
+            <div class="dl-more-body">
+              <ol class="steps">
+                <li><i>1</i><span>下载安装版后双击运行，按向导选择安装目录。</span></li>
+                <li><i>2</i><span>若出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。</span></li>
+                <li><i>3</i><span>便携版无需安装，双击 ONEBOOK-0.3.4-portable.exe 即可。</span></li>
+              </ol>
+              <div class="checksum">
+                <span class="checksum-label">安装版 SHA-256</span>
+                <code id="sha-wins">928D16A4FD5BEF25F2D4B184FA4D91F08BCCD037D7FC5DFA1C92E76F6B652217</code>
+                <button class="copy-btn" type="button" data-copy="#sha-wins" aria-label="复制安装版 SHA-256 校验值">
+                  <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
+                </button>
+              </div>
+              <div class="checksum">
+                <span class="checksum-label">便携版 SHA-256</span>
+                <code id="sha-winp">4BB49E6D3D96F73AF0B8B631A7FAC7084E277FD9FCFCF7B4C29B35695EBC51DF</code>
+                <button class="copy-btn" type="button" data-copy="#sha-winp" aria-label="复制便携版 SHA-256 校验值">
+                  <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
+                </button>
+              </div>
+              <p class="download-note">Windows 版为开源构建，未做商业代码签名。数据保存在 %APPDATA%\OneBookDesktop，可在「我的 → 备份与恢复」导出备份。</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="dl-row reveal" id="ios">
+          <div class="dl-row-top">
+            <div class="dl-plat">
+              <span class="dl-plat-tag">iOS</span>
+              <div>
+                <h3>iOS 客户端 <span>v0.3.4</span></h3>
+                <p>iOS 16.0 及以上 · 未签名 IPA · 20.3 MB · 需自签安装</p>
+              </div>
+            </div>
+            <div class="dl-row-actions">
+              <a class="btn btn-primary btn-lg" href="/go/dl4">
+                <svg class="icon"><use href="#i-download"/></svg>下载 iOS 版 IPA
+              </a>
+              <a class="btn btn-outline btn-lg" href="ios-sign.html">安装教程</a>
+            </div>
+          </div>
+          <details class="dl-more">
+            <summary>SHA-256 校验与安装步骤</summary>
+            <div class="dl-more-body">
+              <ol class="steps">
+                <li><i>1</i><span>下载未签名 IPA（onebook-0.3.4-unsigned.ipa），保存到手机「文件」。</span></li>
+                <li><i>2</i><span>用免费 Apple ID 签名并安装：电脑端（爱思助手 / Sideloadly / AltStore）或 iOS 端（轻松签等）任选其一，步骤见 <a href="ios-sign.html">安装教程</a>。</span></li>
+                <li><i>3</i><span>安装完成后在桌面打开；iOS 16 及以上需先在「设置 › 隐私与安全性」开启「开发者模式」并重启。</span></li>
+              </ol>
+              <div class="checksum">
+                <span class="checksum-label">IPA SHA-256</span>
+                <code id="sha-ios">824939AC6DA503A3124A5B5F4E57CC5902A166DA68CC0A2BAE822BB0ED7C7030</code>
+                <button class="copy-btn" type="button" data-copy="#sha-ios" aria-label="复制 iOS IPA SHA-256 校验值">
+                  <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
+                </button>
+              </div>
+              <p class="download-note">免费 Apple ID 签名的应用 7 天后失效，用同一 Apple ID 重签即可。iOS 版提供书架、书城、搜索、阅读器、全局朗读（含 mili 端侧离线朗读）、书源管理与备份恢复；本地文件导入与漫画阅读以 Android / Windows 版为准。</p>
+            </div>
+          </details>
+        </article>
+
       </div>
 
-      <div class="info-grid reveal">
-        <div class="info-tile"><small>版本</small><b>v0.3.4（正式版）</b></div>
-        <div class="info-tile"><small>安装包大小</small><b>30.0 MB（31,426,651 字节）</b></div>
-        <div class="info-tile"><small>系统要求</small><b>Android 8.0 及以上</b></div>
-        <div class="info-tile"><small>应用包名</small><b>com.yueduqi.reader</b></div>
-        <div class="info-tile"><small>发布日期</small><b>2026-12-31</b></div>
-        <div class="info-tile"><small>签名</small><b>正式版签名</b></div>
+      <div class="dl-common reveal">
+        <span><b>版本</b>v0.3.4（Android / Windows / iOS）</span>
+        <span><b>发布日期</b>2026-12-31</span>
+        <span><b>下载方式</b>点击按钮跳转夸克网盘（三端统一入口）</span>
+        <span><b>安装包</b>不内置任何书源与内容</span>
       </div>
 
       <div class="changelog reveal">
@@ -146,112 +231,6 @@
           <li>Android / iOS 弹窗重做为统一的自绘圆角卡片与胶囊按钮，与应用整体风格一致</li>
           <li>保留 v0.3.3 多角色朗读、自动降级、书源与漫画阅读器等全部能力</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="windows" style="padding-top:0">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">Windows 桌面版</p>
-        <h2>ONEBOOK for Windows</h2>
-      </header>
-      <div class="download-card reveal">
-        <div class="download-main">
-          <p class="eyebrow">Windows 客户端</p>
-          <h2>ONEBOOK <span>v0.3.4</span></h2>
-          <p class="download-sub">Windows 10 / 11（x64）· 96.6 MB · 免费</p>
-          <div class="dl-actions">
-            <a class="btn btn-primary btn-xl" href="/go/dl2">
-              <svg class="icon"><use href="#i-download"/></svg>下载安装版
-            </a>
-            <a class="btn btn-outline btn-xl" href="/go/dl3">下载便携版</a>
-          </div>
-          <p class="download-tip">点击按钮将跳转至夸克网盘下载页（安卓、Windows 与 iOS 统一入口）；安装版带开始菜单与桌面快捷方式，便携版免安装、双击即用。</p>
-          <div class="checksum">
-            <span class="checksum-label">安装版 SHA-256</span>
-            <code id="sha-wins">928D16A4FD5BEF25F2D4B184FA4D91F08BCCD037D7FC5DFA1C92E76F6B652217</code>
-            <button class="copy-btn" type="button" data-copy="#sha-wins" aria-label="复制安装版 SHA-256 校验值">
-              <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
-            </button>
-          </div>
-          <div class="checksum">
-            <span class="checksum-label">便携版 SHA-256</span>
-            <code id="sha-winp">4BB49E6D3D96F73AF0B8B631A7FAC7084E277FD9FCFCF7B4C29B35695EBC51DF</code>
-            <button class="copy-btn" type="button" data-copy="#sha-winp" aria-label="复制便携版 SHA-256 校验值">
-              <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="download-side">
-          <h3>安装步骤</h3>
-          <ol class="steps">
-            <li><i>1</i><span>下载安装版后双击运行，按向导选择安装目录。</span></li>
-            <li><i>2</i><span>若出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。</span></li>
-            <li><i>3</i><span>便携版无需安装，双击 ONEBOOK-0.3.4-portable.exe 即可。</span></li>
-          </ol>
-          <p class="download-note">Windows 版为开源构建，未做商业代码签名。数据保存在 %APPDATA%\OneBookDesktop，可在「我的 → 备份与恢复」导出备份。</p>
-        </div>
-      </div>
-
-      <div class="info-grid reveal">
-        <div class="info-tile"><small>版本</small><b>v0.3.4</b></div>
-        <div class="info-tile"><small>安装版大小</small><b>96.6 MB（101,321,067 字节）</b></div>
-        <div class="info-tile"><small>便携版大小</small><b>96.5 MB（101,190,256 字节）</b></div>
-        <div class="info-tile"><small>系统要求</small><b>Windows 10 / 11（x64）</b></div>
-        <div class="info-tile"><small>发布日期</small><b>2026-12-31</b></div>
-        <div class="info-tile"><small>数据目录</small><b>%APPDATA%\OneBookDesktop</b></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="ios" style="padding-top:0">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">iOS 手机版</p>
-        <h2>ONEBOOK for iOS</h2>
-        <p>原生 SwiftUI 编写，不上架 App Store：下载未签名 IPA，用免费 Apple ID 签名后安装，电脑端与手机端教程见下方入口。</p>
-      </header>
-      <div class="download-card reveal">
-        <div class="download-main">
-          <p class="eyebrow">iOS 客户端</p>
-          <h2>ONEBOOK <span>v0.3.4</span></h2>
-          <p class="download-sub">iOS 16.0 及以上 · 20.3 MB · 未签名 IPA（需自签安装）· 免费</p>
-          <div class="dl-actions">
-            <a class="btn btn-primary btn-xl" href="/go/dl4">
-              <svg class="icon"><use href="#i-download"/></svg>下载 iOS 版 IPA
-            </a>
-            <a class="btn btn-outline btn-xl" href="ios-sign.html">查看安装教程</a>
-          </div>
-          <p class="download-tip">点击下载将跳转至夸克网盘下载页（与 Android / Windows 同一入口），下载 <code>onebook-0.3.4-unsigned.ipa</code>。iOS 版是未签名 IPA，无法直接安装：需用你自己的免费 Apple ID 签名（电脑端可借助爱思助手 / Sideloadly / AltStore，iOS 端可用轻松签等手机端工具），免费签名 7 天有效、最多 3 台设备。视频与文字教程见 <a href="ios-sign.html">iOS 安装教程</a>。</p>
-          <div class="checksum">
-            <span class="checksum-label">IPA SHA-256</span>
-            <code id="sha-ios">824939AC6DA503A3124A5B5F4E57CC5902A166DA68CC0A2BAE822BB0ED7C7030</code>
-            <button class="copy-btn" type="button" data-copy="#sha-ios" aria-label="复制 iOS IPA SHA-256 校验值">
-              <svg class="icon"><use href="#i-copy"/></svg><span>复制</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="download-side">
-          <h3>安装步骤</h3>
-          <ol class="steps">
-            <li><i>1</i><span>下载未签名 IPA（onebook-0.3.4-unsigned.ipa），保存到手机「文件」。</span></li>
-            <li><i>2</i><span>用免费 Apple ID 签名并安装：电脑端（爱思助手 / Sideloadly / AltStore）或 iOS 端（轻松签等）任选其一，步骤见 <a href="ios-sign.html">安装教程</a>。</span></li>
-            <li><i>3</i><span>安装完成后在桌面打开；iOS 16 及以上需先在「设置 › 隐私与安全性」开启「开发者模式」并重启。</span></li>
-          </ol>
-          <p class="download-note">免费 Apple ID 签名的应用 7 天后失效，回到自签工具用同一 Apple ID「重签」即可，建议使用专门注册的小号 Apple ID。iOS 版提供书架、书城、搜索、阅读器、全局朗读（含 mili 端侧离线朗读）、书源管理与备份恢复；本地文件导入与漫画阅读以 Android / Windows 版为准。</p>
-        </div>
-      </div>
-
-      <div class="info-grid reveal">
-        <div class="info-tile"><small>版本</small><b>v0.3.4（build 8）</b></div>
-        <div class="info-tile"><small>安装包大小</small><b>20.3 MB（21,273,511 字节）</b></div>
-        <div class="info-tile"><small>系统要求</small><b>iOS 16.0 及以上</b></div>
-        <div class="info-tile"><small>应用包名</small><b>com.onebook.reader</b></div>
-        <div class="info-tile"><small>发布日期</small><b>2026-12-31</b></div>
-        <div class="info-tile"><small>签名</small><b>未签名 IPA（需自签）</b></div>
       </div>
     </div>
   </section>
@@ -328,6 +307,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>
